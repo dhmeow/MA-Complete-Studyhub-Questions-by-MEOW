@@ -695,6 +695,12 @@ ticker_items = ''.join(
     f'<span>{c["n"]:02d} · {esc(c["title"].split(",")[0][:34])}</span>' for c in chapters)
 ticker = ticker_items * 2
 
+ICON = ("data:image/svg+xml,"
+        "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
+        "%3Crect width='64' height='64' rx='14' fill='%230b0b0d'/%3E"
+        "%3Cpath d='M14 48V16l18 21 18-21v32h-8V32L32 43 22 32v16z' fill='%23ff3b4d'/%3E"
+        "%3C/svg%3E")
+
 TRACKING = '''<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W6643F8T"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -708,6 +714,7 @@ html_doc = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACCA MA — Complete Studyhub Questions by MEOW</title>
+<link rel="icon" type="image/svg+xml" href="{ICON}">
 <meta name="description" content="All ACCA MA Studyhub questions, chapter by chapter, with a collapsible answer key at the end of every chapter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -733,9 +740,7 @@ html_doc = f'''<!DOCTYPE html>
     <div class="hero">
       <div class="kicker">ACCA Management Accounting · Studyhub</div>
       <h1>Complete<br><em>Questions</em><br><span class="out">Chapter Wise</span></h1>
-      <p class="sub">Every question from the book, chapter by chapter. Answers and explanations
-        stay hidden while you attempt each one honestly — every chapter ends with a collapsible
-        answer key. Tables and diagrams are kept exactly as printed.</p>
+      <p class="sub">The answers are at the end of each chapter.</p>
       <div class="credit">
         <span class="label">All credits to</span>
         <span class="name"><b>M</b><b>E</b><b>O</b><b>W</b></span>
