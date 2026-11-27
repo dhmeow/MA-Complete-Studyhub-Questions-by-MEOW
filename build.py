@@ -2846,7 +2846,8 @@ progress. The following data are available for last period:</p>
 ''',
     # Chapter 8 (index 7) question 1 — cost behaviour diagram; which statement is consistent; ans A
     # Chapter 22 (index 21) question 4 — largest coefficient of variation; ans A (Process X)
-    (21, 4): '''
+    (20, 4): '''
+<figure class="fig fig-image" style="max-width:640px"><img data-src="288d670f0dcd39a0.png" alt="Table showing mean and standard deviation of production processes"></figure>
 <p style="margin-bottom:10px">A company operates four processes (W, X, Y and Z) that are used in the manufacture of its products. The data below shows the mean and standard deviation of the output from each process:</p>
 <table class="fixed-table">
   <tr>
@@ -3404,19 +3405,36 @@ progress. The following data are available for last period:</p>
 ''',
     # Chapter 18 (index 17) question 4 — budgeted cost of goods sold; ans C
     (17, 4): '''
-<p style="margin-bottom:10px">What is the budgeted cost of goods sold?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$XXX,XXX</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$XXX,XXX</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$XXX,XXX</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$XXX,XXX</span></div>
+<p style="margin-bottom:10px">Bling has estimated the following for the next budget period:</p>
+<table class="fixed-table">
+  <tr><th>$000</th><th></th></tr>
+  <tr><td>Sales</td><td>5,000</td></tr>
+  <tr><td>Fixed manufacturing costs</td><td>2,000</td></tr>
+</table>
+<p style="margin-bottom:10px">Bling's variable manufacturing costs are budgeted to be 40% of sales revenue.</p>
+<p style="margin-bottom:10px">Inventory levels are expected to remain constant.</p>
+<p style="margin-bottom:10px">4. What is the budgeted cost of goods sold?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$2,000,000</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$3,000,000</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$4,000,000</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$5,000,000</span></div>
 ''',
     # Chapter 18 (index 17) question 13 — receipts from credit sales in cash budget; ans B
     (17, 13): '''
-<p style="margin-bottom:10px">What amount should be included for receipts from sales in the cash budget for month 3?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$XXX,XXX</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$XXX,XXX</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$XXX,XXX</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$XXX,XXX</span></div>
+<p style="margin-bottom:10px">BD is preparing a cash budget. An extract from its sales budget shows the following sales:</p>
+<table class="fixed-table">
+  <tr><th>$</th><th></th></tr>
+  <tr><td>March</td><td>60,000</td></tr>
+  <tr><td>April</td><td>70,000</td></tr>
+  <tr><td>May</td><td>55,000</td></tr>
+  <tr><td>June</td><td>65,000</td></tr>
+</table>
+<p style="margin-bottom:10px">40% of its sales are expected to be for cash. Of its credit sales, 70% are expected to pay in the month after sale and take a 2% discount; 27% are expected to pay in the following month (the second month after sale), and the remainder are presumed to be irrecoverable.</p>
+<p style="margin-bottom:10px">13. What amount should be included for receipts from sales in the cash budget for May?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$38,532</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$60,532</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$64,220</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$65,200</span></div>
 ''',
     # Chapter 18 (index 17) question 19 — cash receipts from customers; ans 74896
     (17, 19): '''
@@ -4045,6 +4063,7 @@ progress. The following data are available for last period:</p>
 ''',
     # Chapter 17 (index 16) question 14 - investment chart T/F
     (16, 14): '''
+<figure class="fig fig-image" style="max-width:640px"><img data-src="2a4271d274c47106.png" alt="Chart showing project cash flows"></figure>
 <p style="margin-bottom:10px">14. Are the following statements, relating to the above chart, true or false?</p>
 <table class="fixed-table tf-table">
   <tr>
@@ -4243,6 +4262,9 @@ ANS_OVERRIDE = {
     (5, 4): 'C',
     (6, 2): 'C',
     (6, 9): 'C',
+    (17, 4): 'C',
+    (17, 13): 'B',
+    (20, 4): 'B',
 }
 
 def q_override_body(ch_idx, num):
