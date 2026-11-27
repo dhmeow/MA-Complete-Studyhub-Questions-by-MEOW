@@ -101,6 +101,126 @@ progress. The following data are available for last period:</p>
   </tr>
 </table>
 ''',
+    # Chapter 18 (index 17) — cash budget items
+    (17, 15): '''
+<p style="margin-bottom:10px">Which of the following items would <b>not</b> normally be included in a cash budget?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Depreciation</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Allowances for irrecoverable debts</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Profit on sale of equipment</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">None of them</span></div>
+''',
+    (17, 16): '''
+<p style="margin-bottom:10px">Which of the following <b>is</b> a cash item?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Repayment of loan notes</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Depreciation of machine tools</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Allowances for irrecoverable debts</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Profit on sale of a non-current asset</span></div>
+''',
+    # Chapter 22 (index 21) question 9 — True/False table replacing stray figure crops
+    (21, 9): '''
+<p style="margin-bottom:10px">Indicate whether each of the following statements is true or false.</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">Statement</th>
+    <th>True</th>
+    <th>False</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">1. Primary data is usually less expensive to produce than secondary data because it is available from within the organisation.</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">2. All data can be classified as either discrete or continuous.</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+''',
+    # Chapter 23 (index 22) question 22 — variance identification, clickable A/B/C/D
+    (22, 22): '''
+<p style="margin-bottom:10px">A company has a favourable direct labour efficiency variance. What could have caused this?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Adverse fixed overhead capacity variance</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Favourable fixed overhead efficiency variance</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Adverse direct labour efficiency variance</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Favourable direct labour rate variance</span></div>
+''',
+    # Chapter 25 (index 24) question 7 — effects table (no answer key, no green cells)
+    (24, 7): '''
+<p style="margin-bottom:10px">An increase in the current ratio could be caused by which of the following?</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">Ratio</th>
+    <th>Increase</th>
+    <th>Decrease</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">Current ratio</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Acid test ratio</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+''',
+    # Chapter 25 (index 24) question 8 — ROCE; drop stray worked-answer text and Q7 data table
+    (24, 8): '''
+<p style="margin-bottom:10px">Which of the following measures is best for measuring the efficiency of a retailer?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Gross profit</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Return on capital employed</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Turnover per square metre of shop floor space</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Asset turnover</span></div>
+''',
+    # Chapter 6 (index 5) question 11 — absorption vs marginal table with green cells, includes Q12 preamble
+    (5, 11): '''
+<p style="margin-bottom:10px">Production 14,000 units; Fixed production costs $63,000; Sales 12,000 units; Fixed selling costs $12,000; Normal activity 14,000 units; Absorption costing profit $36,000.</p>
+<p style="margin-bottom:10px">Which costing method is most suited to each of the following statements?</p>
+<table class="fixed-table abac-table">
+  <tr>
+    <th>Statement</th>
+    <th>Absorption Costing</th>
+    <th>Marginal Costing</th>
+  </tr>
+  <tr>
+    <td>It is easy to use</td>
+    <td>&nbsp;</td>
+    <td class="green-cell">&nbsp;</td>
+  </tr>
+  <tr>
+    <td>It is useful for decision making</td>
+    <td>&nbsp;</td>
+    <td class="green-cell">&nbsp;</td>
+  </tr>
+  <tr>
+    <td>It values inventory in line with International Accounting Standards</td>
+    <td class="green-cell">&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td>It assists in controlling overhead costs</td>
+    <td class="green-cell">&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+''',
+    # Chapter 6 (index 5) question 12 — marginal costing profit working + retained statements; answer $27000
+    (5, 12): '''
+<p style="margin-bottom:10px">Using the data in the previous question, what is the profit under marginal costing?</p>
+<table class="fixed-table">
+  <tr><th style="text-align:left">&nbsp;</th><th>$</th></tr>
+  <tr><td>Absorption costing profit</td><td>36,000</td></tr>
+  <tr><td>Less: rise in inventory &times; fixed production overhead per unit (2,000 &times; $4.50 (W))</td><td>(9,000)</td></tr>
+  <tr><td><b>Marginal costing profit</b></td><td><b>27,000</b></td></tr>
+</table>
+<p style="margin-bottom:10px">Which of the following statements is correct?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">It is easy to use</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">It is useful for decision making</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">It values inventory in line with International Accounting Standards</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">It assists in controlling overhead costs</span></div>
+''',
 }
 
 def q_override_body(ch_idx, num):
@@ -114,6 +234,15 @@ DROP_FIGS = {
     '4b3b8c9212f5047d.png',   # chapter 3 question 9
     'f612c46170c11675.png',   # chapter 3 question 12
     '014ed7aa865104b1.png',   # chapter 3 question 12
+    '832f557da307c0b4.png',   # chapter 22 question 2: CV formula sigma/mu stray
+    '746750fac282e3e2.png',   # chapter 22 question 5: "$2,788" stray
+    '88ab59ac536745ab.png',   # chapter 22 question 8: "1,525-1,000" stray
+    '7c4d838eaa9b6c9b.png',   # chapter 22 question 9: green-highlighted statement (replaced by Q_OVERRIDE)
+    '6a5f5184acc6e809.png',   # chapter 26 question 17: value-analysis stray
+    '7ee29410e0b43d17.png',   # chapter 5 question 9: labour-hours budget stray
+    'b11af79468fcb825.png',   # chapter 5 question 12: "180,000" stray
+    '0fc5cfdb6e069ab2.png',   # chapter 5 question 13: "360,000" stray
+    '9de8cc55561c94e0.png',   # chapter 5 question 12: labour rate table stray (duplicate of Q9 labour budget)
 }
 
 def build_blocks(q):
