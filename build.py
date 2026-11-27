@@ -221,6 +221,39 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">It values inventory in line with International Accounting Standards</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">It assists in controlling overhead costs</span></div>
 ''',
+    # Chapter 5 (index 4) question 9 — blanket absorption rate; literal T-account table; ans A
+    (4, 9): '''
+<p style="margin-bottom:10px">A company uses a blanket overhead absorption rate of $5 per direct labour hour.</p>
+<p style="margin-bottom:10px">Actual overhead expenditure in a period was as budgeted.</p>
+<p style="margin-bottom:10px">The under/over absorbed overhead account for the period has the following entries:</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">&nbsp;</th>
+    <th>Debit $</th>
+    <th>Credit $</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">Production overhead</td>
+    <td>4,000</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Statement of profit or loss</td>
+    <td>&nbsp;</td>
+    <td>4,000</td>
+  </tr>
+  <tr>
+    <td style="text-align:left"><b>Total</b></td>
+    <td><b>4,000</b></td>
+    <td><b>4,000</b></td>
+  </tr>
+</table>
+<p style="margin-bottom:10px">9. Which of the following statements is TRUE?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Actual direct labour hours were 800 less than budgeted</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Actual direct labour hours were 800 more than budgeted</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Actual direct labour hours were 4,000 less than budgeted</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Production overhead was over absorbed by $4,000</span></div>
+''',
 }
 
 def q_override_body(ch_idx, num):
@@ -243,6 +276,7 @@ DROP_FIGS = {
     'b11af79468fcb825.png',   # chapter 5 question 12: "180,000" stray
     '0fc5cfdb6e069ab2.png',   # chapter 5 question 13: "360,000" stray
     '9de8cc55561c94e0.png',   # chapter 5 question 12: labour rate table stray (duplicate of Q9 labour budget)
+    'ae526db2997e9c29.png',   # chapter 5 question 9: T-account image replaced by Q_OVERRIDE literal table
 }
 
 def build_blocks(q):
