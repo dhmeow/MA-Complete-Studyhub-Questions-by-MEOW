@@ -138,6 +138,21 @@ by_chapter = defaultdict(list)
 for q in RAW:
     by_chapter[q['chapter']].append(q)
 
+# Some tables run over a page break, so the crop for the last row lands above the
+# next question's number and gets picked up as that question's first block. Move
+# those trailing rows back to the question they belong to.
+CONTINUATION_FIGS = {
+    '445e1143f6b14ad2.png',   # last row of chapter 24 question 11's table
+    '15ce480fdd6f0436.png',   # last row of chapter 24 question 12's table
+}
+
+def move_continuations(qs):
+    for i in range(1, len(qs)):
+        blocks = qs[i]['blocks']
+        while blocks and blocks[0]['t'] == 'fig' \
+                and blocks[0].get('src') in CONTINUATION_FIGS:
+            qs[i - 1]['blocks'].append(blocks.pop(0))
+
 ANSWERS = {}
 if os.path.exists('answers.json'):
     ANSWERS = {int(k): {x['num']: x['a'] for x in v if x['a']}
@@ -146,6 +161,7 @@ if os.path.exists('answers.json'):
 chapters = []
 for ci, name in enumerate(CHAPTERS):
     qs = sorted(by_chapter.get(ci, []), key=lambda q: q['page'])
+    move_continuations(qs)
     items = []
     for q in qs:
         title, chunks = build_blocks(q)
