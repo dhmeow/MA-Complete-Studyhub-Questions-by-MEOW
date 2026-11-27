@@ -50,6 +50,63 @@ def join_lines(lines):
         out.append(s)
     return out
 
+# Question content overrides. Questions whose blocks cannot be faithfully
+# rendered from the extracted crops/js blocks get a hand-written HTML body
+# here, keyed by (chapter_index, question_number). The override body is
+# inserted in place of the auto-built body and is NOT passed through inner()
+# (so it may contain raw HTML, real tables, green highlights etc.).
+#
+# Chapter indices are 0-based (chapter 1 = index 0), matching raw_questions.json.
+Q_OVERRIDE = {
+    (6, 10): '''
+<p style="margin-bottom:10px">Two products P and Q are created from a joint process. Both products can be sold
+immediately after split-off. There are no opening inventories and no work in
+progress. The following data are available for last period:</p>
+<table class="fixed-table">
+  <tr><th style="text-align:left">&nbsp;</th><th>$</th></tr>
+  <tr><td>Total joint production costs</td><td>77,800</td></tr>
+</table>
+<table class="fixed-table" style="margin-top:8px">
+  <tr>
+    <th style="text-align:left">Product</th>
+    <th>Production units</th>
+    <th>Sales units</th>
+    <th>Selling price per unit</th>
+  </tr>
+  <tr><td style="text-align:left">P</td><td>12,000</td><td>10,000</td><td>$10</td></tr>
+  <tr><td style="text-align:left">Q</td><td>10,000</td><td>8,000</td><td>$12</td></tr>
+</table>
+''',
+    (9, 8): '''
+<table class="fixed-table abac-table">
+  <tr>
+    <th>Traditional Absorption</th>
+    <th>Activity based</th>
+  </tr>
+  <tr>
+    <td class="green-cell">Overheads are allocated to cost pools</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td class="green-cell">Recognises the diversity and complexity of operations</td>
+  </tr>
+  <tr>
+    <td class="green-cell">Tends to apportion a greater share of overheads to high volume products</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td class="green-cell">Uses both volume related and transaction based cost drivers</td>
+  </tr>
+</table>
+''',
+}
+
+def q_override_body(ch_idx, num):
+    """Return a hand-written HTML body for a question, or None."""
+    return Q_OVERRIDE.get((ch_idx, num))
+
 # Stray crops that are not part of a question: these are formula fragments from
 # the worked examples printed above the question number.
 DROP_FIGS = {
@@ -185,7 +242,8 @@ for ci, name in enumerate(CHAPTERS):
                     chunks.remove(('p', first_p))
                 except ValueError:
                     pass
-        body = inner(chunks)
+        ov = q_override_body(ci, q['num'])
+        body = ov if ov is not None else inner(chunks)
         ans = ANSWERS.get(ci, {}).get(q['num'], '')
         labels = set(re.findall(r'data-k="([A-D])"', body))
         pick = bool(re.fullmatch(r'[A-D]+', ans or '')) and bool(labels) \
@@ -365,6 +423,25 @@ footer.site b{color:#e6e6ea;letter-spacing:.2em}
 .q-body{margin-top:14px;padding-left:48px}
 .q-body p{margin:0 0 12px;color:#cfcfd7}
 .q-body p:last-child{margin-bottom:0}
+
+/* fixed (hand-written) tables for overridden questions */
+.fixed-table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:14px;
+  color:#cfcfd7}
+.fixed-table th,.fixed-table td{border:1px solid rgba(255,255,255,.18);padding:7px 10px;
+  text-align:center;font-variant-numeric:tabular-nums}
+.fixed-table th{background:rgba(255,255,255,.05);font-weight:500;color:#dcdce3;
+  border-bottom:1px solid rgba(255,255,255,.22)}
+.fixed-table td{text-align:left}
+.fixed-table td:last-child,th:last-child{text-align:right}
+.fixed-table th:first-child,.fixed-table td:first-child{text-align:left}
+
+.abac-table{margin:6px auto 6px;width:auto;min-width:440px}
+.abac-table th{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:#dcdce3;border-bottom:2px solid rgba(255,255,255,.22)}
+.abac-table td{padding:9px 12px;font-size:13.5px;line-height:1.5;color:#cfcfd7}
+.abac-table .green-cell{background:#4ade80!important;color:#052e16!important;
+  font-weight:600}
+
 .opt{display:flex;gap:12px;padding:9px 0;border-top:1px dashed rgba(255,255,255,.08)}
 .opt:first-of-type{border-top:0}
 .opt-k{flex:none;width:22px;height:22px;border-radius:50%;
