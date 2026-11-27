@@ -78,26 +78,32 @@ progress. The following data are available for last period:</p>
 </table>
 ''',
     (9, 8): '''
+<p style="margin-bottom:10px">8. Which of the statements relate to traditional absorption costing and which to activity-based costing?</p>
 <table class="fixed-table abac-table">
   <tr>
+    <th>Statement</th>
     <th>Traditional Absorption</th>
     <th>Activity based</th>
   </tr>
   <tr>
-    <td class="green-cell">Overheads are allocated to cost pools</td>
+    <td>Overheads are allocated to cost pools</td>
+    <td class="green-cell">&nbsp;</td>
     <td>&nbsp;</td>
   </tr>
   <tr>
+    <td>Recognises the diversity and complexity of operations</td>
     <td>&nbsp;</td>
-    <td class="green-cell">Recognises the diversity and complexity of operations</td>
+    <td class="green-cell">&nbsp;</td>
   </tr>
   <tr>
-    <td class="green-cell">Tends to apportion a greater share of overheads to high volume products</td>
+    <td>Tends to apportion a greater share of overheads to high volume products</td>
+    <td class="green-cell">&nbsp;</td>
     <td>&nbsp;</td>
   </tr>
   <tr>
+    <td>Uses both volume related and transaction based cost drivers</td>
     <td>&nbsp;</td>
-    <td class="green-cell">Uses both volume related and transaction based cost drivers</td>
+    <td class="green-cell">&nbsp;</td>
   </tr>
 </table>
 ''',
@@ -136,6 +142,41 @@ progress. The following data are available for last period:</p>
     <td>&nbsp;</td>
   </tr>
 </table>
+''',
+    # Chapter 22 (index 21) question 10 — expected value table + options (reformatted from PDF literal text); ans CD
+    (21, 10): '''
+<p style="margin-bottom:10px">A project will cost $11.5 million. The forecasted revenue arising for two possible economic conditions are shown in the table below:</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">Economic condition</th>
+    <th>Probability (p)</th>
+    <th>Revenue (r) $ million</th>
+    <th>(p &times; r) $ million</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">Adverse</td>
+    <td>0.3</td>
+    <td>8</td>
+    <td>2.4</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Favourable</td>
+    <td>0.7</td>
+    <td>15</td>
+    <td>10.5</td>
+  </tr>
+  <tr>
+    <td style="text-align:left"><b>Expected value</b></td>
+    <td></td>
+    <td></td>
+    <td><b>12.9</b></td>
+  </tr>
+</table>
+<p style="margin-bottom:10px">10. Which TWO of the following statements are CORRECT?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">The forecast suggests that the project will make a profit of $1.4 million</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">The forecast suggests that the project could make a loss of $9.1 million</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">The forecast suggests that the project could make a loss of $3.5 million</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">If the two economic outcomes were forecast as being equally likely, the expected revenue would match the cost</span></div>
 ''',
     # Chapter 23 (index 22) question 22 — variance identification, clickable A/B/C/D
     (22, 22): '''
