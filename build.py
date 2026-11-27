@@ -727,33 +727,7 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$335</span></div>
 ''',
     # Chapter 8 (index 7) question 3 — graphs of total materials cost behaviour; ans A
-    (7, 3): '''
-<p style="margin-bottom:10px">Which of the following graphs is consistent with the behaviour of the total materials cost in a period?</p>
-<p style="margin-bottom:10px">Each graph shows cost on the vertical axis and hours on the horizontal axis:</p>
-<div class="numitem"><span class="numitem-k">A.</span><span>Graph shows: flat segment above origin, then positive linear slope, then flat at top</span></div>
-<div class="numitem"><span class="numitem-k">B.</span><span>Graph shows: starts at x&gt;0 on horizontal axis, upward slope, then flat at top</span></div>
-<div class="numitem"><span class="numitem-k">C.</span><span>Graph shows: starts high on y-axis, upward slope, then flat at top</span></div>
-<div class="numitem"><span class="numitem-k">D.</span><span>Graph shows: starts at x&gt;0, vertical jump, upward slope, then flat at top</span></div>
-<p style="margin-bottom:10px">Which graph is correct?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">A only</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">B only</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">C only</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">D only</span></div>
-''',
     # Chapter 8 (index 7) question 8 — graphs of total cost of telephone services; ans A
-    (7, 8): '''
-<p style="margin-bottom:10px">Which of the following graphs depicts the total cost to the customer of the telephone services in a period?</p>
-<p style="margin-bottom:10px">Each graph shows cost on the vertical axis and units on the horizontal axis:</p>
-<div class="numitem"><span class="numitem-k">A.</span><span>Graph shows: starts at origin (0,0), upward slope to peak above 30,000 units, drops vertically, then continues with less steep slope</span></div>
-<div class="numitem"><span class="numitem-k">B.</span><span>Graph shows: flat at positive value on y-axis, then slopes downward after 30,000 units</span></div>
-<div class="numitem"><span class="numitem-k">C.</span><span>Graph shows: starts at origin, upward slope, flattens above 30,000 units, then continues upward with similar slope</span></div>
-<div class="numitem"><span class="numitem-k">D.</span><span>Graph shows: starts at origin, steep upward slope to 30,000 units, then continues upward with flatter slope</span></div>
-<p style="margin-bottom:10px">Which graph is correct?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">A only</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">B only</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">C only</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">D only</span></div>
-''',
     # Chapter 23 (index 22) question 44 — total variable cost variance; ans A
     (22, 44): '''
 <p style="margin-bottom:10px">A company uses standard marginal costing. Its budgeted contribution for the last month was $20,000. The actual contribution for the month was $15,000, and the following variances have been calculated:</p>
@@ -1765,14 +1739,6 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$16,000</span></div>
 ''',
     # Chapter 8 (index 7) question 18 — total cost graph with price break; ans C (Graph C)
-    (7, 18): '''
-<p style="margin-bottom:10px">Up to a given level of activity in each period the purchase price per unit of a raw material is constant. After that point a lower price per unit applies to further units purchased:</p>
-<p style="margin-bottom:10px">Which of the following graphs depicts the total cost of the raw materials for a period?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Graph A</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Graph B</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Graph C</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Graph D</span></div>
-''',
     # Chapter 13 (index 12) question 4 — multiplicative time series sales forecast for Q3 20X7; ans 473
     (12, 4): '''
 <p style="margin-bottom:10px">A company uses a multiplicative time series model to forecast sales. The trend in sales is linear and is described by the equation:</p>
@@ -1992,14 +1958,6 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$72,000</span></div>
 ''',
     # Chapter 8 (index 7) question 6 — total cost graph with retrospective price discount; ans A (Graph A)
-    (7, 6): '''
-<p style="margin-bottom:10px">Up to a given level of activity in each period the purchase price per unit of a raw material is constant. After that point a lower price per unit applies both to further units purchased and also retrospectively to all units already purchased:</p>
-<p style="margin-bottom:10px">Which of the following graphs depicts the total cost of the raw materials for a period?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Graph A</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Graph B</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Graph C</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Graph D</span></div>
-''',
     # Chapter 23 (index 22) question 17 — sales price and sales volume variances; ans A
     (22, 17): '''
 <p style="margin-bottom:10px">Last month a company's budgeted sales were 5,000 units. The standard selling price was $6 per unit with a standard contribution of $0.60 for every $1 of sales.</p>
