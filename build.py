@@ -254,6 +254,23 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Actual direct labour hours were 4,000 less than budgeted</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Production overhead was over absorbed by $4,000</span></div>
 ''',
+    # Chapter 17 (index 16) question 15 — asset expenditure; TWO correct (A and C); ans AC
+    (16, 15): '''
+<p style="margin-bottom:10px">15. Which TWO of the following statements relating to asset expenditure are correct?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">The cost of purchasing or improving non-current assets is classified as asset expenditure</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Asset expenditure appears as expenditure in an organisation's statement of profit or loss</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Asset expenditure increases the value of assets in an organisation's statement of financial position</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Asset expenditure includes purchasing inventory</span></div>
+''',
+    # Chapter 17 (index 16) question 16 — IRR calculation; ans C (12.5%)
+    (16, 16): '''
+<p style="margin-bottom:10px">Using an interest rate of 10% per year the net present value (NPV) of a project has been correctly calculated as $50. If the interest rate is increased by 1% the NPV of the project falls by $20.</p>
+<p style="margin-bottom:10px">16. What is the internal rate of return (IRR) of the project?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">7·5%</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">11·7%</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">12·5%</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">20·0%</span></div>
+''',
 }
 
 def q_override_body(ch_idx, num):
@@ -277,6 +294,8 @@ DROP_FIGS = {
     '0fc5cfdb6e069ab2.png',   # chapter 5 question 13: "360,000" stray
     '9de8cc55561c94e0.png',   # chapter 5 question 12: labour rate table stray (duplicate of Q9 labour budget)
     'ae526db2997e9c29.png',   # chapter 5 question 9: T-account image replaced by Q_OVERRIDE literal table
+    '737d6597da61542d.png',   # chapter 22 question 10: True/False statement stray ("All data can be classified as either discrete or continuous")
+    '52e438a3c631905a.png',   # chapter 22 question 5: CV formula stray (coefficient of variation = std dev / mean)
 }
 
 def build_blocks(q):
