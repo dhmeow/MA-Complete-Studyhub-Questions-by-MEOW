@@ -2830,15 +2830,6 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">4</span></div>
 ''',
     # Chapter 8 (index 7) question 1 — cost behaviour diagram; which statement is consistent; ans A
-    (7, 1): '''
-<p style="margin-bottom:10px">The following diagram represents the behaviour of one element of cost:</p>
-<p style="margin-bottom:10px"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Cline x1='40' y1='160' x2='260' y2='40' stroke='black' stroke-width='2'/%3E%3Cline x1='170' y1='90' x2='260' y2='90' stroke='black' stroke-width='2'/%3E%3Ctext x='50' y='180' font-size='10'%3ETotal cost%3C/text%3E%3Ctext x='130' y='180' font-size='10'%3E$%3C/text%3E%3Ctext x='250' y='100' font-size='10'%3EVolume of activity%3C/text%3E%3Ctext x='250' y='195' font-size='10'%3E0%3C/text%3E%3C/svg%3E" alt="Cost behaviour diagram: line starting above origin, sloping up, then becoming horizontal" style="max-width:300px"></p>
-<p style="margin-bottom:10px">1. Which of the following statements is consistent with the above diagram?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Annual factory power cost where the electricity supplier sets a tariff based on a fixed charge plus a constant unit cost for consumption but subject to a maximum annual charge.</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Weekly total labour cost when there is a fixed wage for a standard 40-hour week but overtime is paid at a premium rate.</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Total direct material cost for a period if the supplier charges a lower unit cost on all units once a certain quantity has been purchased in that period.</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Total direct material cost for a period where the supplier charges a constant amount per unit for all units supplied up to a maximum charge for the period.</span></div>
-''',
     # Chapter 22 (index 21) question 4 — largest coefficient of variation; ans A (Process X)
     (21, 4): '''
 <p style="margin-bottom:10px">A company operates four processes (W, X, Y and Z) that are used in the manufacture of its products. The data below shows the mean and standard deviation of the output from each process:</p>
