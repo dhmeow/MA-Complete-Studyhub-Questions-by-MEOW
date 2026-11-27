@@ -3821,19 +3821,30 @@ progress. The following data are available for last period:</p>
 </table>
 ''',
     # Chapter 6 (index 5) question 12 — marginal costing profit working + retained statements; answer $27000
+    (4, 3): '''
+<p style="margin-bottom:10px">A cost centre has an overhead absorption rate of $4.25 per machine hour, based on a budgeted activity level of 12,400 machine hours.</p>
+<p>In the period covered by the budget, actual machine hours worked were 2% more than the budgeted hours and the actual overhead expenditure incurred in the cost centre was $56,389.</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$1,054 over absorbed</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$2,635 under absorbed</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$3,689 over absorbed</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$3,689 under absorbed</span></div>
+''',
+    (4, 7): '''
+<p style="margin-bottom:10px">A company uses an overhead absorption rate of $4.50 per machine hour, based on 22,000 budgeted machine hours for the period. During the last period the actual total overhead expenditure amounted to $95,000 and 20,000 machine hours were recorded.</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Under absorbed by $5,000</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Under absorbed by $4,000</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Over absorbed by $5,000</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Over absorbed by $4,000</span></div>
+''',
     (5, 12): '''
 <p style="margin-bottom:10px">Using the data in the previous question, what is the profit under marginal costing?</p>
 <table class="fixed-table">
   <tr><th style="text-align:left">&nbsp;</th><th>$</th></tr>
   <tr><td>Absorption costing profit</td><td>36,000</td></tr>
-  <tr><td>Less: rise in inventory &times; fixed production overhead per unit (2,000 &times; $4.50 (W))</td><td>(9,000)</td></tr>
-  <tr><td><b>Marginal costing profit</b></td><td><b>27,000</b></td></tr>
+  <tr><td>Less: rise in inventory &times; fixed production overhead per unit (2,000 &times; $4.50)</td><td>(9,000)</td></tr>
+  <tr><td><b>Marginal costing profit</b></td><td><b>?</b></td></tr>
 </table>
-<p style="margin-bottom:10px">Which of the following statements is correct?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">It is easy to use</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">It is useful for decision making</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">It values inventory in line with International Accounting Standards</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">It assists in controlling overhead costs</span></div>
+<p style="margin-bottom:10px">What is the marginal costing profit? (Answer in $)</p>
 ''',
     # Chapter 5 (index 4) question 9 — blanket absorption rate; literal T-account table; ans A
     (4, 9): '''
@@ -4784,6 +4795,16 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .opt{transition:background .3s var(--ease),border-radius .3s var(--ease)}
 .q-body .opt:hover:not(.done){background:rgba(255,255,255,.06)}
 
+/* ---------- numeric text input ---------- */
+.num-input{display:block;width:100%;max-width:380px;margin:10px auto 0;padding:9px 12px;border:1px solid rgba(255,255,255,.15);border-radius:8px;background:rgba(255,255,255,.04);color:#e8e8ee;font-size:15px;font-family:inherit;outline:none;transition:border-color .2s,background .2s}
+.num-input:focus{border-color:rgba(255,51,71,.6);background:rgba(255,255,255,.07)}
+.num-input.is-correct{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.45);color:#dcfce7}
+.num-input.is-wrong{background:rgba(224,27,46,.12);border-color:rgba(224,27,46,.45);color:#ffd9dd}
+.num-input::placeholder{color:#6b6b78}
+.num-hint{font-size:12px;color:#6b6b78;text-align:center;margin-top:6px;min-height:16px}
+.num-hint.ok{color:#4ade80}
+.num-hint.bad{color:#ff6b7a}
+
 /* ---------- option picking ---------- */
 .q.pick .opt{cursor:pointer;border-radius:12px;padding:9px 10px;margin:2px -6px;
   border-top-color:rgba(255,255,255,.06);
@@ -5009,6 +5030,46 @@ root.querySelectorAll('.q.pick .opt').forEach(o=>{
   o.tabIndex = 0;
   o.setAttribute('role', 'button');
   o.setAttribute('aria-label', 'Answer option ' + (o.getAttribute('data-k') || ''));
+});
+
+/* ---------- numeric text input ---------- */
+document.querySelectorAll('.q[data-ans]').forEach(q=>{
+  const ans = q.getAttribute('data-ans') || '';
+  // Only process numeric answers (not letter answers like A/B/C/D)
+  if (!ans || /^[A-D]+$/.test(ans)) return;
+  // Check if question already has option divs (it's a multiple choice question)
+  if (q.querySelector('.opt[data-k]')) return;
+  const body = q.querySelector('.q-body');
+  if (!body) return;
+  // Don't add if there's already a num-input
+  if (body.querySelector('.num-input')) return;
+  const numVal = ans.replace(/[$,\s]/g, '');
+  const hint = document.createElement('div');
+  hint.className = 'num-hint';
+  hint.textContent = 'Type your answer and press Enter';
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'num-input';
+  input.placeholder = 'Type your answer here (e.g. 58000 or $58,000)';
+  input.setAttribute('autocomplete', 'off');
+  input.setAttribute('spellcheck', 'false');
+  input.addEventListener('keydown', e=>{
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const got = input.value.replace(/[$,\s]/g, '');
+    if (!got) return;
+    if (got === numVal) {
+      input.classList.add('is-correct');
+      hint.textContent = '✓ Correct! Well done.';
+      hint.className = 'num-hint ok';
+    } else {
+      input.classList.add('is-wrong');
+      hint.textContent = '✗ Not quite — check the workings and try again.';
+      hint.className = 'num-hint bad';
+    }
+  });
+  body.appendChild(input);
+  body.appendChild(hint);
 });
 
 const io = new IntersectionObserver(es=>{
