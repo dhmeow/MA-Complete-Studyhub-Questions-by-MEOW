@@ -50,6 +50,15 @@ def join_lines(lines):
         out.append(s)
     return out
 
+# Stray crops that are not part of a question: these are formula fragments from
+# the worked examples printed above the question number.
+DROP_FIGS = {
+    '3e89525e159ce186.png',   # chapter 3 question 2
+    '4b3b8c9212f5047d.png',   # chapter 3 question 9
+    'f612c46170c11675.png',   # chapter 3 question 12
+    '014ed7aa865104b1.png',   # chapter 3 question 12
+}
+
 def build_blocks(q):
     blocks = q['blocks']
     title = None
@@ -73,6 +82,8 @@ def build_blocks(q):
     for b in blocks:
         if b['t'] == 'fig':
             flush()
+            if b.get('src') in DROP_FIGS:
+                continue
             chunks.append(('fig', b['src'], b.get('cls', 'fig'), b.get('w', 0)))
             continue
         txt = b['text'].strip()
