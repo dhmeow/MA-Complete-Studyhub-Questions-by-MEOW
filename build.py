@@ -2840,6 +2840,10 @@ progress. The following data are available for last period:</p>
     <td class="green-cell">Lower</td>
   </tr>
 </table>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">EOQ Higher, Holding cost Lower</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">EOQ Higher, Holding cost Higher</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">EOQ Lower, Holding cost Higher</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">EOQ Lower, Holding cost Lower</span></div>
 ''',
     # Chapter 2 (index 1) question 9 — materials control account: which entry records issue of direct materials to production; ans C (3)
     (1, 9): '''
@@ -3013,6 +3017,10 @@ progress. The following data are available for last period:</p>
     <td>Increase</td>
   </tr>
 </table>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Order quantity Decrease, Average stock Increase</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Order quantity Increase, Average stock Decrease</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Order quantity Decrease, Average stock Decrease</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Order quantity Increase, Average stock Increase</span></div>
 ''',
     # Chapter 17 (index 16) question 9 — effective interest rates for Exe (semi-annual) and Wye (4-year lump); ans C (4.04%, 4.66%)
     (16, 9): '''
@@ -3236,6 +3244,10 @@ progress. The following data are available for last period:</p>
     <td>Lower</td>
   </tr>
 </table>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">EOQ Higher, Holding cost Higher</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">EOQ Higher, Holding cost Lower</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">EOQ Lower, Holding cost Higher</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">EOQ Lower, Holding cost Lower</span></div>
 ''',
     # Chapter 7 (index 6) question 5 — gross profit for product A in joint costing; ans 3840
     (6, 5): '''
@@ -3471,10 +3483,10 @@ progress. The following data are available for last period:</p>
 <table class="fixed-table">
   <tr>
     <th style="text-align:left">&nbsp;</th>
-    <th>Absorption costing Month 1</th>
-    <th>Absorption costing Month 2</th>
-    <th>Marginal costing Month 1</th>
-    <th>Marginal costing Month 2</th>
+    <th>Absorption M1</th>
+    <th>Absorption M2</th>
+    <th>Marginal M1</th>
+    <th>Marginal M2</th>
   </tr>
   <tr>
     <td style="text-align:left">A</td>
@@ -3505,6 +3517,10 @@ progress. The following data are available for last period:</p>
     <td>$3,400</td>
   </tr>
 </table>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Abs M1 $200, Abs M2 $3,400, Marg M1 ($400), Marg M2 $2,200</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Abs M1 ($400), Abs M2 $3,400, Marg M1 $200, Marg M2 $2,200</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Abs M1 $200, Abs M2 $2,200, Marg M1 ($400), Marg M2 $3,400</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Abs M1 ($400), Abs M2 $2,200, Marg M1 $200, Marg M2 $3,400</span></div>
 ''',
     # Chapter 18 (index 17) question 14 — cash budget receipts; ans C
     (17, 14): '''
@@ -4242,6 +4258,10 @@ ANS_OVERRIDE = {
     (24, 1): 'A',
     (1, 7): 'B',
     (1, 8): 'D',
+    (2, 2): 'D',
+    (2, 7): 'A',
+    (2, 10): 'C',
+    (5, 4): 'C',
 }
 
 def q_override_body(ch_idx, num):
