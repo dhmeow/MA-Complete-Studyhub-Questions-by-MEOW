@@ -174,6 +174,70 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Turnover per square metre of shop floor space</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Asset turnover</span></div>
 ''',
+    # Chapter 25 (index 24) question 1: efficiency & capacity ratios; ans A
+    (24, 1): '''
+<p style="margin-bottom:10px">The budget for a call centre expects workers to work a total of 2,400 hours in a period and for each worker to answer 10 customer enquiries per hour. 2,300 hours were actually worked and 25,000 customer enquiries were answered.</p>
+<p style="margin-bottom:10px">1. What are the efficiency and capacity ratios for the period?</p>
+<table class="fixed-table">
+  <tr>
+    <th>&nbsp;</th>
+    <th>Efficiency ratio</th>
+    <th>Capacity ratio</th>
+  </tr>
+  <tr>
+    <td class="opt" data-k="A">A.</td>
+    <td>109%</td>
+    <td>96%</td>
+  </tr>
+  <tr>
+    <td class="opt" data-k="B">B.</td>
+    <td>96%</td>
+    <td>109%</td>
+  </tr>
+  <tr>
+    <td class="opt" data-k="C">C.</td>
+    <td>96%</td>
+    <td>104%</td>
+  </tr>
+  <tr>
+    <td class="opt" data-k="D">D.</td>
+    <td>109%</td>
+    <td>104%</td>
+  </tr>
+</table>
+''',
+    # Chapter 25 (index 24) question 2: current ratio / acid test ratio effect; ans D
+    (24, 2): '''
+<p style="margin-bottom:10px">A firm with current assets of $40 million and current liabilities of $20 million buys $5 million of inventory on credit which increases its inventory level to $10 million.</p>
+<p style="margin-bottom:10px">2. What will the effect be on its current ratio and acid test (quick) ratio?</p>
+<table class="fixed-table">
+  <tr>
+    <th>&nbsp;</th>
+    <th>Current ratio</th>
+    <th>Acid test ratio</th>
+  </tr>
+  <tr>
+    <td class="opt" data-k="A">A.</td>
+    <td>Increase by 25%</td>
+    <td>Unchanged</td>
+  </tr>
+  <tr>
+    <td class="opt" data-k="B">B.</td>
+    <td>Reduce by 10%</td>
+    <td>Unchanged</td>
+  </tr>
+  <tr>
+    <td class="opt" data-k="C">C.</td>
+    <td>Increase by 25%</td>
+    <td>Reduce by 20%</td>
+  </tr>
+  <tr>
+    <td class="opt" data-k="D">D.</td>
+    <td>Reduce by 10%</td>
+    <td>Reduce by 20%</td>
+  </tr>
+</table>
+''',
     # Chapter 6 (index 5) question 11 — absorption vs marginal table with green cells, includes Q12 preamble
     (5, 11): '''
 <p style="margin-bottom:10px">Production 14,000 units; Fixed production costs $63,000; Sales 12,000 units; Fixed selling costs $12,000; Normal activity 14,000 units; Absorption costing profit $36,000.</p>
@@ -271,6 +335,10 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">12·5%</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">20·0%</span></div>
 ''',
+}
+
+ANS_OVERRIDE = {
+    (24, 1): 'A',
 }
 
 def q_override_body(ch_idx, num):
@@ -427,6 +495,7 @@ for ci, name in enumerate(CHAPTERS):
         ov = q_override_body(ci, q['num'])
         body = ov if ov is not None else inner(chunks)
         ans = ANSWERS.get(ci, {}).get(q['num'], '')
+        ans = ANS_OVERRIDE.get((ci, q['num']), ans)
         labels = set(re.findall(r'data-k="([A-D])"', body))
         pick = bool(re.fullmatch(r'[A-D]+', ans or '')) and bool(labels) \
             and set(ans).issubset(labels)
@@ -621,8 +690,13 @@ footer.site b{color:#e6e6ea;letter-spacing:.2em}
 .abac-table th{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
   color:#dcdce3;border-bottom:2px solid rgba(255,255,255,.22)}
 .abac-table td{padding:9px 12px;font-size:13.5px;line-height:1.5;color:#cfcfd7}
-.abac-table .green-cell{background:#4ade80!important;color:#052e16!important;
-  font-weight:600}
+.abac-table .green-cell{background:#4ade80!important;color:#052e16!important;font-weight:600}
+.q.pick table.fixed-table td.opt{display:table-cell;padding:7px 10px;cursor:pointer;border:1px solid rgba(255,255,255,.18);border-radius:0;background:rgba(255,255,255,.03);transition:background .3s}
+.q.pick table.fixed-table td.opt:hover:not(.done){background:rgba(255,255,255,.08)}
+.q.pick table.fixed-table td.opt:focus-visible{outline:2px solid rgba(255,51,71,.7);outline-offset:-2px}
+.q.pick table.fixed-table td.opt.done{background:rgba(255,255,255,.07)}
+.q.pick table.fixed-table td.opt.is-correct{background:rgba(34,197,94,.18)!important;color:#dcfce7;border-color:rgba(34,197,94,.5)}
+.q.pick table.fixed-table td.opt.is-wrong{background:rgba(224,27,46,.14)!important;color:#ffd9dd;border-color:rgba(224,27,46,.5)}
 
 .opt{display:flex;gap:12px;padding:9px 0;border-top:1px dashed rgba(255,255,255,.08)}
 .opt:first-of-type{border-top:0}
