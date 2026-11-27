@@ -4230,23 +4230,23 @@ progress. The following data are available for last period:</p>
   </tr>
   <tr>
     <td style="text-align:left">Number of complaints in a given period</td>
-    <td class="opt" data-k="A">&nbsp;</td>
-    <td class="opt" data-k="B">&nbsp;</td>
+         <td class="green-cell">Customer</td>
+    <td>&nbsp;</td>
   </tr>
   <tr>
     <td style="text-align:left">Amount of waste produced</td>
-    <td class="opt" data-k="A">&nbsp;</td>
-    <td class="opt" data-k="B">&nbsp;</td>
+    <td>&nbsp;</td>
+    <td class="green-cell">Internal business process</td>
   </tr>
   <tr>
     <td style="text-align:left">Percentage of returning customers</td>
-    <td class="opt" data-k="A">&nbsp;</td>
-    <td class="opt" data-k="B">&nbsp;</td>
+    <td class="green-cell">Customer</td>
+    <td>&nbsp;</td>
   </tr>
   <tr>
     <td style="text-align:left">Number of rejects in a given period</td>
-    <td class="opt" data-k="A">&nbsp;</td>
-    <td class="opt" data-k="B">&nbsp;</td>
+    <td>&nbsp;</td>
+    <td class="green-cell">Internal business process</td>
   </tr>
 </table>
 ''',
@@ -5079,7 +5079,8 @@ document.querySelectorAll('.q[data-ans]').forEach(q=>{
   if (!body) return;
   // Don't add if there's already a num-input
   if (body.querySelector('.num-input')) return;
-  const numVal = ans.replace(/[$,\s]/g, '');
+  // Extract numeric value, handling answers with units like "1,265 units"
+  const numVal = ans.replace(/[$,\s]/g, '').replace(/[a-zA-Z]/g, '');
   const hint = document.createElement('div');
   hint.className = 'num-hint';
   hint.textContent = 'Type your answer and press Enter';
