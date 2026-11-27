@@ -4240,6 +4240,8 @@ progress. The following data are available for last period:</p>
 
 ANS_OVERRIDE = {
     (24, 1): 'A',
+    (1, 7): 'B',
+    (1, 8): 'D',
 }
 
 def q_override_body(ch_idx, num):
