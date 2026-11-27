@@ -1738,7 +1738,14 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$17,000</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$16,000</span></div>
 ''',
-    # Chapter 8 (index 7) question 18 — total cost graph with price break; ans C (Graph C)
+    (7, 18): '''
+<p style="margin-bottom:10px">Up to a given level of activity in each period the purchase price per unit of a raw material is constant. After that point a lower price per unit applies to further units purchased:</p>
+<figure class="fig fig-image" style="max-width:640px"><img data-src="5c4434e410d35fe3.png" alt="Graph of total cost of raw materials"></figure>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Graph A</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Graph B</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Graph C</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Graph D</span></div>
+''',
     # Chapter 13 (index 12) question 4 — multiplicative time series sales forecast for Q3 20X7; ans 473
     (12, 4): '''
 <p style="margin-bottom:10px">A company uses a multiplicative time series model to forecast sales. The trend in sales is linear and is described by the equation:</p>
