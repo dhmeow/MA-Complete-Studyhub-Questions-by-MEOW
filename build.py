@@ -695,6 +695,13 @@ ticker_items = ''.join(
     f'<span>{c["n"]:02d} · {esc(c["title"].split(",")[0][:34])}</span>' for c in chapters)
 ticker = ticker_items * 2
 
+TRACKING = '''<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W6643F8T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>'''
+
 html_doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -706,6 +713,7 @@ html_doc = f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>
+{TRACKING}
 </head>
 <body>
 
