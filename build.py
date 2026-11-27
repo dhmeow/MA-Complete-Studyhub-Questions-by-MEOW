@@ -2422,6 +2422,10 @@ progress. The following data are available for last period:</p>
     <td>Abnormal Loss</td>
   </tr>
 </table>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">A: Abnormal Loss / Abnormal Gain</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">B: Abnormal Gain / Abnormal Gain</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">C: Abnormal Loss / Abnormal Gain</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">D: Abnormal Gain / Abnormal Loss</span></div>
 ''',
     # Chapter 10 (index 9) question 9 — economies of scale in product life cycle; ans B (Growth)
     (9, 9): '''
@@ -2565,27 +2569,31 @@ progress. The following data are available for last period:</p>
     <th>Process A</th>
     <th>Process B</th>
   </tr>
-  <tr>
+  <tr style="cursor:pointer" data-ans-row="C">
     <td style="text-align:left">A</td>
-    <td class="green-cell">Abnormal Loss</td>
+    <td>Abnormal Loss</td>
     <td>Abnormal Gain</td>
   </tr>
-  <tr>
+  <tr style="cursor:pointer" data-ans-row="B">
     <td style="text-align:left">B</td>
     <td>Abnormal Gain</td>
-    <td class="green-cell">Abnormal Gain</td>
+    <td>Abnormal Gain</td>
   </tr>
-  <tr>
+  <tr style="cursor:pointer;background:rgba(34,197,94,.08)" data-ans-row="C">
     <td style="text-align:left">C</td>
-    <td class="green-cell">Abnormal Loss</td>
-    <td class="green-cell">Abnormal Gain</td>
+    <td class="green-cell" style="cursor:pointer">Abnormal Loss</td>
+    <td class="green-cell" style="cursor:pointer">Abnormal Gain</td>
   </tr>
-  <tr>
+  <tr style="cursor:pointer" data-ans-row="D">
     <td style="text-align:left">D</td>
     <td>Abnormal Gain</td>
     <td>Abnormal Loss</td>
   </tr>
 </table>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">A: Abnormal Loss / Abnormal Gain</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">B: Abnormal Gain / Abnormal Gain</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">C: Abnormal Loss / Abnormal Gain</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">D: Abnormal Gain / Abnormal Loss</span></div>
 ''',
     # Chapter 23 (index 22) question 18 — adverse sales volume profit variance; ans 1100
     (22, 18): '''
@@ -3003,14 +3011,18 @@ progress. The following data are available for last period:</p>
     <td class="green-cell">4.04%</td>
     <td class="green-cell">4.66%</td>
   </tr>
-  <tr>
-    <td style="text-align:left">D</td>
-    <td>4.04%</td>
-    <td>5.00%</td>
-  </tr>
-</table>
-''',
-    # Chapter 6 (index 5) question 7 — reduction in profit if marginal instead of absorption costing; ans 10000
+     <tr>
+     <td style="text-align:left">D</td>
+     <td>4.04%</td>
+     <td>5.00%</td>
+   </tr>
+ </table>
+ <div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">A: 4.00% / 4.66%</span></div>
+ <div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">B: 4.00% / 5.00%</span></div>
+ <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">C: 4.04% / 4.66%</span></div>
+ <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">D: 4.04% / 5.00%</span></div>
+ ''',
+     # Chapter 6 (index 5) question 7 — reduction in profit if marginal instead of absorption costing; ans 10000
     (5, 7): '''
 <p style="margin-bottom:10px">A company has budgeted the following unit costs and revenue of a product:</p>
 <table class="fixed-table">
@@ -3385,10 +3397,10 @@ progress. The following data are available for last period:</p>
     # Chapter 16 (index 15) question 7 — present value of lease payments; ans A
     (15, 7): '''
 <p style="margin-bottom:10px">What is the present value of the lease payments?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$XX,XXX</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$XX,XXX</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$XX,XXX</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$XX,XXX</span></div>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$12,510</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$11,373</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$9,510</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$15,000</span></div>
 ''',
     # Chapter 18 (index 17) question 4 — budgeted cost of goods sold; ans C
     (17, 4): '''
@@ -4229,6 +4241,8 @@ ANS_OVERRIDE = {
     (2, 7): 'A',
     (2, 10): 'C',
     (5, 4): 'C',
+    (6, 2): 'C',
+    (6, 9): 'C',
 }
 
 def q_override_body(ch_idx, num):
