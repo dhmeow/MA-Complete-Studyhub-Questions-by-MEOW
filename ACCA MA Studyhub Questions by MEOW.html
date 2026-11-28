@@ -593,6 +593,7 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .q-reveal.done{cursor:default;color:#dcfce7;background:rgba(34,197,94,.14);
   border-color:rgba(34,197,94,.45)}
 .q-reveal[disabled]{cursor:default;opacity:.62}
+.q-reveal.done[disabled]{opacity:.92}
 
 /* ---------- option picking ---------- */
 .q.pick .opt{cursor:pointer;border-radius:12px;padding:9px 10px;margin:2px -6px;
@@ -1213,7 +1214,10 @@ function revealAnswer(q){
     t._timer = setTimeout(()=>t.classList.remove('show'), 8000);
   }
   const btn = q.querySelector('.q-reveal');
-  if (btn) btn.disabled = true;
+  if (btn) {
+    btn.classList.add('done');
+    btn.disabled = true;
+  }
 }
 document.addEventListener('click', e=>{
   const chip = e.target.closest && e.target.closest('.kchip');

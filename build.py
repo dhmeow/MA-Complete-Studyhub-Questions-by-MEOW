@@ -3,6 +3,13 @@
 import json, re, os, sys, base64, html, zipfile
 from collections import defaultdict
 
+# Absolute origin used by the share metadata. Override it when hosting a copy
+# somewhere else so link previews point at that copy's own image:
+#   SITE_URL=https://example.com python3 build.py
+SITE_URL = os.environ.get(
+    'SITE_URL', 'https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site'
+).rstrip('/')
+
 RAW = json.load(open('raw_questions.json'))
 
 CHAPTERS = [
@@ -5261,6 +5268,7 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .q-reveal.done{cursor:default;color:#dcfce7;background:rgba(34,197,94,.14);
   border-color:rgba(34,197,94,.45)}
 .q-reveal[disabled]{cursor:default;opacity:.62}
+.q-reveal.done[disabled]{opacity:.92}
 
 /* ---------- option picking ---------- */
 .q.pick .opt{cursor:pointer;border-radius:12px;padding:9px 10px;margin:2px -6px;
@@ -5550,7 +5558,10 @@ function revealAnswer(q){
     t._timer = setTimeout(()=>t.classList.remove('show'), 8000);
   }
   const btn = q.querySelector('.q-reveal');
-  if (btn) btn.disabled = true;
+  if (btn) {
+    btn.classList.add('done');
+    btn.disabled = true;
+  }
 }
 document.addEventListener('click', e=>{
   const chip = e.target.closest && e.target.closest('.kchip');
@@ -5762,22 +5773,22 @@ html_doc = f'''<!DOCTYPE html>
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
 <meta name="description" content="All ACCA MA Studyhub questions, chapter by chapter, with a collapsible answer key at the end of every chapter.">
-<link rel="canonical" href="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/">
+<link rel="canonical" href="{SITE_URL}/">
 <meta name="theme-color" content="#0a0a0b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ACCA MA Studyhub Questions by MEOW">
 <meta property="og:title" content="ACCA MA \u2014 Complete Studyhub Questions by MEOW">
 <meta property="og:description" content="Every ACCA MA Studyhub question, chapter by chapter, with an answer key at the end of each chapter.">
-<meta property="og:url" content="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/">
-<meta property="og:image" content="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/og-home.jpg">
-<meta property="og:image:secure_url" content="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/og-home.jpg">
-<link rel="image_src" href="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/og-home.jpg">
+<meta property="og:url" content="{SITE_URL}/">
+<meta property="og:image" content="{SITE_URL}/og-home.jpg">
+<meta property="og:image:secure_url" content="{SITE_URL}/og-home.jpg">
+<link rel="image_src" href="{SITE_URL}/og-home.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Homepage of ACCA MA Studyhub Questions by MEOW">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/og-home.jpg">
+<meta name="twitter:image" content="{SITE_URL}/og-home.jpg">
 <meta name="twitter:title" content="ACCA MA \u2014 Complete Studyhub Questions by MEOW">
 <meta name="twitter:description" content="Every ACCA MA Studyhub question, chapter by chapter, with an answer key at the end of each chapter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
