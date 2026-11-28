@@ -1553,25 +1553,38 @@ progress. The following data are available for last period:</p>
     <th>$</th>
   </tr>
   <tr>
-    <td style="text-align:left">Turnover</td>
-    <td>300,000</td>
+    <td style="text-align:left">Sales</td>
+    <td>24,000</td>
   </tr>
   <tr>
-    <td style="text-align:left">Operating profit</td>
-    <td>45,000</td>
+    <td style="text-align:left">Direct costs</td>
+    <td>(10,000)</td>
   </tr>
   <tr>
-    <td style="text-align:left">Non-controllable costs</td>
-    <td>6,000</td>
+    <td style="text-align:left">Contribution</td>
+    <td>14,000</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Allocated costs (directly relating to the division)</td>
+    <td>(2,000)</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Apportioned head office costs</td>
+    <td>(1,000)</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Divisional profits</td>
+    <td>11,000</td>
   </tr>
 </table>
 <p style="margin-bottom:10px">$80,000 capital employed is controllable by the division.</p>
 <p style="margin-bottom:10px">16. What is the controllable return on investment for the division for the period (to the nearest %)?</p>
 <div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">15%</span></div>
 <div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">18%</span></div>
-<div class="opt" data-k="C"><span class="opt-v">14%</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">14%</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">16%</span></div>
 ''',
+
     # Chapter 17 (index 16) question 7 — which project to undertake; ans B
     (16, 7): '''
 <p style="margin-bottom:10px">An organisation has three investment opportunities, A, B and C. The following data is available:</p>
@@ -4272,6 +4285,26 @@ progress. The following data are available for last period:</p>
     <td class="tf-cell" data-stmt="false">&nbsp;</td>
   </tr>
 </table>
+''',
+    # Chapter 24 (index 23) question 5 — Big Mart supermarket expansion; ans B
+    (23, 5): '''
+<p style="margin-bottom:10px">Big Mart is an international supermarket group that is well established in Homeland.</p>
+<p style="margin-bottom:10px">The company has proposed opening up a chain of supermarkets in Awayland.</p>
+<p style="margin-bottom:10px">5. Which of the following circumstances in Awayland is most likely to have a favourable effect on the performance of the proposed chain?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">There is a minimum wage.</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Real incomes have increased considerably over the last five years.</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Inflation has risen considerably in the last two years.</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">The rate of unemployment is very low.</span></div>
+''',
+    # Chapter 24 (index 23) question 5 — Big Mart supermarket expansion; ans B
+    (23, 5): '''
+<p style="margin-bottom:10px">Big Mart is an international supermarket group that is well established in Homeland.</p>
+<p style="margin-bottom:10px">The company has proposed opening up a chain of supermarkets in Awayland.</p>
+<p style="margin-bottom:10px">5. Which of the following circumstances in Awayland is most likely to have a favourable effect on the performance of the proposed chain?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">There is a minimum wage.</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Real incomes have increased considerably over the last five years.</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Inflation has risen considerably in the last two years.</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">The rate of unemployment is very low.</span></div>
 ''',
     # Chapter 24 (index 23) question 10 - balanced scorecard T/F
     (23, 10): '''
