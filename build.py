@@ -1245,47 +1245,66 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$58,200</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$59,200</span></div>
 ''',
-    # Chapter 8 (index 7) question 21 — cost behaviour classification; which cost types are which
+    # Chapter 8 (index 7) question 21 — flexible budget cost classification; ans C
+    # PDF p73: costs per unit at two activity levels (10,000 and 15,000 units). Replaced wrong Q_OVERRIDE.
     (7, 21): '''
-<p style="margin-bottom:10px">A manufacturing company has four types of cost (identified as T1, T2, T3 and T4).</p>
-<p style="margin-bottom:10px">The total cost for each type at two different production levels is:</p>
+<p style="margin-bottom:10px">A company has prepared flexible budgets at two activity levels. The costs per unit of three costs are as follows:</p>
 <table class="fixed-table">
   <tr>
-    <th style="text-align:left">Cost type</th>
-    <th>Total cost for 125 units</th>
-    <th>Total cost for 180 units</th>
+    <th style="text-align:left">Activity level (units)</th>
+    <th>10,000</th>
+    <th>15,000</th>
   </tr>
   <tr>
-    <td style="text-align:left">T1</td>
-    <td>$1,000</td>
-    <td>$1,260</td>
+    <td style="text-align:left">X</td>
+    <td>$3.0 per unit</td>
+    <td>$2.0 per unit</td>
   </tr>
   <tr>
-    <td style="text-align:left">T2</td>
-    <td>$1,750</td>
-    <td>$2,520</td>
+    <td style="text-align:left">Y</td>
+    <td>$1.0 per unit</td>
+    <td>$1.0 per unit</td>
   </tr>
   <tr>
-    <td style="text-align:left">T3</td>
-    <td>$2,475</td>
-    <td>$2,826</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">T4</td>
-    <td>$3,225</td>
-    <td>$4,644</td>
+    <td style="text-align:left">Z</td>
+    <td>$3.5 per unit</td>
+    <td>$3.0 per unit</td>
   </tr>
 </table>
-<p style="margin-bottom:10px">Which of the following statements is/are true?</p>
-<div class="numitem"><span class="numitem-k">1</span><span>T1 is a semi-variable cost</span></div>
-<div class="numitem"><span class="numitem-k">2</span><span>T2 is a variable cost</span></div>
-<div class="numitem"><span class="numitem-k">3</span><span>T3 is a fixed cost</span></div>
-<div class="numitem"><span class="numitem-k">4</span><span>T4 is a semi-variable cost</span></div>
-<p style="margin-bottom:10px">Which statements are correct?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">1 and 2 only</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">1 and 4 only</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">2 and 3 only</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">3 and 4 only</span></div>
+<p style="margin-bottom:10px">All three costs behave in a linear manner with respect to activity.</p>
+<p style="margin-bottom:10px">21. How should each of these costs be classified?</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">&nbsp;</th>
+    <th>X</th>
+    <th>Y</th>
+    <th>Z</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">A</td>
+    <td>Variable</td>
+    <td>Fixed</td>
+    <td>Semi-variable</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">B</td>
+    <td>Variable</td>
+    <td>Fixed</td>
+    <td>Variable</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">C</td>
+    <td class="green-cell">Fixed</td>
+    <td class="green-cell">Variable</td>
+    <td class="green-cell">Semi-variable</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">D</td>
+    <td>Fixed</td>
+    <td>Variable</td>
+    <td>Fixed</td>
+  </tr>
+</table>
 ''',
     # Chapter 23 (index 22) question 38 — actual contribution; ans 22000
     (22, 38): '''
@@ -1669,48 +1688,6 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$57,000</span></div>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$58,200</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$59,500</span></div>
-''',
-    # Chapter 8 (index 7) question 21 — cost behaviour: which types are which; ans C (1,2,4)
-    (7, 21): '''
-<p style="margin-bottom:10px">A manufacturing company has four types of cost (identified as T1, T2, T3 and T4).</p>
-<p style="margin-bottom:10px">The total cost for each type at two different production levels is:</p>
-<table class="fixed-table">
-  <tr>
-    <th style="text-align:left">Cost type</th>
-    <th>Total cost for 125 units</th>
-    <th>Total cost for 180 units</th>
-  </tr>
-  <tr>
-    <td style="text-align:left">T1</td>
-    <td>$1,000</td>
-    <td>$1,260</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">T2</td>
-    <td>$1,750</td>
-    <td>$2,520</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">T3</td>
-    <td>$2,475</td>
-    <td>$2,826</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">T4</td>
-    <td>$3,225</td>
-    <td>$4,644</td>
-  </tr>
-</table>
-<p style="margin-bottom:10px">Which of the following statements is/are true?</p>
-<div class="numitem"><span class="numitem-k">1</span><span>T1 is a semi-variable cost</span></div>
-<div class="numitem"><span class="numitem-k">2</span><span>T2 is a variable cost</span></div>
-<div class="numitem"><span class="numitem-k">3</span><span>T3 is a fixed cost</span></div>
-<div class="numitem"><span class="numitem-k">4</span><span>T4 is a semi-variable cost</span></div>
-<p style="margin-bottom:10px">Which statements are correct?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">1 and 2 only</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">1 and 4 only</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">1, 2 and 4 only</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">2, 3 and 4 only</span></div>
 ''',
     # Chapter 23 (index 22) question 38 — actual contribution; ans 22000
     (22, 38): '''
