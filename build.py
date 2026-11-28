@@ -4915,12 +4915,21 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
   border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);
   font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:#e6d6d8;
   box-shadow:0 1px 0 rgba(255,255,255,.25) inset;backdrop-filter:blur(10px)}
-.credits-big .cb-name{position:relative;z-index:2;font-size:clamp(50px,10vw,92px);
-  font-weight:700;letter-spacing:.17em;line-height:1;padding-left:.17em;
-  background:linear-gradient(100deg,#fff 8%,#ffcfd5 26%,#ff3347 48%,#fff 66%,#ff8e9a 84%,#fff 96%);
-  background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  -webkit-text-fill-color:transparent;filter:drop-shadow(0 18px 46px rgba(224,27,46,.5));
-  animation:sheen 8s linear infinite,creditBob 6s var(--ease) infinite}
+.credits-big .cb-name{position:relative;z-index:2;display:flex;gap:.13em;
+  font-size:clamp(50px,10vw,92px);font-weight:700;line-height:1;
+  filter:drop-shadow(0 18px 46px rgba(224,27,46,.55));
+  animation:creditBob 6s var(--ease) infinite}
+.credits-big .cb-name b{display:inline-block;font-weight:inherit;
+  background:linear-gradient(100deg,#fff 6%,#ffcfd5 24%,#ff3347 46%,#fff 64%,#ff8e9a 82%,#fff 98%);
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-fill-color:transparent;
+  animation:letterSheen 5.4s linear infinite,letterWave 3.6s var(--ease) infinite;
+  animation-delay:calc(var(--li,0) * .17s),calc(var(--li,0) * .17s)}
+.credits-big:hover .cb-name b{animation-duration:2.4s,1.7s}
+@keyframes letterSheen{from{background-position:0% 50%}to{background-position:300% 50%}}
+@keyframes letterWave{0%,100%{transform:translateY(0)}
+  30%{transform:translateY(-11px)}
+  62%{transform:translateY(4px)}}
 .credits-big .cb-note{position:relative;z-index:2;font-size:10.5px;letter-spacing:.24em;
   text-transform:uppercase;color:#a9a3aa}
 @keyframes creditGlow{from{transform:translateX(-50%) scale(.92);opacity:.65}
@@ -4953,6 +4962,71 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
   35%{opacity:1;transform:scale(1.05) rotate(45deg)}
   60%{opacity:.75;transform:scale(.8) rotate(90deg)}
   80%{opacity:0;transform:scale(.4) rotate(120deg)}}
+.credits-big .cb-aurora{position:absolute;inset:-45%;z-index:0;pointer-events:none;
+  background:conic-gradient(from 0deg,rgba(255,51,71,.55),rgba(96,124,255,.32) 28%,
+    rgba(255,186,92,.26) 52%,rgba(255,51,71,.42) 74%,rgba(96,124,255,.3));
+  filter:blur(52px);opacity:.6;animation:auroraSpin 16s linear infinite}
+.credits-big:hover .cb-aurora{opacity:.85;animation-duration:8s}
+.credits-big .cb-ring{position:absolute;inset:0;z-index:5;border-radius:30px;padding:1.5px;
+  pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 60%,rgba(255,51,71,.9) 74%,
+    rgba(255,228,232,.95) 81%,transparent 90%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;animation:ringSpin 7s linear infinite}
+.credits-big:hover .cb-ring{animation-duration:3.4s}
+@keyframes ringSpin{to{transform:rotate(1turn)}}
+@keyframes auroraSpin{0%{transform:rotate(0deg) scale(.9)}
+  50%{transform:rotate(180deg) scale(1.1)}
+  100%{transform:rotate(360deg) scale(.9)}}
+.credits-big .cb-dust{position:absolute;inset:0;z-index:3;border-radius:inherit;
+  overflow:hidden;pointer-events:none}
+.credits-big .cb-dust i{position:absolute;bottom:-8px;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle,#fff,rgba(255,214,220,.9) 46%,transparent 72%);
+  box-shadow:0 0 8px rgba(255,120,135,.9),0 0 18px rgba(255,51,71,.55);
+  opacity:0;animation:dustRise 7.5s linear infinite}
+.credits-big .cb-dust i:nth-child(1){left:6%;--dx:22px;animation-delay:.2s}
+.credits-big .cb-dust i:nth-child(2){left:15%;--dx:-14px;width:4px;height:4px;animation-delay:2.6s}
+.credits-big .cb-dust i:nth-child(3){left:24%;--dx:18px;animation-delay:4.1s}
+.credits-big .cb-dust i:nth-child(4){left:33%;--dx:-20px;width:3px;height:3px;animation-delay:1.3s}
+.credits-big .cb-dust i:nth-child(5){left:42%;--dx:12px;width:6px;height:6px;animation-delay:5.2s}
+.credits-big .cb-dust i:nth-child(6){left:52%;--dx:-18px;animation-delay:3.4s}
+.credits-big .cb-dust i:nth-child(7){left:61%;--dx:24px;width:4px;height:4px;animation-delay:.9s}
+.credits-big .cb-dust i:nth-child(8){left:70%;--dx:-12px;animation-delay:6s}
+.credits-big .cb-dust i:nth-child(9){left:79%;--dx:16px;width:3px;height:3px;animation-delay:2s}
+.credits-big .cb-dust i:nth-child(10){left:88%;--dx:-22px;width:6px;height:6px;animation-delay:4.7s}
+.credits-big .cb-dust i:nth-child(11){left:94%;--dx:10px;animation-delay:1.7s}
+@keyframes dustRise{0%{opacity:0;transform:translate3d(0,0,0) scale(.5)}
+  14%{opacity:1}
+  70%{opacity:.85}
+  100%{opacity:0;transform:translate3d(var(--dx,10px),-210px,0) scale(1.25)}}
+.credits-big .ig-link{position:relative;z-index:4;margin-top:10px;display:inline-flex;
+  align-items:center;gap:11px;padding:8px 18px 8px 9px;border-radius:999px;text-decoration:none;
+  border:1px solid rgba(255,51,71,.55);
+  background:linear-gradient(120deg,rgba(224,27,46,.16),rgba(255,255,255,.05));
+  box-shadow:0 0 0 4px rgba(224,27,46,.07),0 1px 0 rgba(255,255,255,.25) inset,
+    0 18px 42px -26px rgba(224,27,46,.95);
+  transition:transform .45s var(--ease),border-color .45s,box-shadow .45s,background .45s}
+.credits-big .ig-link:hover{transform:translateY(-3px) scale(1.03);border-color:rgba(255,51,71,.95);
+  background:linear-gradient(120deg,rgba(224,27,46,.32),rgba(255,51,71,.12));
+  box-shadow:0 0 0 6px rgba(224,27,46,.13),0 1px 0 rgba(255,255,255,.32) inset,
+    0 24px 56px -22px rgba(255,51,71,1)}
+.credits-big .ig-ic{position:relative;flex:none;width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;color:#ff5567;
+  border:1.5px solid rgba(255,51,71,.85);background:rgba(224,27,46,.14);
+  animation:igPulse 3.2s var(--ease) infinite}
+.credits-big .ig-ic::before{content:"";position:absolute;inset:-5px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 58%,rgba(255,51,71,.95) 78%,transparent 92%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+  animation:ringSpin 4.5s linear infinite}
+.credits-big .ig-ic svg{width:19px;height:19px;position:relative;z-index:1}
+.credits-big .ig-txt{font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+  font-weight:600;color:#f3dfe2;transition:color .35s}
+.credits-big .ig-link:hover .ig-txt{color:#fff}
+@keyframes igPulse{0%,100%{box-shadow:0 0 14px rgba(224,27,46,.45),0 0 0 3px rgba(255,51,71,.08) inset}
+  50%{box-shadow:0 0 27px rgba(255,51,71,.85),0 0 0 3px rgba(255,51,71,.2) inset}}
 .foot-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
   margin-top:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6a6a72}
 
@@ -5509,10 +5583,25 @@ html_doc = f'''<!DOCTYPE html>
 
     <footer class="site">
       <div class="credits-big">
+        <span class="cb-aurora" aria-hidden="true"></span>
+        <span class="cb-ring" aria-hidden="true"></span>
         <span class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="cb-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         <span class="cb-label">All credits to</span>
-        <span class="cb-name">MEOW</span>
+        <span class="cb-name"><b style="--li:0">M</b><b style="--li:1">E</b><b style="--li:2">O</b><b style="--li:3">W</b></span>
         <span class="cb-note">Compiled &amp; shared by MEOW</span>
+        <a class="ig-link" href="https://instagram.com/itsonlymmmm" target="_blank"
+           rel="noopener noreferrer" aria-label="MEOW on Instagram, @itsonlymmmm">
+          <span class="ig-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5.4"/>
+              <circle cx="12" cy="12" r="4.2"/>
+              <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span class="ig-txt">@itsonlymmmm</span>
+        </a>
       </div>
       <div class="foot-row">
         <span>ACCA MA · Studyhub Questions</span>
