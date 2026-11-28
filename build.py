@@ -4544,14 +4544,12 @@ progress. The following data are available for last period:</p>
 
     # Chapter 17 (index 16) question 1 — planning and control cycle; ans D
     (16, 1): '''
-<p style="margin-bottom:10px">1. Which of the following are involved in the planning and control cycle?</p>
-<p style="margin-bottom:10px">1. The identification of alternative courses of action</p>
-<p style="margin-bottom:10px">2. The preparation of annual budgets</p>
-<p style="margin-bottom:10px">3. Responding to differences between actual and planned performance</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">1 and 2 only</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">1 and 3 only</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">2 and 3 only</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">1, 2 and 3</span></div>
+<p style="margin-bottom:10px">A company is planning a project to manufacture a new product for an existing customer.</p>
+<p style="margin-bottom:10px">1. In a short-term decision-making context, which of the following would be a relevant cash flow?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Specific development costs already incurred</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">The cost of special material which will be purchased</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Depreciation on existing non-current assets</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">The original cost of raw materials currently in inventory which will be used on the project</span></div>
 ''',
 
     # Chapter 17 (index 16) question 7 — investment appraisal; project ranking; ans B
