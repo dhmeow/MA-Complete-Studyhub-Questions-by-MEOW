@@ -226,6 +226,16 @@ progress. The following data are available for last period:</p>
 </table>
 ''',
     # Chapter 22 (index 21) question 10 — expected value table + options (reformatted from PDF literal text); ans CD
+    # Chapter 21 (index 20) question 9 — diagram type: line graph (energy costs); ans B
+    (20, 9): '''
+<p style="margin-bottom:10px">A cost accountant needs to ascertain whether energy costs in the factory are variable or semi variable. For each working day last week, he recorded daily output and the associated energy cost for the day. He has plotted the values on the diagram below, where the horizontal axis shows each day's output in units and the vertical axis shows the total energy cost for the day.</p>
+<img class="fig" data-src="d642e1e14a7d85e7.png" alt="Line graph of energy cost against daily output" style="max-width:100%">
+<p style="margin-bottom:10px">9. Which of the following describes the diagram?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Scatter diagram</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Line graph</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Bar chart</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Component bar chart</span></div>
+''',
     (21, 10): '''
 <p style="margin-bottom:10px">A project will cost $11.5 million. The forecasted revenue arising for two possible economic conditions are shown in the table below:</p>
 <table class="fixed-table">
@@ -1000,9 +1010,11 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$42,500</span></div>
 ''',
     # Chapter 22 (index 21) question 13 — descriptive vs inferential analysis; classification table
+    # Chapter 22 (index 21) question 13 — descriptive vs inferential analysis; classification table; ans B (inferential)
+    # Chapter 22 (index 21) question 13 — descriptive vs inferential analysis; classification table; ans B (inferential)
     (21, 13): '''
 <p style="margin-bottom:10px">13. Do the following statements relate to descriptive or inferential analysis?</p>
-<table class="fixed-table">
+<table class="fixed-table tf-table" data-key="BF">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>Descriptive</th>
@@ -1010,18 +1022,18 @@ progress. The following data are available for last period:</p>
   </tr>
   <tr>
     <td style="text-align:left">Examples include the mean, median and mode</td>
-    <td class="opt" data-k="A">&nbsp;</td>
-    <td class="opt" data-k="B">&nbsp;</td>
+    <td class="tf-cell" data-stmt="descriptive">&nbsp;</td>
+    <td class="tf-cell" data-stmt="inferential">&nbsp;</td>
   </tr>
   <tr>
-    <td style="text-align:left">It doesn\'t allow for conclusions to be drawn</td>
-    <td class="opt" data-k="A">&nbsp;</td>
-    <td class="opt" data-k="B">&nbsp;</td>
+    <td style="text-align:left">It doesn't allow for conclusions to be drawn</td>
+    <td class="tf-cell" data-stmt="descriptive">&nbsp;</td>
+    <td class="tf-cell" data-stmt="inferential">&nbsp;</td>
   </tr>
   <tr>
     <td style="text-align:left">An example includes regression analysis</td>
-    <td class="opt" data-k="A">&nbsp;</td>
-    <td class="opt" data-k="B">&nbsp;</td>
+    <td class="tf-cell" data-stmt="descriptive">&nbsp;</td>
+    <td class="green-cell" data-stmt="inferential">&nbsp;</td>
   </tr>
 </table>
 ''',
@@ -1158,6 +1170,7 @@ progress. The following data are available for last period:</p>
     (20, 8): '''
 <p style="margin-bottom:10px">Total revenues for a company for the most recent financial year were $1,000 million.</p>
 <p style="margin-bottom:10px">These have been presented in the following pie chart, analysed by geographic region:</p>
+<img class="fig" data-src="1947cf85cf0b3e6d.png" alt="Pie chart of revenue by geographic region" style="max-width:60%">
 <p style="margin-bottom:10px">The angle of the section relating to Africa is 54 degrees.</p>
 <p style="margin-bottom:10px">What was the revenue from Africa?</p>
 <div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$150 million</span></div>
@@ -1750,6 +1763,41 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">3,157 units</span></div>
 ''',
     # Chapter 22 (index 21) question 3 — expected sales volume using probabilities; ans 55000
+    # Chapter 22 (index 21) question 1 — mean value of credit note; ans C ($116.17)
+    (21, 1): '''
+<p style="margin-bottom:10px">A company issued credit notes last month with the following distribution.</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">Value to the nearest $</th>
+    <th>Number of observations</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">0 – 49</td>
+    <td>6</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">50 – 99</td>
+    <td>8</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">100 – 199</td>
+    <td>6</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">200 – 299</td>
+    <td>3</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">300 – 499</td>
+    <td>1</td>
+  </tr>
+</table>
+<p style="margin-bottom:10px">1. What is the mean value of a credit note?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$114.08</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$114.58</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$116.17</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$116.67</span></div>
+''',
     (21, 3): '''
 <p style="margin-bottom:10px">A company is considering the introduction of a new product. The following data has been collected by market research, relating to sales volume in the first year:</p>
 <table class="fixed-table">
@@ -1975,6 +2023,42 @@ progress. The following data are available for last period:</p>
 ''',
     # Chapter 22 (index 21) question 1 — mean value of credit note; ans 94
     # Chapter 23 (index 22) question 15 — fixed production overhead capacity variance; ans B
+    # Chapter 23 (index 22) question 14 — sales price and sales volume contribution variances; ans A
+    (22, 14): '''
+<p style="margin-bottom:10px">A company's budgeted sales for last month were 10,000 units with a standard selling price of $20 per unit and a contribution of $0.40 for every $1 of revenue. Last month actual sales of 10,500 units with total revenue of $204,750 were achieved.</p>
+<p style="margin-bottom:10px">14. What were the sales price and sales volume contribution variances?</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">&nbsp;</th>
+    <th>Sales price variance ($)</th>
+    <th>Sales volume contribution variance ($)</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">A</td>
+    <td>5,250 adverse</td>
+    <td class="green-cell">4,000 favourable</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">B</td>
+    <td>5,250 adverse</td>
+    <td>4,000 adverse</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">C</td>
+    <td>5,000 adverse</td>
+    <td>4,000 favourable</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">D</td>
+    <td>5,000 adverse</td>
+    <td>4,000 adverse</td>
+  </tr>
+</table>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Sales price $5,250 adverse; Sales volume contribution $4,000 favourable</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Sales price $5,250 adverse; Sales volume contribution $4,000 adverse</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Sales price $5,000 adverse; Sales volume contribution $4,000 favourable</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Sales price $5,000 adverse; Sales volume contribution $4,000 adverse</span></div>
+''',
     (22, 15): '''
 <p style="margin-bottom:10px">A company uses standard absorption costing. The standard fixed production overhead rate is $15 per hour.</p>
 <table class="fixed-table">
@@ -2368,6 +2452,33 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Decline</span></div>
 ''',
     # Chapter 23 (index 22) question 45 — actual contribution from flexed budget; ans 213000
+    # Chapter 23 (index 22) question 44 — total variable cost variance; ans A ($9,000 adverse)
+    (22, 44): '''
+<p style="margin-bottom:10px">A company uses standard marginal costing. Its budgeted contribution for the last month was $20,000. The actual contribution for the month was $15,000, and the following variances have been calculated:</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">Variance</th>
+    <th>Amount</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">Sales volume contribution variance</td>
+    <td>$5,000 adverse</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Sales price variance</td>
+    <td>$9,000 favourable</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Fixed overhead expenditure variance</td>
+    <td>$3,000 favourable</td>
+  </tr>
+</table>
+<p style="margin-bottom:10px">44. What was the total variable cost variance?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$9,000 adverse</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$9,000 favourable</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$12,000 adverse</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$12,000 favourable</span></div>
+''',
     (22, 45): '''
 <p style="margin-bottom:10px">The following variances occurred last period:</p>
 <table class="fixed-table">
