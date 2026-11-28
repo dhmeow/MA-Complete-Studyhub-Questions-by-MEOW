@@ -502,10 +502,10 @@ progress. The following data are available for last period:</p>
   </tr>
 </table>
 <p style="margin-bottom:10px">After the reapportionment of service cost centre costs has been carried out using a method that fully recognises the reciprocal service arrangements between the service cost centres, what is the total overhead for production cost centre P?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$124,500</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$126,100</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$127,000</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$128,500</span></div>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$122,400</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$124,716</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$126,000</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$127,000</span></div>
 ''',
     # Chapter 5 (index 4) question 10 — repeated distribution method; ans $75467
     (4, 10): '''
@@ -693,10 +693,10 @@ progress. The following data are available for last period:</p>
   </tr>
 </table>
 <p style="margin-bottom:10px">What is the four quarter centred moving average of sales units for quarter 4, 20X6?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">2,500 units</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">5,025 units</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">5,000 units</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">10,000 units</span></div>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">2,500</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">5,025</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">5,000</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">10,000</span></div>
 ''',
     # Chapter 21 (index 20) question 7 — revenue by product (stacked bar chart); ans B
     (20, 7): '''
@@ -2343,15 +2343,10 @@ progress. The following data are available for last period:</p>
   </tr>
 </table>
 <p style="margin-bottom:10px">15. Which TWO of the following labour costs would be included in transaction (3)?</p>
-<div class="numitem"><span class="numitem-k">A</span><span>Direct labour</span></div>
-<div class="numitem"><span class="numitem-k">B</span><span>Overtime</span></div>
-<div class="numitem"><span class="numitem-k">C</span><span>Idle time</span></div>
-<div class="numitem"><span class="numitem-k">D</span><span>Sick pay – direct labour</span></div>
-<p style="margin-bottom:10px">Which statements are correct?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">A and B only</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">A and C only</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">C and D only</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">B and D only</span></div>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Direct labour</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Overtime</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Idle time</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Sick pay – direct labour</span></div>
 ''',
     # Chapter 23 (index 22) question 24 — sales volume profit variance; ans 800 F
     (22, 24): '''
@@ -4656,7 +4651,7 @@ ANS_OVERRIDE = {
     (2, 2): 'D',
     (2, 7): 'A',
     (2, 10): 'C',
-    (5, 4): 'C',
+    (5, 4): 'D',
     (6, 2): 'C',
     (6, 9): 'C',
     (17, 4): 'C',
