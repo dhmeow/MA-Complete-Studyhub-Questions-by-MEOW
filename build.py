@@ -1014,7 +1014,7 @@ progress. The following data are available for last period:</p>
     # Chapter 22 (index 21) question 13 — descriptive vs inferential analysis; classification table; ans B (inferential)
     (21, 13): '''
 <p style="margin-bottom:10px">13. Do the following statements relate to descriptive or inferential analysis?</p>
-<table class="fixed-table tf-table" data-key="BF">
+<table class="fixed-table tf-table" data-key="DI">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>Descriptive</th>
