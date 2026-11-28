@@ -369,46 +369,40 @@ progress. The following data are available for last period:</p>
 ''',
     # Chapter 18 (index 17) question 2 — expected production cost; ans C
     (17, 2): '''
-<p style="margin-bottom:10px">A company has the following budget for next month:</p>
+<p style="margin-bottom:10px">Ratty has budgeted next month's sales at 2,500 units. Opening and closing inventories are as follows:</p>
 <table class="fixed-table">
   <tr>
     <th style="text-align:left">&nbsp;</th>
-    <th>$</th>
+    <th>Opening</th>
+    <th>Closing</th>
   </tr>
   <tr>
-    <td style="text-align:left">Sales revenue</td>
-    <td>20,000</td>
+    <td style="text-align:left">Finished goods (units)</td>
+    <td>2,000</td>
+    <td>2,500</td>
   </tr>
   <tr>
-    <td style="text-align:left">Variable production costs</td>
-    <td>5,000</td>
+    <td style="text-align:left">Raw materials (kilos)</td>
+    <td>400</td>
+    <td>1,400</td>
   </tr>
   <tr>
-    <td style="text-align:left">Fixed production costs</td>
-    <td>3,000</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Gross profit</td>
-    <td>12,000</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Variable selling costs</td>
-    <td>1,000</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Fixed selling costs</td>
-    <td>500</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Profit</td>
-    <td>10,500</td>
+    <td style="text-align:left">Work in progress</td>
+    <td>&ndash;</td>
+    <td>&ndash;</td>
   </tr>
 </table>
+<p style="margin-bottom:10px">Each item of finished goods requires:</p>
+<ul style="margin:5px 0 5px 20px">
+  <li>2 kilos of direct material at $3 a kilo</li>
+  <li>1 hour of direct labour at $11 per hour</li>
+  <li>Factory overhead is applied at $7 per direct labour hour</li>
+</ul>
 <p style="margin-bottom:10px">What is the expected production cost for next month?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$2,500</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$3,500</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$8,000</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$8,500</span></div>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$51,000</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$57,600</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$72,000</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$75,000</span></div>
 ''',
     # Chapter 23 (index 22) question 47 — actual profit for the period; ans D
     (22, 47): '''
@@ -453,10 +447,10 @@ progress. The following data are available for last period:</p>
 </table>
 <p style="margin-bottom:10px">The standard profit from actual sales for the period was $240,000.</p>
 <p style="margin-bottom:10px">What was the actual profit for the period?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$239,700</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$240,300</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$249,700</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$250,300</span></div>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$230,100</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$232,100</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$240,200</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$242,200</span></div>
 ''',
     # Chapter 5 (index 4) question 4 — service cost centre reapportionment (reciprocal/repeated); ans D
     (4, 4): '''
@@ -732,8 +726,8 @@ progress. The following data are available for last period:</p>
 <p style="margin-bottom:10px">Which statements are true?</p>
 <div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">1 and 2 only</span></div>
 <div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">1 and 3 only</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">1, 2 and 3 only</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">1, 2, 3 and 4</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">2 and 3 only</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">1, 2 and 3</span></div>
 ''',
     # Chapter 23 (index 22) question 39 — budgeted profit from variances; ans A
     (22, 39): '''
@@ -769,10 +763,10 @@ progress. The following data are available for last period:</p>
   </tr>
 </table>
 <p style="margin-bottom:10px">What was the budgeted profit for last month?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$505,000</span></div>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$485,000</span></div>
 <div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$495,000</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$515,000</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$485,000</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$505,000</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$515,000</span></div>
 ''',
     # Chapter 4 (index 3) question 6 — differential piece-rate; amount payable to employee A; ans B
     (3, 6): '''
@@ -927,10 +921,10 @@ progress. The following data are available for last period:</p>
 </table>
 <p style="margin-bottom:10px">Where P = Price and Q = Quantity</p>
 <p style="margin-bottom:10px">What is the Laspeyre price index for 20X6 (using 20X5 as the base year)?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">106.2</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">110.5</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">116.1</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">120.0</span></div>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">112</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">113</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">117</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">119</span></div>
 ''',
     # Chapter 15 (index 14) question 1 — spreadsheet formula for production units; ans D
     (14, 1): '''
@@ -1166,9 +1160,9 @@ progress. The following data are available for last period:</p>
 <p style="margin-bottom:10px">No other variances arose last period.</p>
 <p style="margin-bottom:10px">What was the actual contribution for the period?</p>
 <div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$295,000</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$300,000</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$305,000</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$313,000</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$305,000</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$303,000</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$297,000</span></div>
 ''',
     # Chapter 6 (index 5) question 3 — absorption vs marginal costing profit; ans $30000
     (5, 3): '''<p style="margin-bottom:10px">The following budgeted information relates to a manufacturing company for the next period:</p>
@@ -2117,36 +2111,32 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$104</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$109</span></div>
 ''',
-    # Chapter 23 (index 22) question 15 — fixed production overhead capacity variance; ans 13500 A
+    # Chapter 23 (index 22) question 15 — fixed production overhead capacity variance; ans B
     (22, 15): '''
-<p style="margin-bottom:10px">A company uses standard marginal costing. The following information relates to last month:</p>
+<p style="margin-bottom:10px">A company uses standard absorption costing. The standard fixed production overhead rate is $15 per hour.</p>
 <table class="fixed-table">
   <tr>
     <th style="text-align:left">&nbsp;</th>
-    <th>Budget</th>
-    <th>Actual</th>
+    <th>Hours</th>
   </tr>
   <tr>
-    <td style="text-align:left">Production (units)</td>
-    <td>10,000</td>
-    <td>9,000</td>
+    <td style="text-align:left">Actual hours worked</td>
+    <td>5,500</td>
   </tr>
   <tr>
-    <td style="text-align:left">Sales (units)</td>
-    <td>10,000</td>
-    <td>9,200</td>
+    <td style="text-align:left">Budgeted hours</td>
+    <td>5,000</td>
   </tr>
   <tr>
-    <td style="text-align:left">Fixed production overheads ($)</td>
-    <td>135,000</td>
-    <td>135,000</td>
+    <td style="text-align:left">Standard hours for actual production</td>
+    <td>4,800</td>
   </tr>
 </table>
 <p style="margin-bottom:10px">What was the fixed production overhead capacity variance?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$13,500 adverse</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$13,500 favourable</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$27,000 adverse</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$27,000 favourable</span></div>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$7,500 adverse</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$7,500 favourable</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$10,500 adverse</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$10,500 favourable</span></div>
 ''',
     # Chapter 23 (index 22) question 40 — valid combination of variances; ans A
     (22, 40): '''
@@ -2925,43 +2915,19 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">4</span></div>
 ''',
     # Chapter 8 (index 7) question 1 — cost behaviour diagram; which statement is consistent; ans A
-    # Chapter 22 (index 21) question 4 — largest coefficient of variation; ans A (Process X)
+    # Chapter 21 (index 20) question 4 — pie chart statements; ans B
     (20, 4): '''
-<p style="margin-bottom:10px">A company operates four processes (W, X, Y and Z) that are used in the manufacture of its products. The data below shows the mean and standard deviation of the output from each process:</p>
-<table class="fixed-table">
-  <tr>
-    <th style="text-align:left">Process</th>
-    <th>Mean output</th>
-    <th>Standard deviation</th>
-  </tr>
-  <tr>
-    <td style="text-align:left">W</td>
-    <td>100</td>
-    <td>10</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">X</td>
-    <td>40</td>
-    <td>5</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Y</td>
-    <td>80</td>
-    <td>8</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Z</td>
-    <td>150</td>
-    <td>12</td>
-  </tr>
-</table>
-<p style="margin-bottom:10px">The process(es) with the largest relative variation, as measured by the coefficient of variation, is/are:</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Process X only</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Process Z only</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Processes X and Y</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Processes W and Y</span></div>
+<p style="margin-bottom:10px">The following statements relate to pie charts:</p>
+<div class="numitem"><span class="numitem-k">1</span><span>They are a graphical representation of relative frequency of quantitative data</span></div>
+<div class="numitem"><span class="numitem-k">2</span><span>Comparisons can be made more accurately with pie charts than with bar charts</span></div>
+<div class="numitem"><span class="numitem-k">3</span><span>The area of each segment is proportional to the percentage it represents</span></div>
+<p style="margin-bottom:10px">Which statements are true?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">1 and 2 only</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">1 and 3 only</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">2 and 3 only</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">1, 2 and 3</span></div>
 ''',
-    # Chapter 26 (index 25) question 14 — effect on ROI and RI of new project (17% return); ans B (ROI down, RI up)
+    # Chapter 21 (index 20) question 7 — revenue by product (stacked bar chart); ans B — effect on ROI and RI of new project (17% return); ans B (ROI down, RI up)
     (25, 14): '''
 <p style="margin-bottom:10px">An investment centre earns a return on investment of 18% and a residual income of $300,000. The cost of capital is 15%. A new project offers a return on capital employed of 17%.</p>
 <p style="margin-bottom:10px">14. If the new project were adopted, would the investment centre's return on investment and residual income increase or decrease?</p>
