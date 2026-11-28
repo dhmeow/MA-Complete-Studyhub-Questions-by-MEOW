@@ -7,7 +7,7 @@ from collections import defaultdict
 # somewhere else so link previews point at that copy's own image:
 #   SITE_URL=https://example.com python3 build.py
 SITE_URL = os.environ.get(
-    'SITE_URL', 'https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site'
+    'SITE_URL', 'https://accameow.vercel.app'
 ).rstrip('/')
 
 RAW = json.load(open('raw_questions.json'))
@@ -5778,7 +5778,7 @@ html_doc = f'''<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ACCA MA Studyhub Questions by MEOW">
 <meta property="og:title" content="ACCA MA \u2014 Complete Studyhub Questions by MEOW">
-<meta property="og:description" content="Every ACCA MA Studyhub question, chapter by chapter, with an answer key at the end of each chapter.">
+<meta property="og:description" content="26 chapters, 370 questions and chapter-wise answer keys.">
 <meta property="og:url" content="{SITE_URL}/">
 <meta property="og:image" content="{SITE_URL}/og-home.jpg">
 <meta property="og:image:secure_url" content="{SITE_URL}/og-home.jpg">
@@ -5790,7 +5790,7 @@ html_doc = f'''<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE_URL}/og-home.jpg">
 <meta name="twitter:title" content="ACCA MA \u2014 Complete Studyhub Questions by MEOW">
-<meta name="twitter:description" content="Every ACCA MA Studyhub question, chapter by chapter, with an answer key at the end of each chapter.">
+<meta name="twitter:description" content="26 chapters, 370 questions and chapter-wise answer keys.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -5928,8 +5928,11 @@ for src_name, out_name in (('og-cover.jpg', 'og-home.jpg'), ('favicon.png', 'fav
         continue
     with open(src_name, 'rb') as src:
         blob = src.read()
-    with open(os.path.join('site', out_name), 'wb') as dst:
-        dst.write(blob)
+    # also drop the asset at the repo root, where static hosts such as Vercel
+    # serve it as /og-home.jpg
+    for dest in (os.path.join('site', out_name), out_name):
+        with open(dest, 'wb') as dst:
+            dst.write(blob)
 print('written %s, site/index.html, %s, %s (%s MB)'
       % (OUT_HTML, OUT_MIRROR, OUT_ZIP,
          round(os.path.getsize(OUT_HTML) / 1e6, 2)))
