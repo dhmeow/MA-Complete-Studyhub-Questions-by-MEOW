@@ -1186,6 +1186,9 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$540 million</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$600 million</span></div>
 ''',
+    # Chapter 4 (index 3) question 4 — overtime premium; ans B [overridden wrongly — removed, raw_questions.json is correct]
+    # (3, 4): REMOVED — was incorrectly containing Ch5 Q4 content; raw_questions.json has the correct "overtime premium" question
+
     # Chapter 4 (index 3) question 5 — premium bonus system; amount payable to employee X; ans 455
     (3, 5): '''
 <p style="margin-bottom:10px">A company operates a premium bonus system by which employees receive a bonus of 75% of the time saved compared with a standard time allowance (at the normal hourly rate). Details relating to employee X are as follows:</p>
@@ -4308,14 +4311,17 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">A customer telephone query about whether the materials in the product have changed</span></div>
 ''',
 
-    # Chapter 4 (index 3) question 4 — labour; total overhead for production cost centre P; ans D
+    # Chapter 4 (index 3) question 4 — overtime premium; ans B
+    # raw_questions.json blocks are truncated (missing continuation words "hours" and "weekends"); PDF is source of truth
     (3, 4): '''
-<p style="margin-bottom:10px">After the reapportionment of service cost centre costs has been carried out using a method that fully recognises the reciprocal service arrangements in the factory, what is the total overhead for production cost centre P?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$122,400</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$124,716</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$126,000</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$127,000</span></div>
-''',    # Chapter 4 (index 3) question 9 — labour; actual hours vs budgeted; ans B
+<p style="margin-bottom:10px">4. What is the &ldquo;overtime premium&rdquo;?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">The additional amount paid for hours worked in excess of the basic working hours</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">The additional payment over and above the normal hourly rate for hours worked in excess of the basic working hours</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">The benefit to the company of not having to pay salaried staff for working at weekends</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">The amount paid for working weekends and national holidays</span></div>
+''',
+
+    # Chapter 4 (index 3) question 9 — labour; actual hours vs budgeted; ans B
     (3, 9): '''
 <p style="margin-bottom:10px">A company uses absorption costing with a pre-determined hourly fixed overhead absorption rate. Last year, the following situations arose:</p>
 <p style="margin-bottom:10px">1. Actual overhead expenditure was less than the budgeted expenditure</p>
