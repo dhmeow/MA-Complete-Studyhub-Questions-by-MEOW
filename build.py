@@ -2066,25 +2066,25 @@ progress. The following data are available for last period:</p>
     <th>Sales price variance</th>
     <th>Direct material price variance</th>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="A">
     <td style="text-align:left">A</td>
     <td>$15,000 A</td>
     <td>$2,000 F</td>
     <td>$8,000 F</td>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="B">
     <td style="text-align:left">B</td>
     <td>$5,000 A</td>
     <td>$2,000 A</td>
     <td>$2,000 F</td>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="C">
     <td style="text-align:left">C</td>
     <td>$15,000 A</td>
     <td>$2,000 A</td>
     <td>$8,000 A</td>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="D">
     <td style="text-align:left">D</td>
     <td>$5,000 A</td>
     <td>$5,000 F</td>
@@ -2678,29 +2678,30 @@ progress. The following data are available for last period:</p>
 ''',
     # Chapter 25 (index 24) question 9 — effect on capital gearing and current ratio; ans A (both increase)
     (24, 9): '''
-<p style="margin-bottom:10px">9. What will be the effect on the company's capital gearing and current ratios if it increases its non-current liabilities?</p>
+<p style="margin-bottom:10px">A company borrows $10,000 repayable in five years' time and immediately uses the loan to repay its overdraft.</p>
+<p style="margin-bottom:10px">9. What will be the effect on the company's capital gearing and current ratios?</p>
 <table class="fixed-table">
   <tr>
     <th style="text-align:left">&nbsp;</th>
     <th>Capital gearing</th>
     <th>Current ratio</th>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="A">
     <td style="text-align:left">A</td>
-    <td class="green-cell">Increase</td>
-    <td class="green-cell">Increase</td>
+    <td>Increase</td>
+    <td>Increase</td>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="B">
     <td style="text-align:left">B</td>
     <td>Increase</td>
     <td>Decrease</td>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="C">
     <td style="text-align:left">C</td>
     <td>Decrease</td>
     <td>Increase</td>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="D">
     <td style="text-align:left">D</td>
     <td>Decrease</td>
     <td>Decrease</td>
@@ -2838,7 +2839,6 @@ progress. The following data are available for last period:</p>
     # Chapter 8 (index 7) question 1 — cost behaviour diagram; which statement is consistent; ans A
     # Chapter 22 (index 21) question 4 — largest coefficient of variation; ans A (Process X)
     (20, 4): '''
-<figure class="fig fig-image" style="max-width:640px"><img data-src="288d670f0dcd39a0.png" alt="Table showing mean and standard deviation of production processes"></figure>
 <p style="margin-bottom:10px">A company operates four processes (W, X, Y and Z) that are used in the manufacture of its products. The data below shows the mean and standard deviation of the output from each process:</p>
 <table class="fixed-table">
   <tr>
@@ -2869,9 +2869,9 @@ progress. The following data are available for last period:</p>
 </table>
 <p style="margin-bottom:10px">The process(es) with the largest relative variation, as measured by the coefficient of variation, is/are:</p>
 <div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Process X only</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Process W only</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Processes W and Y only</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Process Z only</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Process Z only</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Processes X and Y</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Processes W and Y</span></div>
 ''',
     # Chapter 26 (index 25) question 14 — effect on ROI and RI of new project (17% return); ans B (ROI down, RI up)
     (25, 14): '''
@@ -3376,25 +3376,30 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$3.40</span></div>''',
     # Chapter 11 (index 10) question 8 — Blue Co probability distribution; ans C
     (10, 8): '''
-<p style="margin-bottom:10px">Based on past experience, Blue Co estimates the following sales for next month:</p>
+<p style="margin-bottom:10px">Based on past experience, Blue Co estimates the following sales volume in the first week of July 20X4:</p>
 <table class="fixed-table">
   <tr>
-    <th style="text-align:left">Sales</th>
+    <th style="text-align:left">Sales volume (units)</th>
     <th>Probability</th>
   </tr>
   <tr>
-    <td style="text-align:left">100 units</td>
+    <td style="text-align:left">2,000</td>
+    <td>0.3</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">8,000</td>
     <td>0.2</td>
   </tr>
   <tr>
-    <td style="text-align:left">150 units</td>
+    <td style="text-align:left">5,000</td>
     <td>0.5</td>
   </tr>
-  <tr>
-    <td style="text-align:left">200 units</td>
-    <td>0.3</td>
-  </tr>
 </table>
+<p style="margin-bottom:10px">What is the expected sales volume for the week?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">11,000 units</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">2,500 units</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">4,700 units</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">5,500 units</span></div>
 ''',
     # Chapter 22 (index 21) question 6 — normal distribution, late deliveries; ans B
     (21, 6): '''
@@ -3830,24 +3835,25 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">= B4 * 0.7</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">= B4 + C4*0.3 - B4*0.3</span></div>
 ''',
-    # Chapter 25 (index 24) question 7 — effects table (no answer key, no green cells)
+    # Chapter 25 (index 24) question 7 — effect on current & acid test ratio of buying inventory on credit; both decrease
     (24, 7): '''
-<p style="margin-bottom:10px">An increase in the current ratio could be caused by which of the following?</p>
-<table class="fixed-table">
+<p style="margin-bottom:10px">A company has current assets of $1.8 million, including inventory of $0.5 million, and current liabilities of $1 million.</p>
+<p style="margin-bottom:10px">7. What would be the effects on the current ratio and acid test ratio if the company purchased additional raw material inventory on three months' credit?</p>
+<table class="fixed-table tf-table" data-key="DD">
   <tr>
-    <th style="text-align:left">Ratio</th>
+    <th style="text-align:left">&nbsp;</th>
     <th>Increase</th>
     <th>Decrease</th>
   </tr>
   <tr>
     <td style="text-align:left">Current ratio</td>
-    <td>&nbsp;</td>
-    <td>&nbsp;</td>
+    <td class="tf-cell" data-stmt="increase">&nbsp;</td>
+    <td class="tf-cell" data-stmt="decrease">&nbsp;</td>
   </tr>
   <tr>
     <td style="text-align:left">Acid test ratio</td>
-    <td>&nbsp;</td>
-    <td>&nbsp;</td>
+    <td class="tf-cell" data-stmt="increase">&nbsp;</td>
+    <td class="tf-cell" data-stmt="decrease">&nbsp;</td>
   </tr>
 </table>
 ''',
@@ -4368,6 +4374,22 @@ progress. The following data are available for last period:</p>
 <p style="margin-bottom:10px">11. Is this statement true or false?</p>
 <div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">True</span></div>
 <div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">False</span></div>''',
+    # Chapter 19 (index 18) question 4 — fixed vs flexible budget; ans C
+    (18, 4): '''
+<p style="margin-bottom:10px">4. What is the primary difference between a fixed budget and a flexible budget?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">A fixed budget contains only fixed costs, while a flexible budget also contains variable costs</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">A fixed budget reflects different activity levels, while a flexible budget is prepared for a single level of activity</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">A fixed budget is prepared for a single level of activity, while a flexible budget is prepared for different activity levels</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">A fixed budget cannot be flexed to an actual level of activity, while a flexible budget can</span></div>
+''',
+    # Chapter 24 (index 23) question 13 — short-termism and KPIs, TWO correct; ans BD
+    (23, 13): '''
+<p style="margin-bottom:10px">13. Which TWO of the following statements relating to short-termism and key performance indicators (KPIs) are true?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Short-termism is likely to be promoted by adopting the balanced scorecard</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Short-termism is when the performance of an organisation in the short term is considered to be more important than it is in the long term</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Short-termism is when managers are more likely to be promoted in the short term rather than in the long term</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">If an organisation is following short-termism, financial KPIs are more likely to be manipulated by managers than non-financial KPIs</span></div>
+''',
 }
 
 ANS_OVERRIDE = {
@@ -4382,8 +4404,9 @@ ANS_OVERRIDE = {
     (6, 9): 'C',
     (17, 4): 'C',
     (17, 13): 'B',
-    (20, 4): 'B',
+    (20, 4): 'A',
     # numeric-answer questions whose option list contains the keyed value
+    (4, 10): 'C',      # $75,467
     (5, 7): 'C',      # $10,000
     (7, 19): 'A',     # $13,680
     (17, 17): 'B',    # 108,500 kg
@@ -4762,6 +4785,13 @@ footer.site b{color:#e6e6ea;letter-spacing:.2em}
 .tf-cell.tf-ok::after{content:"\2713";font-size:14px;color:#fff}
 .tf-cell.tf-no{background:rgba(224,27,46,.22);color:#ff9aa5;border-color:rgba(224,27,46,.55)}
 .tf-cell.tf-no::after{content:"\2717";font-size:14px;color:#fff}
+/* clickable option rows inside fixed tables */
+.q.pick table.fixed-table tr.opt-row{cursor:pointer;transition:background .2s}
+.q.pick table.fixed-table tr.opt-row:hover td{background:rgba(255,255,255,.08)}
+.q.pick table.fixed-table tr.opt-row.is-correct td{background:rgba(34,197,94,.18);color:#dcfce7}
+.q.pick table.fixed-table tr.opt-row.is-wrong td{background:rgba(224,27,46,.14);color:#ffd9dd}
+.q.pick table.fixed-table tr.opt-row.is-correct td:first-child::after{content:" \2713";color:#4ade80;font-weight:700}
+.q.pick table.fixed-table tr.opt-row.is-wrong td:first-child::after{content:" \2715";color:#ff5c6c;font-weight:700}
 .q.pick table.fixed-table td.opt{display:table-cell;padding:7px 10px;cursor:pointer;border:1px solid rgba(255,255,255,.18);border-radius:0;background:rgba(255,255,255,.03);transition:background .3s}
 .q.pick table.fixed-table td.opt:hover:not(.done){background:rgba(255,255,255,.08)}
 .q.pick table.fixed-table td.opt:focus-visible{outline:2px solid rgba(255,51,71,.7);outline-offset:-2px}
@@ -5156,10 +5186,11 @@ function pickOption(opt){
   if (!q || opt.classList.contains('done')) return;
   const ans = (q.getAttribute('data-ans') || '').split('');
   const k = opt.getAttribute('data-k') || '';
+  const group = opt.classList.contains('opt-row') ? '.opt-row' : '.opt';
   opt.classList.add('done');
   if (ans.indexOf(k) !== -1) {
     opt.classList.add('is-correct');
-    const got = q.querySelectorAll('.opt.is-correct').length;
+    const got = q.querySelectorAll(group + '.is-correct').length;
     if (got >= new Set(ans).size) q.classList.add('solved');
   } else {
     opt.classList.add('is-wrong');
@@ -5167,7 +5198,7 @@ function pickOption(opt){
   }
 }
 document.addEventListener('click', e=>{
-  const opt = e.target.closest && e.target.closest('.q.pick .opt');
+  const opt = e.target.closest && e.target.closest('.q.pick .opt, .q.pick .opt-row');
   if (opt) pickOption(opt);
   // True/False cell click handler (checked against the answer key)
   const tfCell = e.target.closest && e.target.closest('.tf-cell');
@@ -5179,7 +5210,7 @@ document.addEventListener('click', e=>{
     const rows = Array.from(table.querySelectorAll('tr')).filter(r => r.querySelector('.tf-cell'));
     const key = (table.getAttribute('data-key') || '').toUpperCase();
     const expected = key[rows.indexOf(row)] || '';
-    const picked = tfCell.getAttribute('data-stmt') === 'true' ? 'T' : 'F';
+    const picked = (tfCell.getAttribute('data-stmt') || '').charAt(0).toUpperCase();
     row.querySelectorAll('.tf-cell').forEach(c => c.classList.remove('tf-ok','tf-no'));
     if (!expected) return;
     tfCell.classList.add(picked === expected ? 'tf-ok' : 'tf-no');
@@ -5187,12 +5218,12 @@ document.addEventListener('click', e=>{
 });
 document.addEventListener('keydown', e=>{
   if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
-  const opt = e.target.closest && e.target.closest('.q.pick .opt');
+  const opt = e.target.closest && e.target.closest('.q.pick .opt, .q.pick .opt-row');
   if (!opt) return;
   e.preventDefault();
   pickOption(opt);
 });
-root.querySelectorAll('.q.pick .opt').forEach(o=>{
+root.querySelectorAll('.q.pick .opt, .q.pick .opt-row').forEach(o=>{
   o.tabIndex = 0;
   o.setAttribute('role', 'button');
   o.setAttribute('aria-label', 'Answer option ' + (o.getAttribute('data-k') || ''));
