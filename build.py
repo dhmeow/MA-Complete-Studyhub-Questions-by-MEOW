@@ -2819,33 +2819,77 @@ progress. The following data are available for last period:</p>
   </tr>
 </table>
 ''',
+    # Chapter 12 (index 11) question 1 — regression: value of "a" in line of best fit y = a + bx; ans C (2.33)
+    # PDF p92: 11 pairs of data, Σx=440, Σy=330, Σx²=17,986, Σy²=10,366, Σxy=13,467. raw_questions.json missing the data line.
+    (11, 1): '''
+<p style="margin-bottom:10px">Regression analysis is being used to find the line of best fit (y = a + bx) from eleven pairs of data. The calculations have produced the following information:</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">&nbsp;</th>
+    <th>Value</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">Σx</td>
+    <td>440</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Σy</td>
+    <td>330</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Σx²</td>
+    <td>17,986</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Σy²</td>
+    <td>10,366</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Σxy</td>
+    <td>13,467</td>
+  </tr>
+</table>
+<p style="margin-bottom:10px">1. What is the value of "a" in the equation for the line of best fit (to 2 decimal places)?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">0.63</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">0.69</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">2.33</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">5.33</span></div>
+''',
+
     # Chapter 12 (index 11) question 2 — regression: value of "a" in total cost y = a + bx; ans B (8,796)
+    # PDF p92-93: activity levels 300/360/400/320/280 units, costs $17,500/$19,500/$20,500/$18,500/$17,000
     (11, 2): '''
 <p style="margin-bottom:10px">A company has recorded its total cost for different levels of activity over the last five months as follows:</p>
 <table class="fixed-table">
   <tr>
-    <th style="text-align:left">Activity level (units)</th>
+    <th style="text-align:left">Month</th>
+    <th>Activity level (units)</th>
     <th>Total cost ($)</th>
   </tr>
   <tr>
-    <td style="text-align:left">7,000</td>
-    <td>300,000</td>
+    <td style="text-align:left">7</td>
+    <td>300</td>
+    <td>17,500</td>
   </tr>
   <tr>
-    <td style="text-align:left">8,000</td>
-    <td>360,000</td>
+    <td style="text-align:left">8</td>
+    <td>360</td>
+    <td>19,500</td>
   </tr>
   <tr>
-    <td style="text-align:left">9,000</td>
-    <td>400,000</td>
+    <td style="text-align:left">9</td>
+    <td>400</td>
+    <td>20,500</td>
   </tr>
   <tr>
-    <td style="text-align:left">10,000</td>
-    <td>320,000</td>
+    <td style="text-align:left">10</td>
+    <td>320</td>
+    <td>18,500</td>
   </tr>
   <tr>
-    <td style="text-align:left">11,000</td>
-    <td>280,000</td>
+    <td style="text-align:left">11</td>
+    <td>280</td>
+    <td>17,000</td>
   </tr>
 </table>
 <p style="margin-bottom:10px">The equation for total cost is being calculated using regression analysis on the above data. The equation for total cost is of the general form "y = a + bx" and the value of "b" has been calculated correctly as 29.53.</p>
@@ -4312,74 +4356,15 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Production overhead was over absorbed by $4,000</span></div>
 ''',
 
-    # Chapter 11 (index 10) question 3 — linear regression; ans B
+
+    # Chapter 11 (index 10) question 3 — cluster sample; ans C
+    # raw_questions.json option D is split across two blocks (truncated); PDF p89 is source of truth
     (10, 3): '''
-<p style="margin-bottom:10px">An organisation is using linear regression analysis to establish an equation that shows a relationship between advertising expenditure and sales. It will then use the equation to predict sales for given levels of advertising expenditure. Data for the last five periods are as follows:</p>
-<table class="fixed-table">
-  <tr>
-    <th>Period</th>
-    <th>Advertising expenditure ($000)</th>
-    <th>Sales ($000)</th>
-  </tr>
-  <tr>
-    <td>1</td>
-    <td>17</td>
-    <td>108</td>
-  </tr>
-  <tr>
-    <td>2</td>
-    <td>19</td>
-    <td>116</td>
-  </tr>
-  <tr>
-    <td>3</td>
-    <td>24</td>
-    <td>141</td>
-  </tr>
-  <tr>
-    <td>4</td>
-    <td>22</td>
-    <td>123</td>
-  </tr>
-  <tr>
-    <td>5</td>
-    <td>18</td>
-    <td>112</td>
-  </tr>
-</table>
-<p style="margin-bottom:10px">3. What are the values of "x", "y" and "n" that need to be inserted into the appropriate formula?</p>
-<table class="fixed-table">
-  <tr>
-    <th></th>
-    <th>x</th>
-    <th>y</th>
-    <th>n</th>
-  </tr>
-  <tr>
-    <td>A</td>
-    <td>$600,000</td>
-    <td>$100,000</td>
-    <td>5</td>
-  </tr>
-  <tr>
-    <td>B</td>
-    <td>$100,000</td>
-    <td>$600,000</td>
-    <td>5</td>
-  </tr>
-  <tr>
-    <td>C</td>
-    <td>$600,000</td>
-    <td>$100,000</td>
-    <td>10</td>
-  </tr>
-  <tr>
-    <td>D</td>
-    <td>$100,000</td>
-    <td>$600,000</td>
-    <td>10</td>
-  </tr>
-</table>
+<p style="margin-bottom:10px">3. Which of the following is an example of a cluster sample?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Selecting every 20th entry in a membership listing</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Taking the name of every company listed in a business telephone directory</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Selecting every entry in a telephone directory with the same postal or zip code</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Generating a list of numbers by random numbers and matching them to entries in a trade directory</span></div>
 ''',
 
     # Chapter 17 (index 16) question 1 — planning and control cycle; ans D
