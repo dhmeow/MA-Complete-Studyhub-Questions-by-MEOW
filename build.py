@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the single-file study site from raw_questions.json + assets/."""
-import json, re, os, base64, html
+import json, re, os, sys, base64, html, zipfile
 from collections import defaultdict
 
 RAW = json.load(open('raw_questions.json'))
@@ -49,6 +49,81 @@ def join_lines(lines):
         s = re.sub(r'\s+([,.;:])', r'\1', s)
         out.append(s)
     return out
+
+# ---------------------------------------------------------------- table wrap
+# Hand-written tables in overrides can be wider than a phone screen; wrap each
+# table in a scroll container so it never forces the whole page sideways.
+TABLE_RE = re.compile(r'<table\b.*?</table>', re.S)
+
+def wrap_tables(body):
+    if '<table' not in body:
+        return body
+    return TABLE_RE.sub(
+        lambda m: '<div class="table-scroll">' + m.group(0) + '</div>', body)
+
+# ------------------------------------------------------------- build checks
+# Heuristics that catch extraction/override damage before it ships (the kind
+# of bug where an option block stops mid-sentence).
+OPT_TEXT_RES = (
+    re.compile(r'<span class="opt-v">(.*?)</span>', re.S),
+    re.compile(r'<td class="opt"[^>]*>(.*?)</td>', re.S),
+    re.compile(r'<th class="opt"[^>]*>(.*?)</th>', re.S),
+)
+DANGLE_ARTICLES = {'a', 'an', 'the'}
+DANGLE_TAIL = {
+    'of', 'in', 'to', 'for', 'and', 'or', 'with', 'by', 'from', 'at', 'on',
+    'as', 'per', 'into', 'than', 'that', 'which', 'is', 'are', 'be', 'its',
+    'their', 'this', 'these', 'those', 'each', 'every', 'within', 'between',
+    'about', 'against', 'under', 'over', 'because', 'although', 'where',
+    'when', 'while',
+}
+
+def option_texts(body):
+    out = []
+    for rx in OPT_TEXT_RES:
+        for m in rx.finditer(body):
+            t = re.sub(r'<[^>]+>', ' ', m.group(1))
+            t = html.unescape(re.sub(r'\s+', ' ', t)).strip()
+            if t and t != '&nbsp;':
+                out.append(t)
+    return out
+
+def looks_truncated(text):
+    toks = re.findall(r"[A-Za-z0-9$%.,'\u2019/+-]+", text)
+    if not toks:
+        return False
+    raw = toks[-1].rstrip('.,')
+    last = raw.lower()
+    # "Graph A" / "Project A" are complete labels, not dangling articles
+    if last == 'a' and raw == 'A' and len(toks) <= 3:
+        return False
+    if last in DANGLE_ARTICLES:
+        return True
+    return last in DANGLE_TAIL and len(toks) >= 4
+
+def run_checks(chapters, assets_dir='assets'):
+    problems, notes = [], []
+    for ch in chapters:
+        for it in ch['items']:
+            where = 'CH%d Q%d' % (ch['n'], it['num'])
+            body = it['body']
+            labels = sorted(set(re.findall(r'data-k="([A-D])"', body)))
+            if labels and len(labels) not in (2, 4):
+                problems.append('%s: %d option label(s) (%s)'
+                                % (where, len(labels), ', '.join(labels)))
+            for t in option_texts(body):
+                if looks_truncated(t):
+                    problems.append('%s: option looks cut off \u2014 \u201c\u2026%s\u201d'
+                                    % (where, t[-48:]))
+            for src in sorted(set(re.findall(r'data-src="([^"]+)"', body))):
+                if not os.path.exists(os.path.join(assets_dir, src)):
+                    problems.append('%s: missing figure file %s/%s'
+                                    % (where, assets_dir, src))
+            if it['empty']:
+                notes.append('%s: no extracted content' % where)
+            if not it['ans']:
+                notes.append('%s: no answer recorded' % where)
+    return problems, notes
 
 # Question content overrides. Questions whose blocks cannot be faithfully
 # rendered from the extracted crops/js blocks get a hand-written HTML body
@@ -4583,7 +4658,7 @@ for ci, name in enumerate(CHAPTERS):
                 except ValueError:
                     pass
         ov = q_override_body(ci, q['num'])
-        body = ov if ov is not None else inner(chunks)
+        body = wrap_tables(ov if ov is not None else inner(chunks))
         ans = ANSWERS.get(ci, {}).get(q['num'], '')
         ans = ANS_OVERRIDE.get((ci, q['num']), ans)
         labels = set(re.findall(r'data-k="([A-D])"', body))
@@ -4782,6 +4857,11 @@ footer.site b{color:#e6e6ea;letter-spacing:.2em}
 .fixed-table td:last-child,th:last-child{text-align:right}
 .fixed-table th:first-child,.fixed-table td:first-child{text-align:left}
 
+/* scroll container so wide tables never push the page sideways */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 14px;
+  max-width:100%}
+.table-scroll>table{margin-top:0;margin-bottom:0}
+
 .abac-table{margin:6px auto 6px;width:auto;min-width:440px}
 .abac-table th{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
   color:#dcdce3;border-bottom:2px solid rgba(255,255,255,.22)}
@@ -4828,7 +4908,7 @@ figure.fig{margin:18px auto 10px;border:1px solid rgba(255,255,255,.12);border-r
   box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 18px 36px -28px #000}
 figure.fig img{width:100%;height:auto;border-radius:9px}
 figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
-.q-meta{color:#77777f;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+.q-meta{color:#9a9aa2;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
   padding-left:48px;margin-top:16px}
 .q.bare .q-head{display:none}
 .q.bare .q-body{padding-left:0}
@@ -5112,6 +5192,14 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
   min-width:1.2em}
 .kchip i{font-style:normal;font-size:13.5px;font-weight:700;color:#fff;letter-spacing:.02em}
 .kchip.kdash i{color:#6f6f78;font-weight:400}
+.kchip:focus-visible{outline:2px solid rgba(255,51,71,.7);outline-offset:2px}
+
+/* question briefly highlighted when reached from an answer-key chip */
+.q.flash{animation:qFlash 1.8s var(--ease)}
+@keyframes qFlash{
+  0%,100%{box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 20px 44px -36px #000}
+  18%,62%{box-shadow:0 0 0 2px rgba(255,51,71,.55),0 0 38px -12px rgba(255,51,71,.6)}
+}
 .key-note{margin:14px 0 0;font-size:11px;line-height:1.65;color:#7c7c84}
 
 /* ---------- home flourish ---------- */
@@ -5162,6 +5250,16 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .num-hint{font-size:12px;color:#6b6b78;text-align:center;margin-top:6px;min-height:16px}
 .num-hint.ok{color:#4ade80}
 .num-hint.bad{color:#ff6b7a}
+
+/* reveal-answer button */
+.q-reveal{margin:14px 0 0;padding:7px 15px;border-radius:999px;font:inherit;
+  font-size:12.5px;color:#ffb3bb;background:rgba(224,27,46,.12);
+  border:1px solid rgba(255,51,71,.32);cursor:pointer;
+  transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.q-reveal:hover{background:rgba(224,27,46,.22);color:#fff}
+.q-reveal:focus-visible{outline:2px solid rgba(255,51,71,.7);outline-offset:2px}
+.q-reveal.done{cursor:default;color:#dcfce7;background:rgba(34,197,94,.14);
+  border-color:rgba(34,197,94,.45)}
 
 /* ---------- option picking ---------- */
 .q.pick .opt{cursor:pointer;border-radius:12px;padding:9px 10px;margin:2px -6px;
@@ -5271,6 +5369,35 @@ body.paging .view{animation:viewIn .45s var(--ease)}
   .chapter header{padding:20px;border-radius:20px}
   .q{padding:20px 16px;border-radius:18px}
   figure.fig{max-width:100%!important;padding:7px;border-radius:14px}
+  .table-scroll>table.fixed-table{min-width:440px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{margin:14mm}
+  html,body{background:#fff!important;color:#111!important}
+  .shapes,.progress,.totop,.marquee,.bar,.aura,.grain,.q-toast,
+  footer.site,.chapters-head,.home::before,.home::after{display:none!important}
+  .wrap{max-width:100%;padding:0}
+  .chapter{padding:0;max-width:100%}
+  .chapter header,.q,.key,.fixed-table th{background:#fff!important;color:#111!important;
+    border-color:#bbb!important;box-shadow:none!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .chapter h1,.q-title,.q-body p,.opt-v,.numitem,.kchip,.kchip i,.key-txt,
+  .fixed-table,.tf-table,.abac-table td{color:#111!important}
+  .chapter .no,.q-no,.kchip b{color:#b00018!important}
+  .q{break-inside:avoid;page-break-inside:avoid;margin-bottom:10px}
+  .q:hover{transform:none;box-shadow:none}
+  .q::before{display:none}
+  .q-body,.q-meta{padding-left:0}
+  .q-meta,.key-txt i,.key-note{color:#555!important}
+  .opt{background:none!important}
+  .table-scroll{overflow:visible!important}
+  .table-scroll>table.fixed-table{min-width:0!important}
+  figure.fig{page-break-inside:avoid;border-color:#bbb}
+  .key{border-color:#bbb!important}
+  .key-body,.key-grid{background:none!important}
+  .key::after{display:none}
 }
 '''
 
@@ -5291,7 +5418,7 @@ function fillImages(root){
 function answerKey(ch){
   const rows = ch.items.map(q=>{
     const a = q.ans || '';
-    return `<span class="kchip${a?'':' kdash'}" title="Question ${q.num}"><b>${q.num}</b><i>${a || '–'}</i></span>`;
+    return `<a class="kchip${a?'':' kdash'}" href="#ch${ch.n}" data-q="${q.num}" title="Go to question ${q.num}"><b>${q.num}</b><i>${a || '–'}</i></a>`;
   }).join('');
   return `
     <details class="key">
@@ -5328,7 +5455,7 @@ function buildChapter(ch){
       </header>
                   ${ch.items.map((q,i)=>`
         <article class="q fade${q.title?'':' bare'}${q.pick?' pick':''}"
-          data-ans="${q.ans||''}">
+          data-num="${q.num}" data-ans="${q.ans||''}">
           <div class="q-head"><span class="q-no">${q.num}</span>
             ${q.title?`<h2 class="q-title">${q.title}</h2>`:''}</div>
           <div class="q-body">${q.body}</div>
@@ -5341,10 +5468,30 @@ function buildChapter(ch){
 
 const root = document.getElementById('views');
 const home = document.getElementById('home');
-chapters.forEach(ch=>root.appendChild(buildChapter(ch)));
-root.querySelectorAll('img[data-src]').forEach(el=>{
-  el.src = imgs[el.getAttribute('data-src')] || '';
-});
+const builtChapters = new Map();
+
+/* chapters are built the first time they are opened, so the home screen does
+   not pay for 370 questions of DOM up front */
+function setupChapter(sec){
+  sec.querySelectorAll('img[data-src]').forEach(el=>{
+    el.src = imgs[el.getAttribute('data-src')] || '';
+  });
+  setupOptions(sec);
+  setupNumeric(sec);
+  observeAll(sec);
+}
+
+function chapterEl(n){
+  const cached = builtChapters.get(n);
+  if (cached) return cached;
+  const ch = chapters.find(c=>c.n === n);
+  if (!ch) return null;
+  const sec = buildChapter(ch);
+  root.appendChild(sec);
+  builtChapters.set(n, sec);
+  setupChapter(sec);
+  return sec;
+}
 
 /* ---------- option picking ---------- */
 function toastFor(q){
@@ -5353,7 +5500,7 @@ function toastFor(q){
     t = document.createElement('div');
     t.className = 'q-toast';
     t.setAttribute('role', 'status');
-    t.innerHTML = '<span>refer the pdf on the homepage to know the correct answer</span>';
+    t.innerHTML = '<span>Not quite \u2014 try again, or reveal the answer below.</span>';
     q.appendChild(t);
   }
   clearTimeout(t._timer);
@@ -5367,6 +5514,7 @@ function pickOption(opt){
   const k = opt.getAttribute('data-k') || '';
   const group = opt.classList.contains('opt-row') ? '.opt-row' : '.opt';
   opt.classList.add('done');
+  if (opt.getAttribute('role') === 'button') opt.setAttribute('aria-pressed', 'true');
   if (ans.indexOf(k) !== -1) {
     opt.classList.add('is-correct');
     const got = q.querySelectorAll(group + '.is-correct').length;
@@ -5374,9 +5522,60 @@ function pickOption(opt){
   } else {
     opt.classList.add('is-wrong');
     toastFor(q);
+    addReveal(q);
+  }
+}
+function addReveal(q){
+  if (q.querySelector('.q-reveal')) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'q-reveal';
+  btn.textContent = 'Reveal answer';
+  (q.querySelector('.q-body') || q).appendChild(btn);
+}
+function revealAnswer(q){
+  const ans = (q.getAttribute('data-ans') || '').split('').filter(Boolean);
+  if (!ans.length) return;
+  const group = q.querySelector('.opt-row[data-k]') ? '.opt-row' : '.opt';
+  q.querySelectorAll(group).forEach(o=>{
+    if (ans.indexOf(o.getAttribute('data-k')) === -1) return;
+    o.classList.add('is-correct', 'done');
+    if (o.getAttribute('role') === 'button') o.setAttribute('aria-pressed', 'true');
+  });
+  const t = q.querySelector('.q-toast');
+  if (t) {
+    const sp = t.querySelector('span');
+    if (sp) sp.textContent = 'Answer: ' + ans.join(', ');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(()=>t.classList.remove('show'), 8000);
+  }
+  const btn = q.querySelector('.q-reveal');
+  if (btn) {
+    btn.textContent = 'Answer: ' + ans.join(', ');
+    btn.classList.add('done');
+    btn.disabled = true;
   }
 }
 document.addEventListener('click', e=>{
+  const chip = e.target.closest && e.target.closest('.kchip');
+  if (chip) {
+    const qn = chip.getAttribute('data-q');
+    const sec = chip.closest('.page');
+    const target = sec && sec.querySelector('.q[data-num="' + qn + '"]');
+    if (target) {
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+      target.classList.add('flash');
+      clearTimeout(target._flash);
+      target._flash = setTimeout(()=>target.classList.remove('flash'), 1900);
+    }
+    return;
+  }
+  const rv = e.target.closest && e.target.closest('.q-reveal');
+  if (rv) {
+    const q = rv.closest('.q');
+    if (q) revealAnswer(q);
+    return;
+  }
   const opt = e.target.closest && e.target.closest('.q.pick .opt, .q.pick .opt-row');
   if (opt) pickOption(opt);
   // True/False cell click handler (checked against the answer key)
@@ -5402,14 +5601,17 @@ document.addEventListener('keydown', e=>{
   e.preventDefault();
   pickOption(opt);
 });
-root.querySelectorAll('.q.pick .opt, .q.pick .opt-row').forEach(o=>{
-  o.tabIndex = 0;
-  o.setAttribute('role', 'button');
-  o.setAttribute('aria-label', 'Answer option ' + (o.getAttribute('data-k') || ''));
-});
+function setupOptions(scope){
+  scope.querySelectorAll('.q.pick .opt, .q.pick .opt-row').forEach(o=>{
+    o.tabIndex = 0;
+    o.setAttribute('role', 'button');
+    o.setAttribute('aria-pressed', 'false');
+  });
+}
 
 /* ---------- numeric text input ---------- */
-document.querySelectorAll('.q[data-ans]').forEach(q=>{
+function setupNumeric(scope){
+scope.querySelectorAll('.q[data-ans]').forEach(q=>{
   const ans = q.getAttribute('data-ans') || '';
   // Only process numeric answers (not letter answers like A/B/C/D)
   if (!ans || /^[A-D]+$/.test(ans)) return;
@@ -5448,19 +5650,22 @@ document.querySelectorAll('.q[data-ans]').forEach(q=>{
   body.appendChild(input);
   body.appendChild(hint);
 });
+}
 
 const io = new IntersectionObserver(es=>{
   es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
 },{rootMargin:'0px 0px -8% 0px'});
-function observeAll(){ document.querySelectorAll('.q.fade').forEach(el=>io.observe(el)); }
-observeAll();
+function observeAll(scope){
+  (scope || document).querySelectorAll('.q.fade').forEach(el=>io.observe(el));
+}
 
 function show(){
   const h = location.hash.replace('#','');
+  const m = /^ch(\d+)$/.exec(h);
+  const page = m ? chapterEl(Number(m[1])) : null;
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  if (h && h!=='home' && document.getElementById(h)) {
+  if (page) {
     home.style.display='none';
-    const page = document.getElementById(h);
     page.classList.add('active');
     document.body.classList.remove('paging');
     void document.body.offsetWidth;
@@ -5498,6 +5703,17 @@ function onScroll(){
 }
 window.addEventListener('scroll', onScroll, {passive:true});
 if (toTop) toTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+/* printing a chapter should include its answer key */
+window.addEventListener('beforeprint', ()=>{
+  document.querySelectorAll('.key').forEach(d=>{ d._wasOpen = d.open; d.open = true; });
+});
+window.addEventListener('afterprint', ()=>{
+  document.querySelectorAll('.key').forEach(d=>{
+    if (!d._wasOpen) d.open = false;
+    d._wasOpen = undefined;
+  });
+});
 const _show = show;
 show = function(){ _show(); onScroll(); };
 show();
@@ -5548,6 +5764,19 @@ html_doc = f'''<!DOCTYPE html>
 <title>ACCA MA — Complete Studyhub Questions by MEOW</title>
 <link rel="icon" type="image/svg+xml" href="{ICON}">
 <meta name="description" content="All ACCA MA Studyhub questions, chapter by chapter, with a collapsible answer key at the end of every chapter.">
+<link rel="canonical" href="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ACCA MA Studyhub Questions by MEOW">
+<meta property="og:title" content="ACCA MA \u2014 Complete Studyhub Questions by MEOW">
+<meta property="og:description" content="Every ACCA MA Studyhub question, chapter by chapter, with an answer key at the end of each chapter.">
+<meta property="og:url" content="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/">
+<meta property="og:image" content="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/og.jpg">
+<meta property="og:image:alt" content="Dark red abstract rings on a black background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/og.jpg">
+<meta name="twitter:title" content="ACCA MA \u2014 Complete Studyhub Questions by MEOW">
+<meta name="twitter:description" content="Every ACCA MA Studyhub question, chapter by chapter, with an answer key at the end of each chapter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -5651,6 +5880,40 @@ html_doc = f'''<!DOCTYPE html>
 </html>
 '''
 
-with open('index.html', 'w') as f:
-    f.write(html_doc)
-print('written index.html', round(os.path.getsize('index.html') / 1e6, 2), 'MB')
+problems, notes = run_checks(chapters)
+if problems or notes:
+    print('checks: %d problem(s), %d note(s)%s'
+          % (len(problems), len(notes),
+             '' if '--check' in sys.argv else ' \u2014 run python3 build.py --check for details'))
+else:
+    print('checks: clean')
+
+if '--check' in sys.argv:
+    for line in problems:
+        print('  problem:', line)
+    for line in notes:
+        print('  note:', line)
+    print('check failed' if problems else 'check passed')
+    sys.exit(1 if problems else 0)
+
+# One source of truth: the browser build, the GitHub-pages style copy, the
+# downloadable single file and the zip are all emitted from this one run.
+OUT_HTML = 'index.html'
+OUT_MIRROR = 'ACCA MA Studyhub Questions by MEOW.html'
+OUT_ZIP = 'ACCA MA Studyhub Questions by MEOW.zip'
+os.makedirs('site', exist_ok=True)
+for path in (OUT_HTML, os.path.join('site', 'index.html'), OUT_MIRROR):
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(html_doc)
+with zipfile.ZipFile(OUT_ZIP, 'w', zipfile.ZIP_DEFLATED) as z:
+    z.writestr(OUT_MIRROR, html_doc)
+
+# social share image lives next to the deployed page
+if os.path.exists('og-cover.jpg'):
+    with open('og-cover.jpg', 'rb') as src:
+        cover = src.read()
+    with open(os.path.join('site', 'og.jpg'), 'wb') as dst:
+        dst.write(cover)
+print('written %s, site/index.html, %s, %s (%s MB)'
+      % (OUT_HTML, OUT_MIRROR, OUT_ZIP,
+         round(os.path.getsize(OUT_HTML) / 1e6, 2)))
