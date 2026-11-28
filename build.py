@@ -5759,6 +5759,8 @@ html_doc = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACCA MA — Complete Studyhub Questions by MEOW</title>
 <link rel="icon" type="image/svg+xml" href="{ICON}">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
 <meta name="description" content="All ACCA MA Studyhub questions, chapter by chapter, with a collapsible answer key at the end of every chapter.">
 <link rel="canonical" href="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/">
 <meta name="theme-color" content="#0a0a0b">
@@ -5768,6 +5770,8 @@ html_doc = f'''<!DOCTYPE html>
 <meta property="og:description" content="Every ACCA MA Studyhub question, chapter by chapter, with an answer key at the end of each chapter.">
 <meta property="og:url" content="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/">
 <meta property="og:image" content="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/og-home.jpg">
+<meta property="og:image:secure_url" content="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/og-home.jpg">
+<link rel="image_src" href="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/og-home.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -5907,12 +5911,14 @@ for path in (OUT_HTML, os.path.join('site', 'index.html'), OUT_MIRROR):
 with zipfile.ZipFile(OUT_ZIP, 'w', zipfile.ZIP_DEFLATED) as z:
     z.writestr(OUT_MIRROR, html_doc)
 
-# social share image lives next to the deployed page
-if os.path.exists('og-cover.jpg'):
-    with open('og-cover.jpg', 'rb') as src:
-        cover = src.read()
-    with open(os.path.join('site', 'og-home.jpg'), 'wb') as dst:
-        dst.write(cover)
+# social share image and tab icon live next to the deployed page
+for src_name, out_name in (('og-cover.jpg', 'og-home.jpg'), ('favicon.png', 'favicon.png')):
+    if not os.path.exists(src_name):
+        continue
+    with open(src_name, 'rb') as src:
+        blob = src.read()
+    with open(os.path.join('site', out_name), 'wb') as dst:
+        dst.write(blob)
 print('written %s, site/index.html, %s, %s (%s MB)'
       % (OUT_HTML, OUT_MIRROR, OUT_ZIP,
          round(os.path.getsize(OUT_HTML) / 1e6, 2)))
