@@ -693,42 +693,21 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">10,000</span></div>
 ''',
     # Chapter 21 (index 20) question 7 — revenue by product (stacked bar chart); ans B
+    # Chapter 21 (index 20) question 7 — revenue by product (stacked bar chart); ans B
     (20, 7): '''
-<p style="margin-bottom:10px">The following stacked bar chart shows the revenue for a company for two years:</p>
-<table class="fixed-table">
-  <tr>
-    <th style="text-align:left">Year</th>
-    <th>White product ($)</th>
-    <th>Colour product ($)</th>
-    <th>Enviro product ($)</th>
-    <th>Total ($)</th>
-  </tr>
-  <tr>
-    <td style="text-align:left">Year 1</td>
-    <td>2,500</td>
-    <td>6,000</td>
-    <td>1,500</td>
-    <td>10,000</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Year 2</td>
-    <td>3,700</td>
-    <td>5,500</td>
-    <td>2,600</td>
-    <td>11,800</td>
-  </tr>
-</table>
-<p style="margin-bottom:10px">Which statements are TRUE?</p>
-<div class="numitem"><span class="numitem-k">1</span><span>Revenue from the colour product increased between the two years</span></div>
-<div class="numitem"><span class="numitem-k">2</span><span>Total revenue increased by 18% between the two years</span></div>
-<div class="numitem"><span class="numitem-k">3</span><span>Revenue from the enviro product more than doubled between the two years</span></div>
-<div class="numitem"><span class="numitem-k">4</span><span>Revenue from the white product decreased between the two years</span></div>
-<p style="margin-bottom:10px">Which statements are true?</p>
+<p style="margin-bottom:10px">A manufacturer of washing powder makes and sells three brands; White, Colour and Enviro. The following chart shows total revenue for the three products for the last two years:</p>
+<img class="fig" data-src="dbbfbb8932b87235.png" alt="Stacked bar chart of revenue by product for Year 1 and Year 2" style="max-width:100%">
+<p style="margin-bottom:10px">The following statements have been made about the information shown by the chart:</p>
+<div class="numitem"><span class="numitem-k">1</span><span>Total revenue was higher in Year 2 than in Year 1</span></div>
+<div class="numitem"><span class="numitem-k">2</span><span>Revenue from White was higher than revenue from each of the other two brands in both years</span></div>
+<div class="numitem"><span class="numitem-k">3</span><span>Revenue from Enviro was higher in Year 2 than in Year 1</span></div>
+<p style="margin-bottom:10px">7. Which statements are TRUE?</p>
 <div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">1 and 2 only</span></div>
 <div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">1 and 3 only</span></div>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">2 and 3 only</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">1, 2 and 3</span></div>
 ''',
+
     # Chapter 23 (index 22) question 39 — budgeted profit from variances; ans A
     (22, 39): '''
 <p style="margin-bottom:10px">A company uses an absorption costing system. Last month the actual profit was $500,000. The only variances recorded for the month were as follows:</p>
@@ -1471,95 +1450,87 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">X Fixed, Y Variable, Z Fixed</span></div>
 ''',
     # Chapter 19 (index 18) question 21 — materials/labour/overheads variances; which are true
+    # Chapter 19 (index 18) question 21 — materials/labour/overheads variances; which are true
     (18, 21): '''
-<p style="margin-bottom:10px">A company uses standard marginal costing. In the most recent period the following variances were recorded:</p>
+<p style="margin-bottom:10px">The following extract is available for the 12-month budget period just ended 30 September 20X7.</p>
 <table class="fixed-table">
   <tr>
-    <th style="text-align:left">Variance</th>
-    <th>Amount</th>
+    <th style="text-align:left">&nbsp;</th>
+    <th>Fixed budget for 25,000 units</th>
+    <th>Actual results for 24,000 units</th>
   </tr>
   <tr>
-    <td style="text-align:left">Sales volume contribution variance</td>
-    <td>$4,000 adverse</td>
+    <td style="text-align:left">Variable materials cost</td>
+    <td>$62,500</td>
+    <td>$61,485</td>
   </tr>
   <tr>
-    <td style="text-align:left">Direct materials price variance</td>
-    <td>$2,000 favourable</td>
+    <td style="text-align:left">Variable labour cost</td>
+    <td>$112,500</td>
+    <td>$109,450</td>
   </tr>
   <tr>
-    <td style="text-align:left">Direct materials usage variance</td>
-    <td>$1,000 adverse</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Direct labour rate variance</td>
-    <td>$500 adverse</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Direct labour efficiency variance</td>
-    <td>$3,000 favourable</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Variable production overhead expenditure variance</td>
-    <td>$1,000 favourable</td>
+    <td style="text-align:left">Fixed production overheads</td>
+    <td>$12,500</td>
+    <td>$11,600</td>
   </tr>
 </table>
-<p style="margin-bottom:10px">Which of the following statements relating to the materials, labour and production overheads variances are true?</p>
-<div class="numitem"><span class="numitem-k">1</span><span>There was an overall favourable materials variance</span></div>
-<div class="numitem"><span class="numitem-k">2</span><span>There was an overall adverse labour variance</span></div>
-<div class="numitem"><span class="numitem-k">3</span><span>There was an overall favourable variable overhead variance</span></div>
+<p style="margin-bottom:10px">The actual production volume for the period was 24,000.</p>
+<p style="margin-bottom:10px">21. Which of the following statements relating to the materials, labour and production overheads variances are true?</p>
+<div class="numitem"><span class="numitem-k">1</span><span>The variable materials cost variance is $1,485 adverse</span></div>
+<div class="numitem"><span class="numitem-k">2</span><span>The variable labour cost variance is $1,450 adverse</span></div>
+<div class="numitem"><span class="numitem-k">3</span><span>The fixed production overheads variance is $900 adverse</span></div>
 <p style="margin-bottom:10px">Which statements are correct?</p>
 <div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">1 and 2 only</span></div>
 <div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">1 and 3 only</span></div>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">2 and 3 only</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">1, 2 and 3</span></div>
 ''',
+
     # Chapter 19 (index 18) question 23 — significant variances; ans CD
+    # Chapter 19 (index 18) question 23 — significant variances; ans C (materials) and D (fixed OH)
     (18, 23): '''
-<p style="margin-bottom:10px">The following standard cost variances were recorded by Madlin Co for the year 20X8:</p>
+<p style="margin-bottom:10px">The following information relates to the flexed budget and actual results for Madlin Co for 20X8.</p>
 <table class="fixed-table">
   <tr>
-    <th style="text-align:left">Variance</th>
-    <th>Amount</th>
+    <th style="text-align:left">&nbsp;</th>
+    <th>Flexed budget – 4,500 units</th>
+    <th>Actual results – 4,500 units</th>
   </tr>
   <tr>
-    <td style="text-align:left">Sales volume contribution variance</td>
-    <td>$4,000 adverse</td>
+    <td style="text-align:left">Materials cost</td>
+    <td>$27,000</td>
+    <td>$28,200</td>
   </tr>
   <tr>
-    <td style="text-align:left">Sales price variance</td>
-    <td>$2,000 favourable</td>
+    <td style="text-align:left">Labour cost</td>
+    <td>$22,500</td>
+    <td>$21,980</td>
   </tr>
   <tr>
-    <td style="text-align:left">Direct materials price variance</td>
-    <td>$1,000 favourable</td>
+    <td style="text-align:left">Variable production overheads</td>
+    <td>$18,000</td>
+    <td>$18,960</td>
   </tr>
   <tr>
-    <td style="text-align:left">Direct materials usage variance</td>
-    <td>$3,000 adverse</td>
+    <td style="text-align:left">Fixed production overheads</td>
+    <td>$7,200</td>
+    <td>$7,650</td>
   </tr>
   <tr>
-    <td style="text-align:left">Direct labour rate variance</td>
-    <td>$800 adverse</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Direct labour efficiency variance</td>
-    <td>$2,000 favourable</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Variable production overhead expenditure variance</td>
-    <td>$2,000 adverse</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Fixed production overhead expenditure variance</td>
-    <td>$500 favourable</td>
+    <td style="text-align:left">Total production cost</td>
+    <td>$74,700</td>
+    <td>$76,790</td>
   </tr>
 </table>
-<p style="margin-bottom:10px">Which TWO of Madlin Co's variances in 20X8 are significant?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Sales volume contribution variance</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Sales price variance</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Direct materials usage variance</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Variable production overhead expenditure variance</span></div>
+<p style="margin-bottom:10px">Madlin Co considers variances which are more than 5% of flexed budgeted costs to be significant.</p>
+<p style="margin-bottom:10px">23. Which TWO of Madlin Co's variances in 20X8 are significant?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Materials cost variance</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Labour cost variance</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Variable production overhead variance</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Fixed production overheads</span></div>
 ''',
+
     # Chapter 26 (index 25) question 16 — controllable ROI; ans A (15%)
     (25, 16): '''
 <p style="margin-bottom:10px">The results for a division are as follows:</p>
