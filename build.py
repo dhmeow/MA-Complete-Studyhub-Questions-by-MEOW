@@ -694,7 +694,7 @@ progress. The following data are available for last period:</p>
 </table>
 <p style="margin-bottom:10px">What is the four quarter centred moving average of sales units for quarter 4, 20X6?</p>
 <div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">2,500 units</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">2,250 units</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">5,025 units</span></div>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">5,000 units</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">10,000 units</span></div>
 ''',
