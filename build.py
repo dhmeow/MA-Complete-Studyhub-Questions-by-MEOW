@@ -1406,47 +1406,69 @@ progress. The following data are available for last period:</p>
   </tr>
 </table>
 <p style="margin-bottom:10px">14. What was the actual activity as a % of the fixed budget last month? (Answer in %)</p>''',
-    # Chapter 19 (index 18) question 16 — cost behaviour classification; ans C (1 and 2 only)
+    # Chapter 19 (index 18) question 16 — cost classification: variable/semi-variable/fixed
+    # PDF p142: flexed budgets at 10,000/15,000 units, costs per unit X/Y/Z. raw_questions.json figures are wrong.
     (18, 16): '''
-<p style="margin-bottom:10px">A manufacturing company has four types of cost (identified as T1, T2, T3 and T4).</p>
-<p style="margin-bottom:10px">The total cost for each type at two different production levels is:</p>
+<p style="margin-bottom:10px">A company has prepared flexed budgets at two activity levels. The cost per unit of three costs is given below. All three costs behave in a linear manner with respect to activity.</p>
 <table class="fixed-table">
   <tr>
-    <th style="text-align:left">Cost type</th>
-    <th>Total cost for 100 units</th>
-    <th>Total cost for 150 units</th>
+    <th style="text-align:left">Activity level (units)</th>
+    <th>10,000</th>
+    <th>15,000</th>
   </tr>
   <tr>
-    <td style="text-align:left">Depreciation</td>
-    <td>$2,600</td>
-    <td>$3,000</td>
+    <td style="text-align:left">Cost X</td>
+    <td>$3.0 per unit</td>
+    <td>$2.0 per unit</td>
   </tr>
   <tr>
-    <td style="text-align:left">Rent</td>
-    <td>$3,200</td>
-    <td>$3,200</td>
+    <td style="text-align:left">Cost Y</td>
+    <td>$1.0 per unit</td>
+    <td>$1.0 per unit</td>
   </tr>
   <tr>
-    <td style="text-align:left">Energy</td>
-    <td>$3,150</td>
-    <td>$5,625</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Indirect labour</td>
-    <td>$1,050</td>
-    <td>$1,925</td>
+    <td style="text-align:left">Cost Z</td>
+    <td>$3.5 per unit</td>
+    <td>$3.0 per unit</td>
   </tr>
 </table>
-<p style="margin-bottom:10px">Which of the following statements is/are true?</p>
-<div class="numitem"><span class="numitem-k">1</span><span>Depreciation is a semi-variable cost</span></div>
-<div class="numitem"><span class="numitem-k">2</span><span>Rent is a fixed cost</span></div>
-<div class="numitem"><span class="numitem-k">3</span><span>Energy is a variable cost</span></div>
-<div class="numitem"><span class="numitem-k">4</span><span>Indirect labour is a variable cost</span></div>
-<p style="margin-bottom:10px">Which statements are correct?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">1 and 2 only</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">2 and 4 only</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">1, 2 and 4 only</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">2, 3 and 4 only</span></div>
+<p style="margin-bottom:10px">16. Is each of the costs variable, semi-variable or fixed?</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">&nbsp;</th>
+    <th>X</th>
+    <th>Y</th>
+    <th>Z</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">A</td>
+    <td>Variable</td>
+    <td>Fixed</td>
+    <td>Semi-variable</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">B</td>
+    <td>Variable</td>
+    <td>Fixed</td>
+    <td>Variable</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">C</td>
+    <td class="green-cell">Fixed</td>
+    <td class="green-cell">Variable</td>
+    <td class="green-cell">Semi-variable</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">D</td>
+    <td>Fixed</td>
+    <td>Variable</td>
+    <td>Fixed</td>
+  </tr>
+</table>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">X Variable, Y Fixed, Z Semi-variable</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">X Variable, Y Fixed, Z Variable</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">X Fixed, Y Variable, Z Semi-variable</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">X Fixed, Y Variable, Z Fixed</span></div>
 ''',
     # Chapter 19 (index 18) question 21 — materials/labour/overheads variances; which are true
     (18, 21): '''
@@ -4576,6 +4598,16 @@ for ci, name in enumerate(CHAPTERS):
                     pass
         ov = q_override_body(ci, q['num'])
         body = wrap_tables(ov if ov is not None else inner(chunks))
+        if ov is not None:
+            # Extract title from the override body's first sentence when raw
+            # blocks are unfaithful (e.g. only figures/bullets)
+            m = re.search(r'<p[^>]*>(.*?)</p>', body, re.S)
+            if m:
+                first = re.sub(r'<[^>]+>', '', m.group(1)).strip()
+                first = re.sub(r'\s+', ' ', first)
+                title = first[:150] if len(first) > 150 else first
+                if first:
+                    title = title + '…' if len(first) >= 150 else title
         ans = ANSWERS.get(ci, {}).get(q['num'], '')
         ans = ANS_OVERRIDE.get((ci, q['num']), ans)
         labels = set(re.findall(r'data-k="([A-D])"', body))
