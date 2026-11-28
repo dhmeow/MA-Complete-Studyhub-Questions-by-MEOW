@@ -1305,6 +1305,10 @@ progress. The following data are available for last period:</p>
     <td>Fixed</td>
   </tr>
 </table>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">X Variable, Y Fixed, Z Semi-variable</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">X Variable, Y Fixed, Z Variable</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">X Fixed, Y Variable, Z Semi-variable</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">X Fixed, Y Variable, Z Fixed</span></div>
 ''',
     # Chapter 23 (index 22) question 38 — actual contribution; ans 22000
     (22, 38): '''
