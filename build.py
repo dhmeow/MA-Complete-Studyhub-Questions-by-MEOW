@@ -4407,6 +4407,7 @@ ANS_OVERRIDE = {
     (20, 4): 'A',
     # numeric-answer questions whose option list contains the keyed value
     (4, 10): 'C',      # $75,467
+    (4, 11): 'B',      # $124,000
     (5, 7): 'C',      # $10,000
     (7, 19): 'A',     # $13,680
     (17, 17): 'B',    # 108,500 kg
