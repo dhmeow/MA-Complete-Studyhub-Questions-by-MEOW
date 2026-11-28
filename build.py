@@ -800,85 +800,7 @@ progress. The following data are available for last period:</p>
     # Chapter 8 (index 7) question 3 — graphs of total materials cost behaviour; ans A
     # Chapter 8 (index 7) question 8 — graphs of total cost of telephone services; ans A
     # Chapter 23 (index 22) question 44 — total variable cost variance; ans A
-    (22, 44): '''
-<p style="margin-bottom:10px">A company uses standard marginal costing. Its budgeted contribution for the last month was $20,000. The actual contribution for the month was $15,000, and the following variances have been calculated:</p>
-<table class="fixed-table">
-  <tr>
-    <th style="text-align:left">Variance</th>
-    <th>Amount</th>
-  </tr>
-  <tr>
-    <td style="text-align:left">Sales volume contribution variance</td>
-    <td>$5,000 adverse</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Sales price variance</td>
-    <td>$9,000 favourable</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Fixed overhead expenditure variance</td>
-    <td>$3,000 favourable</td>
-  </tr>
-</table>
-<p style="margin-bottom:10px">What was the total variable cost variance?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$9,000 adverse</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$9,000 favourable</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$1,000 adverse</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$1,000 favourable</span></div>
-''',
     # Chapter 15 (index 14) question 3 — Excel formula; ans D
-    (14, 3): '''
-<p style="margin-bottom:10px">The following spreadsheet has been set up to calculate the total cost of a project:</p>
-<table class="fixed-table">
-  <tr>
-    <th style="text-align:left">&nbsp;</th>
-    <th>A</th>
-    <th>B</th>
-    <th>C</th>
-    <th>D</th>
-  </tr>
-  <tr>
-    <td style="text-align:left">1</td>
-    <td>Project</td>
-    <td>Quantity</td>
-    <td>Unit cost</td>
-    <td>Total cost</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">2</td>
-    <td>Materials</td>
-    <td>500</td>
-    <td>$20</td>
-    <td>$10,000</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">3</td>
-    <td>Labour</td>
-    <td>100</td>
-    <td>$30</td>
-    <td>$3,000</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">4</td>
-    <td>Overheads</td>
-    <td>&nbsp;</td>
-    <td>&nbsp;</td>
-    <td>$2,000</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">5</td>
-    <td><b>Total</b></td>
-    <td>&nbsp;</td>
-    <td>&nbsp;</td>
-    <td>&nbsp;</td>
-  </tr>
-</table>
-<p style="margin-bottom:10px">Which formula would correctly calculate the total cost in cell D5?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">= SUM(D2:D4)</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">= D2 + D3 + D4</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">= SUM(B2:C4)</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">= D2 + D3 + D4 + B5</span></div>
-''',
     # Chapter 14 (index 13) question 3 — Laspeyre price index; ans C
     (13, 3): '''
 <p style="margin-bottom:10px">The following table shows information relating to four different materials which are used by a manufacturing company in 20X5 and 20X6:</p>
@@ -2077,40 +1999,6 @@ progress. The following data are available for last period:</p>
 </table>
 ''',
     # Chapter 22 (index 21) question 1 — mean value of credit note; ans 94
-    (21, 1): '''
-<p style="margin-bottom:10px">A company issued credit notes last month with the following distribution:</p>
-<table class="fixed-table">
-  <tr>
-    <th style="text-align:left">Value to the nearest $</th>
-    <th>Number of observations</th>
-  </tr>
-  <tr>
-    <td style="text-align:left">0 – 49</td>
-    <td>6</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">50 – 99</td>
-    <td>8</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">100 – 199</td>
-    <td>6</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">200 – 299</td>
-    <td>3</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">300 – 499</td>
-    <td>1</td>
-  </tr>
-</table>
-<p style="margin-bottom:10px">What is the mean value of a credit note? (Answer in $)</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$94</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$99</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$104</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$109</span></div>
-''',
     # Chapter 23 (index 22) question 15 — fixed production overhead capacity variance; ans B
     (22, 15): '''
 <p style="margin-bottom:10px">A company uses standard absorption costing. The standard fixed production overhead rate is $15 per hour.</p>
@@ -3663,39 +3551,6 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Abs M1 ($400), Abs M2 $2,200, Marg M1 $200, Marg M2 $3,400</span></div>
 ''',
     # Chapter 18 (index 17) question 14 — cash budget receipts; ans C
-    (17, 14): '''
-<p style="margin-bottom:10px">A company maintains a receivables ledger. The following information is available for the three months ending 30 June 20X4:</p>
-<table class="fixed-table">
-  <tr>
-    <th style="text-align:left">&nbsp;</th>
-    <th>April</th>
-    <th>May</th>
-    <th>June</th>
-  </tr>
-  <tr>
-    <td style="text-align:left">Opening receivables</td>
-    <td>$200,000</td>
-    <td>&nbsp;</td>
-    <td>&nbsp;</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Sales</td>
-    <td>$100,000</td>
-    <td>$200,000</td>
-    <td>$300,000</td>
-  </tr>
-</table>
-<p style="margin-bottom:10px">It is estimated that:</p>
-<div class="numitem"><span class="numitem-k">&bull;</span><span>20% of sales are received in the month of sale</span></div>
-<div class="numitem"><span class="numitem-k">&bull;</span><span>60% of sales are received in the month following sale</span></div>
-<div class="numitem"><span class="numitem-k">&bull;</span><span>15% of sales are received in the second month following sale</span></div>
-<div class="numitem"><span class="numitem-k">&bull;</span><span>5% of sales are never received (irrecoverable debts)</span></div>
-<p style="margin-bottom:10px">How much should be included in the cash budget in October for receipts from trade receivables?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$180,000</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$185,000</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$190,000</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$200,000</span></div>
-''',
     # Chapter 5 (index 4) question 16 — service cost centre reapportionment; ans D
     (4, 16): '''
 <p style="margin-bottom:10px">A factory consists of two production cost centres (P and Q) and two service cost centres (X and Y). The total allocated and apportioned overhead for each is as follows:</p>
