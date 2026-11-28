@@ -1314,29 +1314,27 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$21,000</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$17,000</span></div>
 ''',
-    # Chapter 8 (index 7) question 19 — flexible budget for total manufacturing costs; ans 13680
+    # Chapter 8 (index 7) question 19 — flexed production cost at 85% capacity; ans 13680
+    # PDF p72: semi-variable cost, high-low method. Replaced wrong Q_OVERRIDE with correct PDF data.
     (7, 19): '''
-<p style="margin-bottom:10px">A company operates a flexible budgeting system. The following flexed budget at 90% activity is available:</p>
+<p style="margin-bottom:10px">ABC has a manufacturing capacity of 10,000 units. The flexed production cost budget of the company, which is a semi-variable cost, is as follows:</p>
 <table class="fixed-table">
   <tr>
-    <th style="text-align:left">&nbsp;</th>
-    <th>Flexed budget at 90% activity</th>
+    <th style="text-align:left">Capacity</th>
+    <th>40%</th>
+    <th>100%</th>
   </tr>
   <tr>
-    <td style="text-align:left">Sales revenue</td>
-    <td>$900,000</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Variable costs</td>
-    <td>$405,000</td>
+    <td style="text-align:left">Total production costs</td>
+    <td>$9,360</td>
+    <td>$15,120</td>
   </tr>
 </table>
-<p style="margin-bottom:10px">The company's full capacity is 10,000 units per period and the variable cost per unit and selling price per unit are the same at all activity levels.</p>
-<p style="margin-bottom:10px">What is the budgeted total production cost if the company operates at 85% capacity? (Answer in $)</p>
+<p style="margin-bottom:10px">19. What is the budgeted total production cost if the company operates at 85% capacity? (Answer in $)</p>
 <div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$13,680</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$45,000</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$382,500</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$390,000</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$14,280</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$14,880</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$15,120</span></div>
 ''',
     # Chapter 19 (index 18) question 8 — flexible budget for total manufacturing costs; ans 260000
     (18, 8): '''
