@@ -300,10 +300,10 @@ progress. The following data are available for last period:</p>
 </table>
 <p style="margin-bottom:10px">Budgeted production is 6,000 units of product X and 7,500 units of product Y. Fixed overhead costs are to be absorbed on a direct labour hour basis.</p>
 <p style="margin-bottom:10px">What is the budgeted fixed overhead cost per unit for product Y?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$9.20</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$10.50</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$10.80</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$11.60</span></div>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$11</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$12</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$14</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$15</span></div>
 ''',
     # Chapter 7 (index 6) question 3 — physical unit method, closing inventory of HH; ans $36900
     (6, 3): '''<p style="margin-bottom:10px">Two products G and H are created from a joint process. G can be sold immediately after split-off. H requires further processing into product HH before it is in a saleable condition. There are no opening inventories and no work in progress of products G, H or HH. The following data are available for the last period:</p>
@@ -639,6 +639,7 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">136,000</span></div>
 ''',
     # Chapter 13 (index 12) question 6 — four quarter moving average; ans A
+        # Chapter 13 (index 12) question 6 — four quarter moving average; ans A
     (12, 6): '''
 <p style="margin-bottom:10px">The table below shows the sales units for a company for the last two years:</p>
 <table class="fixed-table">
@@ -692,10 +693,10 @@ progress. The following data are available for last period:</p>
   </tr>
 </table>
 <p style="margin-bottom:10px">What is the four quarter centred moving average of sales units for quarter 4, 20X6?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">2,450 units</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">2,550 units</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">2,650 units</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">2,750 units</span></div>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">2,500 units</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">2,250 units</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">5,000 units</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">10,000 units</span></div>
 ''',
     # Chapter 21 (index 20) question 7 — revenue by product (stacked bar chart); ans B
     (20, 7): '''
@@ -799,8 +800,8 @@ progress. The following data are available for last period:</p>
 <p style="margin-bottom:10px">What is the amount payable to employee A?</p>
 <div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$200</span></div>
 <div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$235</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$275</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$335</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$435</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$440</span></div>
 ''',
     # Chapter 8 (index 7) question 3 — graphs of total materials cost behaviour; ans A
     # Chapter 8 (index 7) question 8 — graphs of total cost of telephone services; ans A
@@ -968,10 +969,10 @@ progress. The following data are available for last period:</p>
 </table>
 <p style="margin-bottom:10px">It is company policy to always maintain finished goods inventory at a level equal to 30% of next month\'s forecast sales.</p>
 <p style="margin-bottom:10px">Which formula should be entered in cell B5 (production units for January)?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">= B4 &ndash; C4 + B4</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">= B4 &ndash; B4</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">= B4 + C4 &times; 0.3</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">= B4 + C4 &times; 0.3 &ndash; B4 &times; 0.3</span></div>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">=5000&ndash;6000*0.3+5000*0.3</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">=1.3*C5&Dash;D5*0.3</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">=C5+C5*0.3&Dash;0.7*D5</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">=C5+(D5&Dash;C5)*0.3</span></div>
 ''',
     # Chapter 23 (index 22) question 41 — actual contribution from standard + variances; ans $46500
     (22, 41): '''
@@ -1663,68 +1664,70 @@ progress. The following data are available for last period:</p>
 ''',
     # Chapter 17 (index 16) question 5 — payback period; ans C
     (16, 5): '''
-<p style="margin-bottom:10px">A company is considering a project that requires an initial investment of $100,000. The following net cash inflows have been estimated:</p>
+<p style="margin-bottom:10px">Details of a new machine are as follows:</p>
 <table class="fixed-table">
   <tr>
-    <th style="text-align:left">Year</th>
-    <th>Net cash inflow</th>
+    <th style="text-align:left">&nbsp;</th>
+    <th>&nbsp;</th>
   </tr>
   <tr>
-    <td style="text-align:left">Year 1</td>
-    <td>$30,000</td>
+    <td style="text-align:left">Capital cost</td>
+    <td>$120,000</td>
   </tr>
   <tr>
-    <td style="text-align:left">Year 2</td>
-    <td>$40,000</td>
+    <td style="text-align:left">Expected operating life</td>
+    <td>Five years</td>
   </tr>
   <tr>
-    <td style="text-align:left">Year 3</td>
-    <td>$50,000</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Year 4</td>
+    <td style="text-align:left">Expected scrap value at the end of five years</td>
     <td>$20,000</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Annual depreciation</td>
+    <td>$20,000</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Expected annual profits from operations</td>
+    <td>$40,000</td>
   </tr>
 </table>
 <p style="margin-bottom:10px">5. What is the payback period?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">2.0 years</span></div>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">3.0 years</span></div>
 <div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">2.5 years</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">2.5 years</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">3.0 years</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">2.0 years</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">1.7 years</span></div>
 ''',
     # Chapter 4 (index 3) question 5 — premium bonus system; total pay for employee X; ans 455
+        # Chapter 4 (index 3) question 5 — premium bonus system; bonus payable to employee X; ans A
     (3, 5): '''
 <p style="margin-bottom:10px">A company operates a premium bonus system by which employees receive a bonus of 75% of the time saved compared with a standard time allowance (at the normal hourly rate). Details relating to employee X are as follows:</p>
 <table class="fixed-table">
   <tr>
     <th style="text-align:left">&nbsp;</th>
     <th>Hours</th>
-    <th>$/hour</th>
   </tr>
   <tr>
     <td style="text-align:left">Actual hours worked</td>
     <td>42</td>
-    <td>&nbsp;</td>
   </tr>
   <tr>
     <td style="text-align:left">Hourly rate of pay</td>
-    <td>&nbsp;</td>
     <td>$10</td>
   </tr>
   <tr>
     <td style="text-align:left">Output achieved</td>
-    <td colspan="2">400 units of product Y</td>
+    <td>400 units of product Y</td>
   </tr>
   <tr>
     <td style="text-align:left">Standard time allowed (per unit of Y)</td>
-    <td colspan="2">7 minutes</td>
+    <td>7 minutes</td>
   </tr>
 </table>
-<p style="margin-bottom:10px">What is the total amount payable to employee X? (Answer in $)</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$420</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$455</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$480</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$525</span></div>
+<p style="margin-bottom:10px">What is the bonus payable to employee X (to the nearest $)?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$35</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$47</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$70</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$77</span></div>
 ''',
     # Chapter 18 (index 17) question 18 — budgeted raw material purchases for month M2; ans 58200
     (17, 18): '''
@@ -1827,7 +1830,7 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Graph C</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Graph D</span></div>
 ''',
-    # Chapter 13 (index 12) question 4 — multiplicative time series sales forecast for Q3 20X7; ans 473
+    # Chapter 13 (index 12) question 4 — multiplicative time series sales forecast for Q3 20X7; ans C (517)
     (12, 4): '''
 <p style="margin-bottom:10px">A company uses a multiplicative time series model to forecast sales. The trend in sales is linear and is described by the equation:</p>
 <p style="margin-bottom:10px">Trend = 400 + 10T</p>
@@ -1850,10 +1853,10 @@ progress. The following data are available for last period:</p>
   </tr>
 </table>
 <p style="margin-bottom:10px">What is the sales forecast for the third quarter of 20X7? (Answer in units)</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">430</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">440</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">473</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">480</span></div>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">423 units</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">480 units</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">517 units</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">3,157 units</span></div>
 ''',
     # Chapter 22 (index 21) question 3 — expected sales volume using probabilities; ans 55000
     (21, 3): '''
@@ -4479,7 +4482,172 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">1,212</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">1,258</span></div>
 ''',
-}
+    # Chapter 1 (index 0) question 17 — transactional data; ans B (PDF page 13)
+    # Overrides truncated option D to add "changed"
+    (0, 17): '''
+<p style="margin-bottom:10px">Which of the following is an example of transactional data?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">A review by a customer on social media about the quality of material used in the product</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">The date the materials were last purchased from the supplier</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">The current location of the delivery van containing the new order of the materials</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">A customer telephone query about whether the materials in the product have changed</span></div>
+''',
+
+    # Chapter 4 (index 3) question 4 — labour; total overhead for production cost centre P; ans D
+    (3, 4): '''
+<p style="margin-bottom:10px">After the reapportionment of service cost centre costs has been carried out using a method that fully recognises the reciprocal service arrangements in the factory, what is the total overhead for production cost centre P?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$122,400</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$124,716</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$126,000</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$127,000</span></div>
+''',    # Chapter 4 (index 3) question 9 — labour; actual hours vs budgeted; ans B
+    (3, 9): '''
+<p style="margin-bottom:10px">A company uses absorption costing with a pre-determined hourly fixed overhead absorption rate. Last year, the following situations arose:</p>
+<p style="margin-bottom:10px">1. Actual overhead expenditure was less than the budgeted expenditure</p>
+<p style="margin-bottom:10px">2. Actual hours worked were less than the budgeted hours used to set the pre-determined overhead absorption rate</p>
+<p style="margin-bottom:10px">9. Which of the following statements is TRUE?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Actual direct labour hours were 800 less than budgeted</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Actual direct labour hours were 800 more than budgeted</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Actual direct labour hours were 4,000 less than budgeted</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Production overhead was over absorbed by $4,000</span></div>
+''',
+
+    # Chapter 11 (index 10) question 3 — linear regression; ans B
+    (10, 3): '''
+<p style="margin-bottom:10px">An organisation is using linear regression analysis to establish an equation that shows a relationship between advertising expenditure and sales. It will then use the equation to predict sales for given levels of advertising expenditure. Data for the last five periods are as follows:</p>
+<table class="fixed-table">
+  <tr>
+    <th>Period</th>
+    <th>Advertising expenditure ($000)</th>
+    <th>Sales ($000)</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>17</td>
+    <td>108</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>19</td>
+    <td>116</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>24</td>
+    <td>141</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>22</td>
+    <td>123</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>18</td>
+    <td>112</td>
+  </tr>
+</table>
+<p style="margin-bottom:10px">3. What are the values of "x", "y" and "n" that need to be inserted into the appropriate formula?</p>
+<table class="fixed-table">
+  <tr>
+    <th></th>
+    <th>x</th>
+    <th>y</th>
+    <th>n</th>
+  </tr>
+  <tr>
+    <td>A</td>
+    <td>$600,000</td>
+    <td>$100,000</td>
+    <td>5</td>
+  </tr>
+  <tr>
+    <td>B</td>
+    <td>$100,000</td>
+    <td>$600,000</td>
+    <td>5</td>
+  </tr>
+  <tr>
+    <td>C</td>
+    <td>$600,000</td>
+    <td>$100,000</td>
+    <td>10</td>
+  </tr>
+  <tr>
+    <td>D</td>
+    <td>$100,000</td>
+    <td>$600,000</td>
+    <td>10</td>
+  </tr>
+</table>
+''',
+
+    # Chapter 17 (index 16) question 1 — planning and control cycle; ans D
+    (16, 1): '''
+<p style="margin-bottom:10px">1. Which of the following are involved in the planning and control cycle?</p>
+<p style="margin-bottom:10px">1. The identification of alternative courses of action</p>
+<p style="margin-bottom:10px">2. The preparation of annual budgets</p>
+<p style="margin-bottom:10px">3. Responding to differences between actual and planned performance</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">1 and 2 only</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">1 and 3 only</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">2 and 3 only</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">1, 2 and 3</span></div>
+''',
+
+    # Chapter 17 (index 16) question 7 — investment appraisal; project ranking; ans B
+    (16, 7): '''
+<p style="margin-bottom:10px">Projects X, Y and Z are independent projects. The following information is available:</p>
+<table class="fixed-table">
+  <tr>
+    <th>Project</th>
+    <th>Payback period</th>
+    <th>NPV</th>
+    <th>IRR</th>
+  </tr>
+  <tr>
+    <td>X</td>
+    <td>2.0 years</td>
+    <td>$10,000</td>
+    <td>15%</td>
+  </tr>
+  <tr>
+    <td>Y</td>
+    <td>3.0 years</td>
+    <td>$15,000</td>
+    <td>12%</td>
+  </tr>
+  <tr>
+    <td>Z</td>
+    <td>2.5 years</td>
+    <td>$12,000</td>
+    <td>18%</td>
+  </tr>
+</table>
+<p style="margin-bottom:10px">7. Which project(s) should be selected if the company uses:</p>
+<p style="margin-bottom:10px">(i) Payback period criterion (maximum 2.5 years)</p>
+<p style="margin-bottom:10px">(ii) NPV criterion</p>
+<p style="margin-bottom:10px">(iii) IRR criterion (minimum 15%)</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">X, Y and Z</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">X and Z only</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">X and Y only</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Y and Z only</span></div>
+''',
+
+    # Chapter 26 (index 25) question 17 — value analysis; ans B
+    (25, 17): '''
+<p style="margin-bottom:10px">Value analysis is a systematic method for the critical assessment of the functions of products and services, and the means by which the functions are fulfilled.</p>
+<p style="margin-bottom:10px">Which of the following statements about value analysis is correct?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Value analysis aims to reduce the costs associated with producing Product XYZ as much as possible</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Value analysis considers the necessity of each of the individual features of Product XYZ</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Value analysis aims to produce Product XYZ at the required standard for the most economical cost</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Value analysis aims to redesign Product XYZ and thereby increase its value to the organisation</span></div>
+''',    # Chapter 19 (index 18) question 3 — fixed budget statement; ans C
+    (18, 3): '''
+<p style="margin-bottom:10px">Which of the following statements relating to a fixed budget is correct?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Should never be prepared as it has no purpose</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Is useful in evaluating a manager's performance by comparing actual costs against planned costs</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Shows planned results at the original budgeted activity level</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Is changed only if the actual level of activity is different than originally budgeted</span></div>
+''',}
 
 ANS_OVERRIDE = {
     (24, 1): 'A',
