@@ -963,10 +963,10 @@ progress. The following data are available for last period:</p>
 </table>
 <p style="margin-bottom:10px">It is company policy to always maintain finished goods inventory at a level equal to 30% of next month\'s forecast sales.</p>
 <p style="margin-bottom:10px">Which formula should be entered in cell B5 (production units for January)?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">=5000&ndash;6000*0.3+5000*0.3</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">=1.3*C5&Dash;D5*0.3</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">=C5+C5*0.3&Dash;0.7*D5</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">=C5+(D5&Dash;C5)*0.3</span></div>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">=5000-6000*0.3+5000*0.3</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">=1.3*C5-D5*0.3</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">=C5+C5*0.3-0.7*D5</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">=C5+(D5-C5)*0.3</span></div>
 ''',
     # Chapter 23 (index 22) question 41 — actual contribution from standard + variances; ans $46500
     (22, 41): '''
@@ -5641,7 +5641,7 @@ function toastFor(q){
   }
   clearTimeout(t._timer);
   requestAnimationFrame(()=>t.classList.add('show'));
-  t._timer = setTimeout(()=>{ t.classList.remove('show'); }, 6000);
+  t._timer = setTimeout(()=>{ t.classList.remove('show'); }, 12000);
 }
 function pickOption(opt){
   const q = opt.closest('.q');
