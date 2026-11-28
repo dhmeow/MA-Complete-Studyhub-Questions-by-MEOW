@@ -5767,13 +5767,13 @@ html_doc = f'''<!DOCTYPE html>
 <meta property="og:title" content="ACCA MA \u2014 Complete Studyhub Questions by MEOW">
 <meta property="og:description" content="Every ACCA MA Studyhub question, chapter by chapter, with an answer key at the end of each chapter.">
 <meta property="og:url" content="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/">
-<meta property="og:image" content="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/og.jpg">
+<meta property="og:image" content="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/og-home.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1392">
-<meta property="og:image:height" content="752">
-<meta property="og:image:alt" content="Dark red abstract rings on a black background">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Homepage of ACCA MA Studyhub Questions by MEOW">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/og.jpg">
+<meta name="twitter:image" content="https://ma-complete-studyhub-questions-by-meow-uuny4o.freebuff.site/og-home.jpg">
 <meta name="twitter:title" content="ACCA MA \u2014 Complete Studyhub Questions by MEOW">
 <meta name="twitter:description" content="Every ACCA MA Studyhub question, chapter by chapter, with an answer key at the end of each chapter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5911,7 +5911,7 @@ with zipfile.ZipFile(OUT_ZIP, 'w', zipfile.ZIP_DEFLATED) as z:
 if os.path.exists('og-cover.jpg'):
     with open('og-cover.jpg', 'rb') as src:
         cover = src.read()
-    with open(os.path.join('site', 'og.jpg'), 'wb') as dst:
+    with open(os.path.join('site', 'og-home.jpg'), 'wb') as dst:
         dst.write(cover)
 print('written %s, site/index.html, %s, %s (%s MB)'
       % (OUT_HTML, OUT_MIRROR, OUT_ZIP,
