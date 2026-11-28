@@ -3718,48 +3718,6 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">2 and 3 only</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">2 and 4 only</span></div>
 ''',
-    # Chapter 18 (index 17) question 22 — production budget spreadsheet formula; ans D
-    (17, 22): '''
-<p style="margin-bottom:10px">An accountant wishes to use the following spreadsheet to calculate budgeted production units:</p>
-<table class="fixed-table">
-  <tr>
-    <th style="text-align:left">&nbsp;</th>
-    <th>B</th>
-    <th>C</th>
-    <th>D</th>
-  </tr>
-  <tr>
-    <td style="text-align:left">&nbsp;</td>
-    <td>January</td>
-    <td>February</td>
-    <td>March</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Production budget</td>
-    <td></td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Sales (units)</td>
-    <td>5,000</td>
-    <td>6,000</td>
-    <td>8,000</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Production (units)</td>
-    <td></td>
-    <td></td>
-    <td></td>
-  </tr>
-</table>
-<p style="margin-bottom:10px">It is company policy to always maintain finished goods inventory at a level equal to 30% of next month's forecast sales.</p>
-<p style="margin-bottom:10px">Which formula should be entered in cell B5 (production units for January)?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">= B4 + C4 - B4</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">= B4 - B4</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">= B4 * 0.7</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">= B4 + C4*0.3 - B4*0.3</span></div>
-''',
     # Chapter 25 (index 24) question 7 — effect on current & acid test ratio of buying inventory on credit; both decrease
     (24, 7): '''
 <p style="margin-bottom:10px">A company has current assets of $1.8 million, including inventory of $0.5 million, and current liabilities of $1 million.</p>
