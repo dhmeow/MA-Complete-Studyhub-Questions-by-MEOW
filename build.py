@@ -224,8 +224,7 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$11.60</span></div>
 ''',
     # Chapter 7 (index 6) question 3 — physical unit method, closing inventory of HH; ans $36900
-    (6, 3): '''
-<p style="margin-bottom:10px">Two products G and H are created from a joint process. G can be sold immediately after split-off. H requires further processing into product HH before it is in a saleable condition. There are no opening inventories and no work in progress of products G, H or HH. The following data are available for the last period:</p>
+    (6, 3): '''<p style="margin-bottom:10px">Two products G and H are created from a joint process. G can be sold immediately after split-off. H requires further processing into product HH before it is in a saleable condition. There are no opening inventories and no work in progress of products G, H or HH. The following data are available for the last period:</p>
 <table class="fixed-table">
   <tr>
     <th style="text-align:left">&nbsp;</th>
@@ -257,12 +256,7 @@ progress. The following data are available for last period:</p>
     <td>34,500</td>
   </tr>
 </table>
-<p style="margin-bottom:10px">Using the physical unit method for apportioning joint production costs, what was the total cost of the closing inventory of product HH for the last period?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$27,000</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$30,000</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$33,000</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$36,900</span></div>
-''',
+<p style="margin-bottom:10px">3. Using the physical unit method for apportioning joint production costs, what was the total cost of the closing inventory of product HH for the last period? (Answer in $)</p>''',
     # Chapter 7 (index 6) question 1 — joint production costs apportioned to product J; ans D
     (6, 1): '''
 <p style="margin-bottom:10px">A company uses a joint production process. Data for last month is as follows:</p>
@@ -1086,33 +1080,30 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$313,000</span></div>
 ''',
     # Chapter 6 (index 5) question 3 — absorption vs marginal costing profit; ans $30000
-    (5, 3): '''
-<p style="margin-bottom:10px">The following budgeted information relates to a manufacturing company for the next period:</p>
+    (5, 3): '''<p style="margin-bottom:10px">The following budgeted information relates to a manufacturing company for the next period:</p>
 <table class="fixed-table">
   <tr>
     <th style="text-align:left">&nbsp;</th>
     <th>Units</th>
+    <th style="text-align:left">&nbsp;</th>
     <th>$</th>
   </tr>
   <tr>
     <td style="text-align:left">Production</td>
     <td>14,000</td>
-    <td>Fixed production costs</td>
+    <td style="text-align:left">Fixed production costs</td>
+    <td>60,000</td>
   </tr>
   <tr>
     <td style="text-align:left">Sales</td>
     <td>12,500</td>
-    <td>Fixed selling costs</td>
+    <td style="text-align:left">Fixed selling costs</td>
+    <td>12,000</td>
   </tr>
 </table>
 <p style="margin-bottom:10px">The normal level of activity is 15,000 units per period.</p>
 <p style="margin-bottom:10px">Using absorption costing the profit for the next period has been calculated as $36,000.</p>
-<p style="margin-bottom:10px">What would be the reduction in profit for the period if the company had used marginal costing rather than absorption costing? (Answer in $)</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$1,500</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$3,000</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$4,500</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$6,000</span></div>
-''',
+<p style="margin-bottom:10px">3. What is the profit for the next period using marginal costing? (Answer in $)</p>''',
     # Chapter 2 (index 1) question 7 — LIFO value of units issued on 18 August; ans $8290
     (1, 7): '''
 <p style="margin-bottom:10px">The following information relates to the receipts and issues of materials at S Co for the month of August:</p>
@@ -1155,8 +1146,7 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">8,500</span></div>
 ''',
     # Chapter 7 (index 6) question 4 — joint costs apportioned to product K (sales value method); ans $12000
-    (6, 4): '''
-<p style="margin-bottom:10px">An organisation operates a process that creates two joint products (J and K). Last month, joint costs of $60,000 were incurred and the organisation apportions these to the joint products using the sales value method. Data relating to last month was as follows:</p>
+    (6, 4): '''<p style="margin-bottom:10px">An organisation operates a process that creates two joint products (J and K). Last month, joint costs of $60,000 were incurred and the organisation apportions these to the joint products using the sales value method. Data relating to last month was as follows:</p>
 <table class="fixed-table">
   <tr>
     <th style="text-align:left">Product</th>
@@ -1177,12 +1167,7 @@ progress. The following data are available for last period:</p>
     <td>$1</td>
   </tr>
 </table>
-<p style="margin-bottom:10px">What was the apportionment of joint costs to product K for last month? (Answer in $)</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$10,000</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$11,000</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$12,000</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$13,000</span></div>
-''',
+<p style="margin-bottom:10px">4. What was the apportionment of joint costs to product K for last month? (Answer in $)</p>''',
     # Chapter 21 (index 20) question 8 — pie chart, revenue from Africa; ans A ($150 million)
     (20, 8): '''
 <p style="margin-bottom:10px">Total revenues for a company for the most recent financial year were $1,000 million.</p>
@@ -1376,14 +1361,20 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$325,000</span></div>
 ''',
     # Chapter 19 (index 18) question 14 — actual activity as % of fixed budget; ans 91
-    (18, 14): '''
-<p style="margin-bottom:10px">A company uses flexed budgets. The fixed budget for last month was based on 100% activity and showed direct costs of $100,000. Last month's actual direct costs were $93,600 and this resulted in an adverse variance of $2,600.</p>
-<p style="margin-bottom:10px">14. What was the actual activity as a % of the fixed budget last month? (Answer in %)</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">91%</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">93%</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">95%</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">97%</span></div>
-''',
+    (18, 14): '''<p style="margin-bottom:10px">A company uses flexed budgets. The fixed budget for last month was based on 100% activity and showed direct costs of $100,000. Last month's actual direct costs were compared with the flexed budget to show the following:</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">&nbsp;</th>
+    <th>Actual</th>
+    <th>Variance</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">Direct costs</td>
+    <td>$93,600</td>
+    <td>$2,600 adverse</td>
+  </tr>
+</table>
+<p style="margin-bottom:10px">14. What was the actual activity as a % of the fixed budget last month? (Answer in %)</p>''',
     # Chapter 19 (index 18) question 16 — cost behaviour classification; ans C (1 and 2 only)
     (18, 16): '''
 <p style="margin-bottom:10px">A manufacturing company has four types of cost (identified as T1, T2, T3 and T4).</p>
@@ -3219,8 +3210,7 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">EOQ Lower, Holding cost Lower</span></div>
 ''',
     # Chapter 7 (index 6) question 5 — gross profit for product A in joint costing; ans 3840
-    (6, 5): '''
-<p style="margin-bottom:10px">Two joint products A and B are produced in a process. Data for the process for the last period is as follows:</p>
+    (6, 5): '''<p style="margin-bottom:10px">Two joint products A and B are produced in a process. Data for the process for the last period is as follows:</p>
 <table class="fixed-table">
   <tr>
     <th style="text-align:left">Product</th>
@@ -3239,20 +3229,13 @@ progress. The following data are available for last period:</p>
   </tr>
 </table>
 <p style="margin-bottom:10px">Common production costs in the period were $12,000. There was no opening inventory. Both products had a gross profit margin of 40%. Common production costs were apportioned on a physical basis.</p>
-<p style="margin-bottom:10px">5. What was the gross profit for product A in the period? (Answer in $)</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$3,600</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$3,840</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$4,000</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$5,760</span></div>
-''',
+<p style="margin-bottom:10px">5. What was the gross profit for product A in the period? (Answer in $)</p>''',
     # Chapter 7 (index 6) question 7 — NOT acceptable method of accounting for inventories; ans B (LIFO)
-    (6, 7): '''
-<p style="margin-bottom:10px">7. Which of the following is NOT an acceptable method of accounting for inventories?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">FIFO</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">LIFO</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Weighted average</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Specific identification</span></div>
-''',
+    (6, 7): '''<p style="margin-bottom:10px">7. Which of the following is NOT an acceptable method of accounting for by-products?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Net realisable value of the by-product is deducted from the cost of the main product</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Pre-separation costs are apportioned to the by-product to calculate its profit</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Sales value of the by-product is deducted from the cost of the main product</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">By-product income less post-separation costs is added to the sales of the main product</span></div>''',
     # Chapter 8 (index 7) question 7 — total cost at 20,000 units (step-up fixed cost); ans C (160000)
     (7, 7): '''
 <p style="margin-bottom:10px">An organisation has the following total costs at two activity levels:</p>
@@ -3326,29 +3309,71 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$4.25</span></div>
 ''',
     # Chapter 8 (index 7) question 16 — variable overhead cost per unit (high-low); ans A (6.00)
-    (7, 16): '''
-<p style="margin-bottom:10px">Using the high low method, what is the variable overhead cost per unit?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$6.00</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$6.50</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$7.00</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$7.50</span></div>
-''',
+    (7, 16): '''<p style="margin-bottom:10px">A company's total overhead varies with output level. It has recorded the following observations of output and total overhead cost:</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">Output level</th>
+    <th>Total overhead cost</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">100,000 units</td>
+    <td>$800,000</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">400,000 units</td>
+    <td>$2,500,000</td>
+  </tr>
+</table>
+<p style="margin-bottom:10px">There is an increase in fixed costs of $200,000 when output exceeds 300,000 units.</p>
+<p style="margin-bottom:10px">16. Using the high low method, what is the variable overhead cost per unit?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$5.00 per unit</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$5.67 per unit</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$6.25 per unit</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$6.60 per unit</span></div>''',
     # Chapter 8 (index 7) question 20 — variable overhead cost per unit (to nearest cent); ans 1.65
-    (7, 20): '''
-<p style="margin-bottom:10px">What would be the variable overhead cost per unit (to the nearest cent)?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$1.65</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$1.70</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$1.75</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$1.80</span></div>
-''',
+    (7, 20): '''<p style="margin-bottom:10px">The following shows the total overhead costs for given levels of a company's total output:</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">Output units</th>
+    <th>Cost $</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">1,000</td>
+    <td>4,000</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">3,000</td>
+    <td>7,300</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">4,000</td>
+    <td>9,450</td>
+  </tr>
+</table>
+<p style="margin-bottom:10px">A step up in fixed costs of $500 occurs at an output level of 3,500 units. Variable cost per unit is constant.</p>
+<p style="margin-bottom:10px">20. What would be the variable overhead cost per unit (to the nearest $0.01) using the high low method? (Answer in $)</p>''',
     # Chapter 8 (index 7) question 23 — variable cost for each unit of output above 15,000 units; ans A
-    (7, 23): '''
-<p style="margin-bottom:10px">What is the variable cost for each unit of output above 15,000 units?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$5.00</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$5.50</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$6.00</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$6.50</span></div>
-''',
+    (7, 23): '''<p style="margin-bottom:10px">The following observations of output and cost have been made:</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">Output (units)</th>
+    <th>Cost</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">8,000</td>
+    <td>$39,400</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">20,000</td>
+    <td>$68,000</td>
+  </tr>
+</table>
+<p style="margin-bottom:10px">It is known that at output levels above 15,000 units, variable cost per unit drops by $1 per unit for all subsequent units produced.</p>
+<p style="margin-bottom:10px">23. What is the variable cost for each unit of output above 15,000 units?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$1.80</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$0.97</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$2.80</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$3.40</span></div>''',
     # Chapter 11 (index 10) question 8 — Blue Co probability distribution; ans C
     (10, 8): '''
 <p style="margin-bottom:10px">Based on past experience, Blue Co estimates the following sales for next month:</p>
@@ -3371,33 +3396,106 @@ progress. The following data are available for last period:</p>
   </tr>
 </table>
 ''',
+    # Chapter 22 (index 21) question 6 — normal distribution, late deliveries; ans B
+    (21, 6): '''
+<p style="margin-bottom:10px">A mail order firm promises delivery within 7 days of receipt of an order. In fact, the delivery time is normally distributed with a mean of 6 days and a standard deviation of 2 days.</p>
+<p style="margin-bottom:10px">6. What proportion of customers receive their orders late?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">0.1915</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">0.3085</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">0.5000</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">0.6915</span></div>
+''',
     # Chapter 12 (index 11) question 3 — linear regression analysis; ans B
-    (11, 3): '''
-<p style="margin-bottom:10px">An organisation is using linear regression analysis to establish an equation that shows the relationship between advertising expenditure and sales revenue.</p>
-''',
+    (11, 3): '''<p style="margin-bottom:10px">An organisation is using linear regression analysis to establish an equation that shows a relationship between advertising expenditure and sales. It will then use the equation to predict sales for given levels of advertising expenditure. Data for the last five periods are as follows:</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">Period</th>
+    <th>Advertising expenditure $000</th>
+    <th>Sales $000</th>
+  </tr>
+  <tr><td style="text-align:left">1</td><td>17</td><td>108</td></tr>
+  <tr><td style="text-align:left">2</td><td>19</td><td>116</td></tr>
+  <tr><td style="text-align:left">3</td><td>24</td><td>141</td></tr>
+  <tr><td style="text-align:left">4</td><td>22</td><td>123</td></tr>
+  <tr><td style="text-align:left">5</td><td>18</td><td>112</td></tr>
+</table>
+<p style="margin-bottom:10px">3. What are the values of &Sigma;x, &Sigma;y and n that need to be inserted into the appropriate formula?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">&Sigma;x $600,000, &Sigma;y $100,000, n = 5</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">&Sigma;x $100,000, &Sigma;y $600,000, n = 5</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">&Sigma;x $600,000, &Sigma;y $100,000, n = 10</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">&Sigma;x $100,000, &Sigma;y $600,000, n = 10</span></div>''',
     # Chapter 13 (index 12) question 2 — time series forecast; ans B
-    (12, 2): '''
-<p style="margin-bottom:10px">What would be the time series forecast of sales units for the third quarter of 20X7?</p>
-''',
+    (12, 2): '''<p style="margin-bottom:10px">A time series model of sales volume has the following trend and additive seasonal variation:</p>
+<p style="margin-bottom:10px"><b>Trend</b><br>Y = 5,000 + 4,000 X</p>
+<p style="margin-bottom:10px">Where Y = quarterly sales volume in units.<br>X = the quarter number (where the first quarter of 20X6 = quarter 17, the second quarter of 20X6 = quarter 18, etc).</p>
+<p style="margin-bottom:10px"><b>Seasonal variation</b></p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">Quarter</th>
+    <th>Variation (units)</th>
+  </tr>
+  <tr><td style="text-align:left">First</td><td>+3,000</td></tr>
+  <tr><td style="text-align:left">Second</td><td>+1,000</td></tr>
+  <tr><td style="text-align:left">Third</td><td>&ndash;1,500</td></tr>
+  <tr><td style="text-align:left">Fourth</td><td>&ndash;2,500</td></tr>
+</table>
+<p style="margin-bottom:10px">2. What would be the time series forecast of sales units for the third quarter of 20X7?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">79,500</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">95,500</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">97,000</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">98,500</span></div>''',
     # Chapter 13 (index 12) question 5 — forecast sales volume for Q4; ans 4053 units
-    (12, 5): '''
-<p style="margin-bottom:10px">What is the forecast sales volume for the fourth quarter? (Answer in units)</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">3,800</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">4,000</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">4,053</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">4,200</span></div>
-''',
+    (12, 5): '''<p style="margin-bottom:10px">An additive time series has the following trend and seasonal variations:</p>
+<p style="margin-bottom:10px"><b>Trend:</b><br>Y = 4,000 + 6X</p>
+<p style="margin-bottom:10px">Where Y = sales in units and X = the number of quarters, with the first quarter of 20X6 being 1, the second quarter of 20X6 being 2 etc.</p>
+<p style="margin-bottom:10px"><b>Seasonal variation:</b></p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">Quarter</th>
+    <th>1</th>
+    <th>2</th>
+    <th>3</th>
+    <th>4</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">Quarterly variation (units)</td>
+    <td>&ndash;4</td>
+    <td>&ndash;2</td>
+    <td>+1</td>
+    <td>+5</td>
+  </tr>
+</table>
+<p style="margin-bottom:10px">5. What is the forecast sales volume for the fourth quarter of 20X7? (Answer in units)</p>''',
     # Chapter 16 (index 15) question 6 — present value at 4% interest; ans 31164
-    (15, 6): '''
-<p style="margin-bottom:10px">Using an interest rate of 4%, what is the present value ($) of the following future cash flows?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$31,164</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$32,000</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$33,000</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$34,000</span></div>
-''',
+    (15, 6): '''<p style="margin-bottom:10px">J Co has decided to lease a machine. Five yearly payments of $7,000 will be required, with the first being required in one year.</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">Year</th>
+    <th>Annuity factor 4%</th>
+  </tr>
+  <tr><td style="text-align:left">1</td><td>0.962</td></tr>
+  <tr><td style="text-align:left">2</td><td>1.886</td></tr>
+  <tr><td style="text-align:left">3</td><td>2.775</td></tr>
+  <tr><td style="text-align:left">4</td><td>3.630</td></tr>
+  <tr><td style="text-align:left">5</td><td>4.452</td></tr>
+</table>
+<p style="margin-bottom:10px">6. Using an interest rate of 4%, what is the present value ($) of the lease payments? (Answer in $)</p>''',
     # Chapter 16 (index 15) question 7 — present value of lease payments; ans A
     (15, 7): '''
-<p style="margin-bottom:10px">What is the present value of the lease payments?</p>
+<p style="margin-bottom:10px">Tubal Co has leased a fleet of vehicles for five years, paying $3,000 at the beginning of each year. The following discount factors are provided:</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">Year</th>
+    <th>Annuity factors @ 10%</th>
+  </tr>
+  <tr><td style="text-align:left">0</td><td>1</td></tr>
+  <tr><td style="text-align:left">1</td><td>0.909</td></tr>
+  <tr><td style="text-align:left">2</td><td>1.736</td></tr>
+  <tr><td style="text-align:left">3</td><td>2.487</td></tr>
+  <tr><td style="text-align:left">4</td><td>3.170</td></tr>
+  <tr><td style="text-align:left">5</td><td>3.791</td></tr>
+</table>
+<p style="margin-bottom:10px">7. What is the present value of the lease payments?</p>
 <div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$12,510</span></div>
 <div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$11,373</span></div>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$9,510</span></div>
@@ -3437,13 +3535,20 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$65,200</span></div>
 ''',
     # Chapter 18 (index 17) question 19 — cash receipts from customers; ans 74896
-    (17, 19): '''
-<p style="margin-bottom:10px">What amount will be budgeted to be received from customers in month 3? (Answer in $)</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$72,000</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$74,896</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$76,000</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$78,000</span></div>
-''',
+    (17, 19): '''<p style="margin-bottom:10px">Cash sales of a company are 10% of total sales revenue with the remainder on credit. Credit sales are settled as follows:</p>
+<div class="numitem"><span class="numitem-k">&bull;</span><span>40% in the month of sales net of a 2% settlement discount</span></div>
+<div class="numitem"><span class="numitem-k">&bull;</span><span>60% in the month after sale</span></div>
+<p style="margin-bottom:10px">The following sales revenues are budgeted for the next two months:</p>
+<table class="fixed-table">
+  <tr>
+    <th style="text-align:left">Month</th>
+    <th>$</th>
+  </tr>
+  <tr><td style="text-align:left">1</td><td>80,000</td></tr>
+  <tr><td style="text-align:left">2</td><td>70,000</td></tr>
+</table>
+<p style="margin-bottom:10px">Cash customers do not receive a discount.</p>
+<p style="margin-bottom:10px">19. What amount will be budgeted to be received from customers in month 2? (Answer in $)</p>''',
     # Chapter 6 (index 5) question 4 — absorption vs marginal costing profit combinations; ans C
     (5, 4): '''
 <p style="margin-bottom:10px">A company manufactures and sells a single product. In two consecutive months the following levels of production and sales (in units) occurred:</p>
@@ -3747,13 +3852,12 @@ progress. The following data are available for last period:</p>
 </table>
 ''',
     # Chapter 25 (index 24) question 8 — ROCE; drop stray worked-answer text and Q7 data table
-    (24, 8): '''
-<p style="margin-bottom:10px">Which of the following measures is best for measuring the efficiency of a retailer?</p>
+    (24, 8): '''<p style="margin-bottom:10px">A retailer has two divisions, North and South. Both sell similar products and all prices are set centrally. All shop premises are rented. Shop rental costs in the South division are lower than in the North division due to a government subsidy given to landlords.</p>
+<p style="margin-bottom:10px">8. Which of the following measures would NOT provide a fair comparison of the performance of the management of the two divisions?</p>
 <div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Gross profit</span></div>
 <div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Return on capital employed</span></div>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Turnover per square metre of shop floor space</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Asset turnover</span></div>
-''',
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Asset turnover</span></div>''',
     # Chapter 25 (index 24) question 1: efficiency & capacity ratios; ans A
     (24, 1): '''
 <p style="margin-bottom:10px">The budget for a call centre expects workers to work a total of 2,400 hours in a period and for each worker to answer 10 customer enquiries per hour. 2,300 hours were actually worked and 25,000 customer enquiries were answered.</p>
@@ -4259,6 +4363,11 @@ progress. The following data are available for last period:</p>
   </tr>
 </table>
 ''',
+    # Chapter 10 (index 9) question 11 — product life cycle statement T/F; ans A
+    (9, 11): '''<p style="margin-bottom:10px">The market growth stage of the product life cycle is characterised by increased demand, a decline in unit production costs, and increased earnings and cash flow generation.</p>
+<p style="margin-bottom:10px">11. Is this statement true or false?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">True</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">False</span></div>''',
 }
 
 ANS_OVERRIDE = {
@@ -4274,6 +4383,21 @@ ANS_OVERRIDE = {
     (17, 4): 'C',
     (17, 13): 'B',
     (20, 4): 'B',
+    # numeric-answer questions whose option list contains the keyed value
+    (5, 7): 'C',      # $10,000
+    (7, 19): 'A',     # $13,680
+    (17, 17): 'B',    # 108,500 kg
+    (17, 18): 'C',    # $58,200
+    (18, 18): 'C',    # $55,000
+    (20, 6): 'C',     # 90 degrees
+    (21, 3): 'C',     # 55,000 units
+    (21, 5): 'D',     # 80%
+    (22, 33): 'D',    # $140,000
+    (22, 36): 'B',    # $8,500
+    (22, 37): 'C',    # $41,000
+    (22, 38): 'A',    # $22,000
+    (22, 41): 'A',    # $46,500
+    (22, 45): 'C',    # $213,000
 }
 
 def q_override_body(ch_idx, num):
@@ -5086,7 +5210,7 @@ document.querySelectorAll('.q[data-ans]').forEach(q=>{
   // Don't add if there's already a num-input
   if (body.querySelector('.num-input')) return;
   // Extract numeric value, handling answers with units like "1,265 units"
-  const numVal = ans.replace(/[$,\s]/g, '').replace(/[a-zA-Z]/g, '');
+  const numVal = ans.replace(/[$,\s%]/g, '').replace(/[a-zA-Z]/g, '');
   const hint = document.createElement('div');
   hint.className = 'num-hint';
   hint.textContent = 'Type your answer and press Enter';
@@ -5099,7 +5223,7 @@ document.querySelectorAll('.q[data-ans]').forEach(q=>{
   input.addEventListener('keydown', e=>{
     if (e.key !== 'Enter') return;
     e.preventDefault();
-    const got = input.value.replace(/[$,\s]/g, '');
+    const got = input.value.replace(/[$,\s%]/g, '').replace(/[a-zA-Z]/g, '');
     if (!got) return;
     if (got === numVal) {
       input.classList.add('is-correct');
