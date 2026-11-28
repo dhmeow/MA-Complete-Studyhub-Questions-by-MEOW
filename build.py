@@ -79,7 +79,7 @@ progress. The following data are available for last period:</p>
 ''',
     (9, 8): '''
 <p style="margin-bottom:10px">8. Which of the statements relate to traditional absorption costing and which to activity-based costing?</p>
-<table class="fixed-table abac-table">
+<table class="fixed-table abac-table tf-table" data-key="TATA">
   <tr>
     <th>Statement</th>
     <th>Traditional Absorption</th>
@@ -87,23 +87,23 @@ progress. The following data are available for last period:</p>
   </tr>
   <tr>
     <td>Overheads are allocated to cost pools</td>
-    <td class="green-cell">&nbsp;</td>
-    <td>&nbsp;</td>
+    <td class="tf-cell" data-stmt="T">&nbsp;</td>
+    <td class="tf-cell" data-stmt="A">&nbsp;</td>
   </tr>
   <tr>
     <td>Recognises the diversity and complexity of operations</td>
-    <td>&nbsp;</td>
-    <td class="green-cell">&nbsp;</td>
+    <td class="tf-cell" data-stmt="T">&nbsp;</td>
+    <td class="tf-cell" data-stmt="A">&nbsp;</td>
   </tr>
   <tr>
     <td>Tends to apportion a greater share of overheads to high volume products</td>
-    <td class="green-cell">&nbsp;</td>
-    <td>&nbsp;</td>
+    <td class="tf-cell" data-stmt="T">&nbsp;</td>
+    <td class="tf-cell" data-stmt="A">&nbsp;</td>
   </tr>
   <tr>
     <td>Uses both volume related and transaction based cost drivers</td>
-    <td>&nbsp;</td>
-    <td class="green-cell">&nbsp;</td>
+    <td class="tf-cell" data-stmt="T">&nbsp;</td>
+    <td class="tf-cell" data-stmt="A">&nbsp;</td>
   </tr>
 </table>
 ''',
@@ -1967,22 +1967,22 @@ progress. The following data are available for last period:</p>
     <th>Sales price variance ($)</th>
     <th>Sales volume contribution variance ($)</th>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="A">
     <td style="text-align:left">A</td>
     <td>2,325</td>
     <td>1,260</td>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="B">
     <td style="text-align:left">B</td>
     <td>2,500</td>
     <td>1,260</td>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="C">
     <td style="text-align:left">C</td>
     <td>2,325</td>
     <td>2,100</td>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="D">
     <td style="text-align:left">D</td>
     <td>2,500</td>
     <td>2,100</td>
@@ -2124,7 +2124,7 @@ progress. The following data are available for last period:</p>
     # Chapter 8 (index 7) question 24 — production vs non-production cost classification
     (7, 24): '''
 <p style="margin-bottom:10px">Identify whether the following costs would be classified as production or non-production costs:</p>
-<table class="fixed-table">
+<table class="fixed-table tf-table" data-key="NPNP">
   <tr>
     <th style="text-align:left">Cost</th>
     <th>Production</th>
@@ -2132,23 +2132,23 @@ progress. The following data are available for last period:</p>
   </tr>
   <tr>
     <td style="text-align:left">Administration</td>
-    <td>&nbsp;</td>
-    <td class="green-cell">&#10003;</td>
+    <td class="tf-cell" data-stmt="P">&nbsp;</td>
+    <td class="tf-cell" data-stmt="N">&nbsp;</td>
   </tr>
   <tr>
     <td style="text-align:left">Direct labour</td>
-    <td class="green-cell">&#10003;</td>
-    <td>&nbsp;</td>
+    <td class="tf-cell" data-stmt="P">&nbsp;</td>
+    <td class="tf-cell" data-stmt="N">&nbsp;</td>
   </tr>
   <tr>
     <td style="text-align:left">Distribution costs</td>
-    <td>&nbsp;</td>
-    <td class="green-cell">&#10003;</td>
+    <td class="tf-cell" data-stmt="P">&nbsp;</td>
+    <td class="tf-cell" data-stmt="N">&nbsp;</td>
   </tr>
   <tr>
     <td style="text-align:left">Factory rent</td>
-    <td class="green-cell">&#10003;</td>
-    <td>&nbsp;</td>
+    <td class="tf-cell" data-stmt="P">&nbsp;</td>
+    <td class="tf-cell" data-stmt="N">&nbsp;</td>
   </tr>
 </table>
 ''',
@@ -2492,7 +2492,7 @@ progress. The following data are available for last period:</p>
     (11, 12): '''
 <p style="margin-bottom:10px">The equation of a straight line is called a linear function and can be written as: y = a + bx.</p>
 <p style="margin-bottom:10px">12. What do the values a, b, x and y represent in the linear function y = a + bx?</p>
-<table class="fixed-table">
+<table class="fixed-table tf-table" data-key="BAYX">
   <tr>
     <th style="text-align:left">Description</th>
     <th>a</th>
@@ -2502,31 +2502,31 @@ progress. The following data are available for last period:</p>
   </tr>
   <tr>
     <td style="text-align:left">Gradient of the linear function</td>
-    <td>&nbsp;</td>
-    <td class="green-cell">&#10003;</td>
-    <td>&nbsp;</td>
-    <td>&nbsp;</td>
+    <td class="tf-cell" data-stmt="A">&nbsp;</td>
+    <td class="tf-cell" data-stmt="B">&nbsp;</td>
+    <td class="tf-cell" data-stmt="X">&nbsp;</td>
+    <td class="tf-cell" data-stmt="Y">&nbsp;</td>
   </tr>
   <tr>
     <td style="text-align:left">Intercept on the y-axis</td>
-    <td class="green-cell">&#10003;</td>
-    <td>&nbsp;</td>
-    <td>&nbsp;</td>
-    <td>&nbsp;</td>
+    <td class="tf-cell" data-stmt="A">&nbsp;</td>
+    <td class="tf-cell" data-stmt="B">&nbsp;</td>
+    <td class="tf-cell" data-stmt="X">&nbsp;</td>
+    <td class="tf-cell" data-stmt="Y">&nbsp;</td>
   </tr>
   <tr>
     <td style="text-align:left">Dependent variable</td>
-    <td>&nbsp;</td>
-    <td>&nbsp;</td>
-    <td>&nbsp;</td>
-    <td class="green-cell">&#10003;</td>
+    <td class="tf-cell" data-stmt="A">&nbsp;</td>
+    <td class="tf-cell" data-stmt="B">&nbsp;</td>
+    <td class="tf-cell" data-stmt="X">&nbsp;</td>
+    <td class="tf-cell" data-stmt="Y">&nbsp;</td>
   </tr>
   <tr>
     <td style="text-align:left">Independent variable</td>
-    <td>&nbsp;</td>
-    <td>&nbsp;</td>
-    <td class="green-cell">&#10003;</td>
-    <td>&nbsp;</td>
+    <td class="tf-cell" data-stmt="A">&nbsp;</td>
+    <td class="tf-cell" data-stmt="B">&nbsp;</td>
+    <td class="tf-cell" data-stmt="X">&nbsp;</td>
+    <td class="tf-cell" data-stmt="Y">&nbsp;</td>
   </tr>
 </table>
 ''',
@@ -2623,22 +2623,22 @@ progress. The following data are available for last period:</p>
     <th>Residual income</th>
     <th>Return on investment</th>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="A">
     <td style="text-align:left">A</td>
     <td>Increase</td>
     <td>Increase</td>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="B">
     <td style="text-align:left">B</td>
-    <td class="green-cell">Increase</td>
-    <td class="green-cell">Decrease</td>
+    <td>Increase</td>
+    <td>Decrease</td>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="C">
     <td style="text-align:left">C</td>
     <td>Decrease</td>
     <td>Increase</td>
   </tr>
-  <tr>
+  <tr class="opt-row" data-k="D">
     <td style="text-align:left">D</td>
     <td>Decrease</td>
     <td>Decrease</td>
@@ -2877,31 +2877,21 @@ progress. The following data are available for last period:</p>
     (25, 14): '''
 <p style="margin-bottom:10px">An investment centre earns a return on investment of 18% and a residual income of $300,000. The cost of capital is 15%. A new project offers a return on capital employed of 17%.</p>
 <p style="margin-bottom:10px">14. If the new project were adopted, would the investment centre's return on investment and residual income increase or decrease?</p>
-<table class="fixed-table">
+<table class="fixed-table tf-table" data-key="DI">
   <tr>
     <th style="text-align:left">&nbsp;</th>
-    <th>Return on investment</th>
-    <th>Residual income</th>
+    <th>Increase</th>
+    <th>Decrease</th>
   </tr>
   <tr>
-    <td style="text-align:left">A</td>
-    <td>Decrease</td>
-    <td>Increase</td>
+    <td style="text-align:left">Return on investment</td>
+    <td class="tf-cell" data-stmt="increase">&nbsp;</td>
+    <td class="tf-cell" data-stmt="decrease">&nbsp;</td>
   </tr>
   <tr>
-    <td style="text-align:left">B</td>
-    <td class="green-cell">Decrease</td>
-    <td class="green-cell">Increase</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">C</td>
-    <td>Decrease</td>
-    <td>Decrease</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">D</td>
-    <td>Increase</td>
-    <td>Increase</td>
+    <td style="text-align:left">Residual income</td>
+    <td class="tf-cell" data-stmt="increase">&nbsp;</td>
+    <td class="tf-cell" data-stmt="decrease">&nbsp;</td>
   </tr>
 </table>
 ''',
@@ -3932,7 +3922,7 @@ progress. The following data are available for last period:</p>
     (5, 11): '''
 <p style="margin-bottom:10px">Production 14,000 units; Fixed production costs $63,000; Sales 12,000 units; Fixed selling costs $12,000; Normal activity 14,000 units; Absorption costing profit $36,000.</p>
 <p style="margin-bottom:10px">Which costing method is most suited to each of the following statements?</p>
-<table class="fixed-table abac-table">
+<table class="fixed-table abac-table tf-table" data-key="MMAA">
   <tr>
     <th>Statement</th>
     <th>Absorption Costing</th>
@@ -3940,23 +3930,23 @@ progress. The following data are available for last period:</p>
   </tr>
   <tr>
     <td>It is easy to use</td>
-    <td>&nbsp;</td>
-    <td class="green-cell">&nbsp;</td>
+    <td class="tf-cell" data-stmt="A">&nbsp;</td>
+    <td class="tf-cell" data-stmt="M">&nbsp;</td>
   </tr>
   <tr>
     <td>It is useful for decision making</td>
-    <td>&nbsp;</td>
-    <td class="green-cell">&nbsp;</td>
+    <td class="tf-cell" data-stmt="A">&nbsp;</td>
+    <td class="tf-cell" data-stmt="M">&nbsp;</td>
   </tr>
   <tr>
     <td>It values inventory in line with International Accounting Standards</td>
-    <td class="green-cell">&nbsp;</td>
-    <td>&nbsp;</td>
+    <td class="tf-cell" data-stmt="A">&nbsp;</td>
+    <td class="tf-cell" data-stmt="M">&nbsp;</td>
   </tr>
   <tr>
     <td>It assists in controlling overhead costs</td>
-    <td class="green-cell">&nbsp;</td>
-    <td>&nbsp;</td>
+    <td class="tf-cell" data-stmt="A">&nbsp;</td>
+    <td class="tf-cell" data-stmt="M">&nbsp;</td>
   </tr>
 </table>
 ''',
@@ -4341,7 +4331,7 @@ progress. The following data are available for last period:</p>
     # Chapter 24 (index 23) question 12 - KPI classification table
     (23, 12): '''
 <p style="margin-bottom:10px">12. Which balanced scorecard perspectives do the following key performance indicators belong to?</p>
-<table class="fixed-table">
+<table class="fixed-table tf-table" data-key="CICI">
   <tr>
     <th style="text-align:left">Key performance indicator</th>
     <th>Customer</th>
@@ -4349,23 +4339,23 @@ progress. The following data are available for last period:</p>
   </tr>
   <tr>
     <td style="text-align:left">Number of complaints in a given period</td>
-         <td class="green-cell">Customer</td>
-    <td>&nbsp;</td>
+    <td class="tf-cell" data-stmt="C">&nbsp;</td>
+    <td class="tf-cell" data-stmt="I">&nbsp;</td>
   </tr>
   <tr>
     <td style="text-align:left">Amount of waste produced</td>
-    <td>&nbsp;</td>
-    <td class="green-cell">Internal business process</td>
+    <td class="tf-cell" data-stmt="C">&nbsp;</td>
+    <td class="tf-cell" data-stmt="I">&nbsp;</td>
   </tr>
   <tr>
     <td style="text-align:left">Percentage of returning customers</td>
-    <td class="green-cell">Customer</td>
-    <td>&nbsp;</td>
+    <td class="tf-cell" data-stmt="C">&nbsp;</td>
+    <td class="tf-cell" data-stmt="I">&nbsp;</td>
   </tr>
   <tr>
     <td style="text-align:left">Number of rejects in a given period</td>
-    <td>&nbsp;</td>
-    <td class="green-cell">Internal business process</td>
+    <td class="tf-cell" data-stmt="C">&nbsp;</td>
+    <td class="tf-cell" data-stmt="I">&nbsp;</td>
   </tr>
 </table>
 ''',
@@ -4389,6 +4379,15 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Short-termism is when the performance of an organisation in the short term is considered to be more important than it is in the long term</span></div>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Short-termism is when managers are more likely to be promoted in the short term rather than in the long term</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">If an organisation is following short-termism, financial KPIs are more likely to be manipulated by managers than non-financial KPIs</span></div>
+''',
+    # Chapter 23 (index 22) question 8 — actual production from the usage variance; ans C
+    (22, 8): '''
+<p style="margin-bottom:10px">The standard direct material cost per unit for a product has been calculated to be 10.5 litres at $2.50 per litre. Last month the actual price paid for 12,000 litres of material used was 4% above standard and the direct material usage variance was $1,815 favourable. No inventory of material is held.</p>
+<p style="margin-bottom:10px">8. What was the actual production last month (in units)?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">1,074</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">1,119</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">1,212</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">1,258</span></div>
 ''',
 }
 
@@ -4651,15 +4650,15 @@ img{max-width:100%;display:block}
 
 .wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 24px}
 
-.hero{padding:96px 0 40px;display:flex;flex-direction:column;gap:26px}
+.hero{padding:44px 0 24px;display:flex;flex-direction:column;gap:15px}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.24em;
   text-transform:uppercase;color:#f0a7ad;font-weight:500}
 .kicker::before{content:"";width:28px;height:1px;background:var(--red)}
-.hero h1{margin:0;font-weight:700;letter-spacing:-.03em;line-height:.98;
-  font-size:clamp(46px,8.4vw,104px)}
+.hero h1{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.02;
+  font-size:clamp(34px,5.6vw,68px)}
 .hero h1 .out{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.45)}
 .hero h1 em{font-style:normal;color:var(--red-2)}
-.hero .sub{max-width:560px;color:#b9b9c0;font-size:17px;line-height:1.65;margin:0}
+.hero .sub{max-width:560px;color:#b9b9c0;font-size:15.5px;line-height:1.6;margin:0}
 .credit{display:flex;align-items:center;gap:14px;margin-top:4px;flex-wrap:wrap}
 .credit .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8b8b93}
 .credit .name{font-size:clamp(22px,3.4vw,34px);font-weight:700;letter-spacing:.06em;
@@ -4676,7 +4675,7 @@ img{max-width:100%;display:block}
 .btn-ghost{border-color:rgba(255,255,255,.18);color:#ececf0;background:rgba(255,255,255,.02)}
 .btn-ghost:hover{border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
 
-.chapters{padding:36px 0 90px}
+.chapters{padding:24px 0 56px}
 .chapters-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;
   border-top:1px solid rgba(255,255,255,.12);padding-top:28px;margin-bottom:22px}
 .chapters-head h2{margin:0;font-size:13px;letter-spacing:.22em;text-transform:uppercase;
@@ -4849,7 +4848,7 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
 .pill b{color:#fff;letter-spacing:.2em}
 .pill:hover{border-color:rgba(224,27,46,.5);color:#dcdce0}
 
-.hero{padding:58px 0 40px}
+.hero{padding:34px 0 22px}
 .credit .name{display:inline-flex;gap:.02em;letter-spacing:.02em}
 .credit .name b{display:inline-block;color:#fff;font-weight:700;
   animation:float 5s var(--ease) infinite}
@@ -4859,7 +4858,7 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
 .credit .name b:nth-child(4){color:var(--red-2);animation-delay:.42s}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:0}
 .stat{flex:1 1 120px;min-width:118px;padding:14px 16px;border-radius:14px;
   border:1px solid rgba(255,255,255,.1);
   background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012))}
@@ -4890,16 +4889,45 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
 .card:hover .shade{transform:translateX(120%)}
 
 footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
-.credits-big{display:flex;flex-direction:column;align-items:center;gap:10px;padding:36px 20px;
-  border:1px solid rgba(255,255,255,.1);border-radius:22px;
-  background:radial-gradient(120% 160% at 50% 0,rgba(224,27,46,.17),transparent 62%),
-    linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
-.credits-big .cb-label{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:#8a8a92}
-.credits-big .cb-name{font-size:clamp(40px,9vw,78px);font-weight:700;letter-spacing:.16em;
-  line-height:1;background:linear-gradient(180deg,#fff 32%,#e01b2e);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 14px 44px rgba(224,27,46,.4))}
-.credits-big .cb-note{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6f6f78}
+.credits-big{position:relative;overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:46px 28px 40px;border-radius:30px;
+  border:1px solid rgba(255,255,255,.24);
+  background:radial-gradient(130% 150% at 50% -25%,rgba(255,51,71,.32),transparent 62%),
+    radial-gradient(90% 100% at 105% 120%,rgba(96,124,255,.16),transparent 62%),
+    linear-gradient(165deg,rgba(255,255,255,.15),rgba(255,255,255,.035) 46%,rgba(224,27,46,.08));
+  backdrop-filter:blur(30px) saturate(180%);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);
+  box-shadow:0 1px 0 rgba(255,255,255,.42) inset,0 -1px 0 rgba(255,255,255,.08) inset,
+    0 40px 90px -46px rgba(224,27,46,.75),0 26px 60px -44px #000;
+  transition:transform .6s var(--ease),box-shadow .6s var(--ease),border-color .6s var(--ease)}
+.credits-big:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.4);
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -1px 0 rgba(255,255,255,.1) inset,
+    0 50px 110px -46px rgba(224,27,46,.9),0 30px 70px -44px #000}
+.credits-big::before{content:"";position:absolute;width:72%;aspect-ratio:1;left:50%;top:-44%;
+  transform:translateX(-50%);border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(255,51,71,.4),rgba(255,51,71,.08) 46%,transparent 68%);
+  filter:blur(36px);animation:creditGlow 9s var(--ease) infinite alternate}
+.credits-big::after{content:"";position:absolute;inset:-30% -12%;pointer-events:none;z-index:1;
+  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);
+  transform:translateX(-70%) rotate(5deg);animation:creditSweep 7s var(--ease) infinite}
+.credits-big .cb-label{position:relative;z-index:2;padding:7px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);
+  font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:#e6d6d8;
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset;backdrop-filter:blur(10px)}
+.credits-big .cb-name{position:relative;z-index:2;font-size:clamp(50px,10vw,92px);
+  font-weight:700;letter-spacing:.17em;line-height:1;padding-left:.17em;
+  background:linear-gradient(100deg,#fff 8%,#ffcfd5 26%,#ff3347 48%,#fff 66%,#ff8e9a 84%,#fff 96%);
+  background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-fill-color:transparent;filter:drop-shadow(0 18px 46px rgba(224,27,46,.5));
+  animation:sheen 8s linear infinite,creditBob 6s var(--ease) infinite}
+.credits-big .cb-note{position:relative;z-index:2;font-size:10.5px;letter-spacing:.24em;
+  text-transform:uppercase;color:#a9a3aa}
+@keyframes creditGlow{from{transform:translateX(-50%) scale(.92);opacity:.65}
+  to{transform:translateX(-50%) scale(1.12);opacity:1}}
+@keyframes creditSweep{0%,62%{transform:translateX(-70%) rotate(5deg)}
+  100%{transform:translateX(70%) rotate(5deg)}}
+@keyframes creditBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .foot-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
   margin-top:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6a6a72}
 
@@ -4986,7 +5014,7 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
   border-color:rgba(255,255,255,.17);
   box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 24px 52px -34px rgba(0,0,0,.95)}
 .home .card:hover{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.04))}
-.stat,.pill,.btn-ghost,.credits-big{backdrop-filter:blur(24px) saturate(160%);
+.stat,.pill,.btn-ghost{backdrop-filter:blur(24px) saturate(160%);
   -webkit-backdrop-filter:blur(24px) saturate(160%);
   border-color:rgba(255,255,255,.2);
   box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 20px 44px -32px rgba(0,0,0,.9)}
@@ -5068,6 +5096,26 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 @keyframes shapeDrift{from{transform:translate3d(0,0,0)}
   to{transform:translate3d(26px,-34px,0) scale(1.06)}}
 @keyframes shapeSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* ---------- home reveal ---------- */
+@keyframes riseIn{from{opacity:0;transform:translateY(26px) scale(.985);filter:blur(8px)}
+  to{opacity:1;transform:none;filter:blur(0)}}
+.home.enter .hero > *,
+.home.enter .chapters-head,
+.home.enter .marquee,
+.home.enter footer.site{animation:riseIn .85s var(--ease) backwards}
+.home.enter .hero > *:nth-child(1){animation-delay:.02s}
+.home.enter .hero > *:nth-child(2){animation-delay:.09s}
+.home.enter .hero > *:nth-child(3){animation-delay:.16s}
+.home.enter .hero > *:nth-child(4){animation-delay:.23s}
+.home.enter .hero > *:nth-child(5){animation-delay:.30s}
+.home.enter .hero > *:nth-child(6){animation-delay:.37s}
+.home.enter .hero > *:nth-child(7){animation-delay:.44s}
+.home.enter .chapters-head{animation-delay:.12s}
+.home.enter .marquee{animation-delay:.18s}
+.home.enter footer.site{animation-delay:.1s}
+.home.enter .card{animation:cardIn .75s var(--ease) backwards;
+  animation-delay:calc(var(--i,0) * 38ms + 120ms)}
 
 /* motion */
 .fade{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),
@@ -5291,6 +5339,9 @@ function show(){
     page.querySelectorAll('.fade').forEach(el=>el.classList.add('in'));
   } else {
     home.style.display='block';
+    home.classList.remove('enter');
+    void home.offsetWidth;
+    home.classList.add('enter');
     window.scrollTo(0,0);
   }
 }
@@ -5392,7 +5443,7 @@ html_doc = f'''<!DOCTYPE html>
     </div>
     <div class="hero">
       <div class="kicker">ACCA Management Accounting · Studyhub</div>
-      <h1>Complete<br><em>Questions</em><br><span class="out">Chapter Wise</span></h1>
+      <h1>Complete <em>Questions</em><br><span class="out">Chapter Wise</span></h1>
       <p class="sub">The answers are at the end of each chapter.</p>
       <div class="credit">
         <span class="label">All credits to</span>
