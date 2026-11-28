@@ -4476,7 +4476,7 @@ ANS_OVERRIDE = {
     (2, 2): 'D',
     (2, 7): 'A',
     (2, 10): 'C',
-    (5, 4): 'D',
+    (5, 4): 'C',  # PDF p50: 'The correct answer is C.' (was D — fixed)
     (6, 2): 'C',
     (6, 9): 'C',
     (17, 4): 'C',
