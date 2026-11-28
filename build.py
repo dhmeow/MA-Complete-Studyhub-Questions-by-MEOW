@@ -4107,7 +4107,7 @@ progress. The following data are available for last period:</p>
 ''',
     # Chapter 17 (index 16) question 14 - investment chart T/F
     (16, 14): '''
-<figure class="fig fig-image" style="max-width:640px"><img data-src="2a4271d274c47106.png" alt="Chart showing project cash flows"></figure>
+<figure class="fig fig-image" style="max-width:640px"><img data-src="ef547be75646411b.png" alt="NPV chart showing discounted values of a capital investment project"></figure>
 <p style="margin-bottom:10px">14. Are the following statements, relating to the above chart, true or false?</p>
 <table class="fixed-table tf-table" data-key="FF">
   <tr>
