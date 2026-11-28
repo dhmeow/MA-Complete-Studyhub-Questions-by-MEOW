@@ -1047,6 +1047,14 @@ progress. The following data are available for last period:</p>
   </tr>
 </table>
 ''',
+    # Chapter 23 (index 22) question 2 — standard cost definition; option D ends "period"
+    (22, 2): '''
+<p style="margin-bottom:10px">2. What is a standard cost?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">The planned unit cost of a product, component or service in a period</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">The budgeted cost ascribed to the level of activity achieved in a budget centre in a control period</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">The budgeted production cost ascribed to the level of activity in a budget period</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">The budgeted non-production cost for a product, component or service in a period</span></div>
+''',
     # Chapter 23 (index 22) question 46 — actual contribution for the period; ans A ($295000)
     (22, 46): '''
 <p style="margin-bottom:10px">An organisation uses standard marginal costing. Last period the following results were recorded:</p>
