@@ -5119,7 +5119,7 @@ function buildChapter(ch){
       </header>
                   ${ch.items.map((q,i)=>`
         <article class="q fade${q.title?'':' bare'}${q.pick?' pick':''}"
-          data-ans="${q.pick?q.ans:''}">
+          data-ans="${q.ans||''}">
           <div class="q-head"><span class="q-no">${q.num}</span>
             ${q.title?`<h2 class="q-title">${q.title}</h2>`:''}</div>
           <div class="q-body">${q.body}</div>
