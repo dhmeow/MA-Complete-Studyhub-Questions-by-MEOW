@@ -124,22 +124,22 @@ progress. The following data are available for last period:</p>
 ''',
     # Chapter 22 (index 21) question 9 — True/False table replacing stray figure crops
     (21, 9): '''
-<p style="margin-bottom:10px">Indicate whether each of the following statements is true or false.</p>
-<table class="fixed-table">
+<p style="margin-bottom:10px">9. Are the following statements about data true or false?</p>
+<table class="fixed-table tf-table" data-key="FF">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>True</th>
     <th>False</th>
   </tr>
   <tr>
-    <td style="text-align:left">1. Primary data is usually less expensive to produce than secondary data because it is available from within the organisation.</td>
-    <td>&nbsp;</td>
-    <td>&nbsp;</td>
+    <td style="text-align:left">1. Primary data is usually less expensive to produce than secondary data because it is available from within the organisation</td>
+    <td class="tf-cell" data-stmt="true">&nbsp;</td>
+    <td class="tf-cell" data-stmt="false">&nbsp;</td>
   </tr>
   <tr>
-    <td style="text-align:left">2. All data can be classified as either discrete or continuous.</td>
-    <td>&nbsp;</td>
-    <td>&nbsp;</td>
+    <td style="text-align:left">2. All data can be classified as either discrete or continuous</td>
+    <td class="tf-cell" data-stmt="true">&nbsp;</td>
+    <td class="tf-cell" data-stmt="false">&nbsp;</td>
   </tr>
 </table>
 ''',
@@ -3930,7 +3930,7 @@ progress. The following data are available for last period:</p>
     # Chapter 1 (index 0) question 11 - management information T/F
     (0, 11): '''
 <p style="margin-bottom:10px">11. Indicate whether each of the following statements about management information is true or false.</p>
-<table class="fixed-table tf-table">
+<table class="fixed-table tf-table" data-key="TT">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>True</th>
@@ -3951,7 +3951,7 @@ progress. The following data are available for last period:</p>
     # Chapter 1 (index 0) question 13 - data T/F
     (0, 13): '''
 <p style="margin-bottom:10px">13. Indicate whether each of the following statements about data is true or false.</p>
-<table class="fixed-table tf-table">
+<table class="fixed-table tf-table" data-key="FT">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>True</th>
@@ -3972,7 +3972,7 @@ progress. The following data are available for last period:</p>
     # Chapter 1 (index 0) question 14 - big data T/F
     (0, 14): '''
 <p style="margin-bottom:10px">14. Indicate whether each of the following statements about big data is true or false.</p>
-<table class="fixed-table tf-table">
+<table class="fixed-table tf-table" data-key="TT">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>True</th>
@@ -3990,13 +3990,22 @@ progress. The following data are available for last period:</p>
   </tr>
 </table>
 ''',
+    # Chapter 1 (index 0) question 22 - internal/external sources of information (ans AC)
+    (0, 22): '''
+<p style="margin-bottom:10px">22. Businesses have access to both internal and external sources of information.</p>
+<p style="margin-bottom:10px">Which TWO of the following are examples of external sources of information?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Customer feedback</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">An aged receivables report</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Statistics provided in the Financial Times</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">An aged payables report</span></div>
+''',
     # Chapter 2 (index 1) question 2 - materials procurement T/F
     (1, 2): '''
 <p style="margin-bottom:10px">The following statements relate to controls in the material procurement procedures of a company:</p>
 <div class="numitem"><span class="numitem-k">1</span><span>All purchase requisitions are prepared in the purchasing department from where they are then sent out to suppliers</span></div>
 <div class="numitem"><span class="numitem-k">2</span><span>All goods received are recorded in the goods inwards department</span></div>
 <p style="margin-bottom:10px">2. Are these statements TRUE or FALSE?</p>
-<table class="fixed-table tf-table">
+<table class="fixed-table tf-table" data-key="FT">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>True</th>
@@ -4017,7 +4026,7 @@ progress. The following data are available for last period:</p>
     # Chapter 9 (index 8) question 3 - costing methods T/F
     (8, 3): '''
 <p style="margin-bottom:10px">3. Is each of the following statements about costing methods true or false?</p>
-<table class="fixed-table tf-table">
+<table class="fixed-table tf-table" data-key="FT">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>True</th>
@@ -4038,7 +4047,7 @@ progress. The following data are available for last period:</p>
     # Chapter 11 (index 10) question 5 - stratified random sampling T/F
     (10, 5): '''
 <p style="margin-bottom:10px">5. Is each of the following statements about stratified random sampling true or false?</p>
-<table class="fixed-table tf-table">
+<table class="fixed-table tf-table" data-key="FTF">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>True</th>
@@ -4065,7 +4074,7 @@ progress. The following data are available for last period:</p>
     (16, 14): '''
 <figure class="fig fig-image" style="max-width:640px"><img data-src="2a4271d274c47106.png" alt="Chart showing project cash flows"></figure>
 <p style="margin-bottom:10px">14. Are the following statements, relating to the above chart, true or false?</p>
-<table class="fixed-table tf-table">
+<table class="fixed-table tf-table" data-key="FF">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>True</th>
@@ -4086,7 +4095,7 @@ progress. The following data are available for last period:</p>
     # Chapter 19 (index 18) question 15 - annual budgets T/F
     (18, 15): '''
 <p style="margin-bottom:10px">15. Is each of the following statements about annual budgets true or false?</p>
-<table class="fixed-table tf-table">
+<table class="fixed-table tf-table" data-key="FT">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>True</th>
@@ -4107,7 +4116,7 @@ progress. The following data are available for last period:</p>
     # Chapter 22 (index 21) question 11 - normal distribution T/F
     (21, 11): '''
 <p style="margin-bottom:10px">11. Are each of the following statements true or false?</p>
-<table class="fixed-table tf-table">
+<table class="fixed-table tf-table" data-key="TT">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>True</th>
@@ -4128,7 +4137,7 @@ progress. The following data are available for last period:</p>
     # Chapter 22 (index 21) question 12 - big data T/F
     (21, 12): '''
 <p style="margin-bottom:10px">12. Are the following statements about big data true or false?</p>
-<table class="fixed-table tf-table">
+<table class="fixed-table tf-table" data-key="TT">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>True</th>
@@ -4149,7 +4158,7 @@ progress. The following data are available for last period:</p>
     # Chapter 23 (index 22) question 1 - standard marginal costing T/F
     (22, 1): '''
 <p style="margin-bottom:10px">1. Is each of the following statements about a standard marginal costing system true or false?</p>
-<table class="fixed-table tf-table">
+<table class="fixed-table tf-table" data-key="FT">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>True</th>
@@ -4170,7 +4179,7 @@ progress. The following data are available for last period:</p>
     # Chapter 24 (index 23) question 10 - balanced scorecard T/F
     (23, 10): '''
 <p style="margin-bottom:10px">10. Are each of the following statements about the balanced scorecard true or false?</p>
-<table class="fixed-table tf-table">
+<table class="fixed-table tf-table" data-key="FF">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>True</th>
@@ -4191,7 +4200,7 @@ progress. The following data are available for last period:</p>
     # Chapter 24 (index 23) question 11 - balanced scorecard advantages/disadvantages T/F
     (23, 11): '''
 <p style="margin-bottom:10px">11. Are each of the following statements about the balanced scorecard advantages or disadvantages of the method?</p>
-<table class="fixed-table tf-table">
+<table class="fixed-table tf-table" data-key="TTFF">
   <tr>
     <th style="text-align:left">Statement</th>
     <th>Advantage</th>
@@ -4625,10 +4634,10 @@ footer.site b{color:#e6e6ea;letter-spacing:.2em}
 .tf-table td:first-child{text-align:left}
 .tf-cell{cursor:pointer;text-align:center;transition:background .2s}
 .tf-cell:hover{background:rgba(255,255,255,.1)}
-.tf-cell.touched-true,.tf-cell.touched-false{background:rgba(224,27,46,.2);color:#ff9aa5}
-.tf-cell.touched-true::after,.tf-cell.touched-false::after{content:"\2713";font-size:14px;color:#fff}
-.tf-cell.touched-true{background:rgba(34,197,94,.25);color:#dcfce7}
-.tf-cell.touched-false::after{content:"\2717";font-size:14px}
+.tf-cell.tf-ok{background:rgba(34,197,94,.28);color:#dcfce7;border-color:rgba(34,197,94,.55)}
+.tf-cell.tf-ok::after{content:"\2713";font-size:14px;color:#fff}
+.tf-cell.tf-no{background:rgba(224,27,46,.22);color:#ff9aa5;border-color:rgba(224,27,46,.55)}
+.tf-cell.tf-no::after{content:"\2717";font-size:14px;color:#fff}
 .q.pick table.fixed-table td.opt{display:table-cell;padding:7px 10px;cursor:pointer;border:1px solid rgba(255,255,255,.18);border-radius:0;background:rgba(255,255,255,.03);transition:background .3s}
 .q.pick table.fixed-table td.opt:hover:not(.done){background:rgba(255,255,255,.08)}
 .q.pick table.fixed-table td.opt:focus-visible{outline:2px solid rgba(255,51,71,.7);outline-offset:-2px}
@@ -5036,23 +5045,20 @@ function pickOption(opt){
 document.addEventListener('click', e=>{
   const opt = e.target.closest && e.target.closest('.q.pick .opt');
   if (opt) pickOption(opt);
-  // True/False cell click handler
+  // True/False cell click handler (checked against the answer key)
   const tfCell = e.target.closest && e.target.closest('.tf-cell');
   if (tfCell) {
     const table = tfCell.closest('.tf-table');
     if (!table) return;
-    // Clear other cells in same row
-    table.querySelectorAll('tr').forEach(row => {
-      if (row.contains(tfCell)) {
-        row.querySelectorAll('.tf-cell').forEach(c => { c.classList.remove('touched-true','touched-false'); });
-      }
-    });
-    // Don't toggle the same cell
-    if (tfCell.classList.contains('touched-true') || tfCell.classList.contains('touched-false')) return;
-    const isTrue = tfCell.hasAttribute('data-stmt') && tfCell.getAttribute('data-stmt') === 'true';
-    tfCell.classList.add(isTrue ? 'touched-true' : 'touched-false');
-    // Auto-clear after 3 seconds
-    setTimeout(() => { tfCell.classList.remove('touched-true','touched-false'); }, 3000);
+    const row = tfCell.closest('tr');
+    if (!row) return;
+    const rows = Array.from(table.querySelectorAll('tr')).filter(r => r.querySelector('.tf-cell'));
+    const key = (table.getAttribute('data-key') || '').toUpperCase();
+    const expected = key[rows.indexOf(row)] || '';
+    const picked = tfCell.getAttribute('data-stmt') === 'true' ? 'T' : 'F';
+    row.querySelectorAll('.tf-cell').forEach(c => c.classList.remove('tf-ok','tf-no'));
+    if (!expected) return;
+    tfCell.classList.add(picked === expected ? 'tf-ok' : 'tf-no');
   }
 });
 document.addEventListener('keydown', e=>{
