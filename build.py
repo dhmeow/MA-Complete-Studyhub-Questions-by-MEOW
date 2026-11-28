@@ -5260,6 +5260,7 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .q-reveal:focus-visible{outline:2px solid rgba(255,51,71,.7);outline-offset:2px}
 .q-reveal.done{cursor:default;color:#dcfce7;background:rgba(34,197,94,.14);
   border-color:rgba(34,197,94,.45)}
+.q-reveal[disabled]{cursor:default;opacity:.62}
 
 /* ---------- option picking ---------- */
 .q.pick .opt{cursor:pointer;border-radius:12px;padding:9px 10px;margin:2px -6px;
@@ -5500,7 +5501,7 @@ function toastFor(q){
     t = document.createElement('div');
     t.className = 'q-toast';
     t.setAttribute('role', 'status');
-    t.innerHTML = '<span>Not quite.. for more detailed answer explanation use the pdf on homepage</span>';
+    t.innerHTML = '<span>Not quite... for more detailed explanation use the pdf on homepage</span>';
     q.appendChild(t);
   }
   clearTimeout(t._timer);
@@ -5530,7 +5531,7 @@ function addReveal(q){
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'q-reveal';
-  btn.textContent = 'Reveal answer';
+  btn.textContent = 'Reveal the answer';
   (q.querySelector('.q-body') || q).appendChild(btn);
 }
 function revealAnswer(q){
@@ -5542,19 +5543,14 @@ function revealAnswer(q){
     o.classList.add('is-correct', 'done');
     if (o.getAttribute('role') === 'button') o.setAttribute('aria-pressed', 'true');
   });
+  /* the feedback text stays the same after revealing; only the button locks */
   const t = q.querySelector('.q-toast');
   if (t) {
-    const sp = t.querySelector('span');
-    if (sp) sp.textContent = 'Answer: ' + ans.join(', ');
     clearTimeout(t._timer);
     t._timer = setTimeout(()=>t.classList.remove('show'), 8000);
   }
   const btn = q.querySelector('.q-reveal');
-  if (btn) {
-    btn.textContent = 'Answer: ' + ans.join(', ');
-    btn.classList.add('done');
-    btn.disabled = true;
-  }
+  if (btn) btn.disabled = true;
 }
 document.addEventListener('click', e=>{
   const chip = e.target.closest && e.target.closest('.kchip');
