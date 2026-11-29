@@ -5744,8 +5744,24 @@ function show(){
     window.scrollTo(0,0);
   }
 }
-window.addEventListener('hashchange', show);
+/* Google Analytics: one page_view per view, including every chapter home */
+function trackView(){
+  const h = location.hash.replace('#','');
+  const m = /^ch(\d+)$/.exec(h);
+  const page = m ? chapterEl(Number(m[1])) : null;
+  const hd = page ? page.querySelector('h1') : null;
+  const payload = {
+    page_path: m ? '/#ch' + Number(m[1]) : '/',
+    page_title: hd ? hd.textContent.trim() : document.title,
+    page_location: location.href
+  };
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(Object.assign({event:'page_view'}, payload));
+  if (typeof gtag === 'function') gtag('event','page_view',payload);
+}
+window.addEventListener('hashchange', function(){ show(); trackView(); });
 show();
+trackView();
 
 /* cursor glow on the home screen */
 const homeEl = document.getElementById('home');
@@ -5813,12 +5829,25 @@ ICON = ("data:image/svg+xml,"
         "%3Cpath d='M14 48V16l18 21 18-21v32h-8V32L32 43 22 32v16z' fill='%23ff3b4d'/%3E"
         "%3C/svg%3E")
 
-TRACKING = '''<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W6643F8T"></script>
+GA_CONTAINER = 'GTM-W6643F8T'
+
+TRACKING = f'''<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
+new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+}})(window,document,'script','dataLayer','{GA_CONTAINER}');</script>
+<!-- End Google Tag Manager -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  function gtag(){{dataLayer.push(arguments);}}
   gtag('js', new Date());
 </script>'''
+
+TRACKING_BODY = f'''<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GA_CONTAINER}"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->'''
 
 html_doc = f'''<!DOCTYPE html>
 <html lang="en">
@@ -5855,6 +5884,7 @@ html_doc = f'''<!DOCTYPE html>
 {TRACKING}
 </head>
 <body>
+{TRACKING_BODY}
 
 <div class="shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
