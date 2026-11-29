@@ -1353,24 +1353,26 @@ function show(){
     window.scrollTo(0,0);
   }
 }
-/* Google Analytics: one page_view per view, including every chapter home */
+/* Google Analytics 4 (G-G2G7FHYKV0) is loaded once by the Google Tag Manager
+   container above. Its Google tag fires on every page load and sends the
+   automatic page_view, so nothing is sent here for the initial view. This
+   single-page site switches routes through the URL hash, which the container
+   does not report, so each route change sends exactly one page_view of its
+   own. No page view is ever counted twice. */
 function trackView(){
+  if (typeof gtag !== 'function') return;
   const h = location.hash.replace('#','');
   const m = /^ch(\d+)$/.exec(h);
   const page = m ? chapterEl(Number(m[1])) : null;
   const hd = page ? page.querySelector('h1') : null;
-  const payload = {
+  gtag('event','page_view',{
     page_path: m ? '/#ch' + Number(m[1]) : '/',
     page_title: hd ? hd.textContent.trim() : document.title,
     page_location: location.href
-  };
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(Object.assign({event:'page_view'}, payload));
-  if (typeof gtag === 'function') gtag('event','page_view',payload);
+  });
 }
 window.addEventListener('hashchange', function(){ show(); trackView(); });
 show();
-trackView();
 
 /* cursor glow on the home screen */
 const homeEl = document.getElementById('home');
