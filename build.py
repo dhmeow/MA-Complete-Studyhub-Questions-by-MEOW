@@ -5211,7 +5211,7 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .totop:hover{border-color:var(--red);color:var(--red)}
 .totop svg{width:16px;height:16px}
 
-.q{position:relative}
+.q{position:relative;scroll-margin-top:78px}
 .q::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:3px;
   border-radius:2px;background:var(--red);opacity:0;transform:scaleY(.35);
   transform-origin:top;transition:opacity .4s var(--ease),transform .4s var(--ease)}
@@ -5498,7 +5498,8 @@ function answerKey(ch){
       <div class="key-body">
         <div class="key-grid">${rows}</div>
         <p class="key-note">Chapter ${String(ch.n).padStart(2,'0')} · answers only, no explanations.
-          A dash means that question's answer is highlighted inside its own table.</p>
+          A dash means that question's answer is highlighted inside its own table.
+          Click any answer to jump to its question.</p>
       </div>
     </details>`;
 }
@@ -5627,6 +5628,9 @@ document.addEventListener('click', e=>{
     const sec = chip.closest('.page');
     const target = sec && sec.querySelector('.q[data-num="' + qn + '"]');
     if (target) {
+      /* the chip's own href is "#chN", which would send the browser back to the
+         top of the chapter and cancel the scroll below: keep the hash as it is */
+      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) e.preventDefault();
       target.scrollIntoView({behavior:'smooth', block:'start'});
       target.classList.add('flash');
       clearTimeout(target._flash);
