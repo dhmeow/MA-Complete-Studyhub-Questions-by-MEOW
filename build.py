@@ -3694,55 +3694,6 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Abs M1 ($400), Abs M2 $2,200, Marg M1 $200, Marg M2 $3,400</span></div>
 ''',
     # Chapter 18 (index 17) question 14 — cash budget receipts; ans C
-    # Chapter 5 (index 4) question 16 — service cost centre reapportionment; ans D
-    (4, 16): '''
-<p style="margin-bottom:10px">A factory consists of two production cost centres (P and Q) and two service cost centres (X and Y). The total allocated and apportioned overhead for each is as follows:</p>
-<table class="fixed-table">
-  <tr>
-    <th style="text-align:left">&nbsp;</th>
-    <th>P</th>
-    <th>Q</th>
-    <th>X</th>
-    <th>Y</th>
-  </tr>
-  <tr>
-    <td style="text-align:left">Overheads</td>
-    <td>$95,000</td>
-    <td>$82,000</td>
-    <td>$46,000</td>
-    <td>$30,000</td>
-  </tr>
-</table>
-<p style="margin-bottom:10px">It has been estimated that each service cost centre does work for the other cost centres in the following proportions:</p>
-<table class="fixed-table">
-  <tr>
-    <th style="text-align:left">&nbsp;</th>
-    <th>P</th>
-    <th>Q</th>
-    <th>X</th>
-    <th>Y</th>
-  </tr>
-  <tr>
-    <td style="text-align:left">Percentage of service cost centre X to</td>
-    <td>50%</td>
-    <td>50%</td>
-    <td>&ndash;</td>
-    <td>&ndash;</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Percentage of service cost centre Y to</td>
-    <td>30%</td>
-    <td>60%</td>
-    <td>10%</td>
-    <td>&ndash;</td>
-  </tr>
-</table>
-<p style="margin-bottom:10px">After the reapportionment of service cost centre costs has been carried out, what is the total overhead for production cost centre P?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">$125,000</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">$126,000</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">$127,000</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">$128,500</span></div>
-''',
     # Chapter 5 (index 4) question 6 — total overheads for production cost centre G; ans B
     (4, 6): '''
 <p style="margin-bottom:10px">A factory consists of two production cost centres (G and H) and two service cost centres (J and K). The total overheads allocated and apportioned to each centre are as follows:</p>
