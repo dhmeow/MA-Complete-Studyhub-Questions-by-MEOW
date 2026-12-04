@@ -4439,19 +4439,6 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">The amount paid for working weekends and national holidays</span></div>
 ''',
 
-    # Chapter 4 (index 3) question 9 — labour; actual hours vs budgeted; ans B
-    (3, 9): '''
-<p style="margin-bottom:10px">A company uses absorption costing with a pre-determined hourly fixed overhead absorption rate. Last year, the following situations arose:</p>
-<p style="margin-bottom:10px">1. Actual overhead expenditure was less than the budgeted expenditure</p>
-<p style="margin-bottom:10px">2. Actual hours worked were less than the budgeted hours used to set the pre-determined overhead absorption rate</p>
-<p style="margin-bottom:10px">9. Which of the following statements is TRUE?</p>
-<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">Actual direct labour hours were 800 less than budgeted</span></div>
-<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">Actual direct labour hours were 800 more than budgeted</span></div>
-<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">Actual direct labour hours were 4,000 less than budgeted</span></div>
-<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">Production overhead was over absorbed by $4,000</span></div>
-''',
-
-
     # Chapter 11 (index 10) question 3 — cluster sample; ans C
     # raw_questions.json option D is split across two blocks (truncated); PDF p89 is source of truth
     (10, 3): '''
