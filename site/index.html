@@ -476,10 +476,10 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
   background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
   backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);
   box-shadow:0 1px 0 rgba(255,255,255,.09) inset,0 24px 52px -40px #000}
-.ff-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ff-row{display:grid;grid-template-columns:1.3fr 1.1fr .8fr;gap:14px}
 .ff-field{display:flex;flex-direction:column;gap:7px;min-width:0}
 .ff-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a8a93}
-.ff-field select,.ff-field textarea{width:100%;font:inherit;font-size:14px;color:#e8e8ee;
+.ff-field select,.ff-field textarea,.ff-field input{width:100%;font:inherit;font-size:14px;color:#e8e8ee;
   background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);border-radius:10px;
   padding:10px 12px;outline:none;transition:border-color .25s var(--ease),background .25s var(--ease)}
 .ff-field select{-webkit-appearance:none;appearance:none;padding-right:34px;cursor:pointer;
@@ -488,7 +488,10 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 .ff-field select option{background:#151517;color:#e8e8ee}
 .ff-field textarea{min-height:132px;resize:vertical;line-height:1.6}
-.ff-field select:focus,.ff-field textarea:focus{border-color:rgba(255,51,71,.6);background-color:rgba(255,255,255,.07)}
+.ff-field select:focus,.ff-field textarea:focus,.ff-field input:focus{border-color:rgba(255,51,71,.6);background-color:rgba(255,255,255,.07)}
+.ff-field input{font-variant-numeric:tabular-nums}
+.ff-field input::placeholder{color:#6b6b78}
+.ff-label i{font-style:normal;text-transform:none;letter-spacing:0;font-size:10px;color:#6f6f78}
 .ff-field textarea::placeholder{color:#6b6b78}
 .ff-count{align-self:flex-end;margin-top:-6px;font-size:11px;color:#6f6f78;
   font-variant-numeric:tabular-nums}
@@ -505,7 +508,10 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .ff-status{margin:0;font-size:12.5px;line-height:1.5;color:#8a8a93;min-height:18px}
 .ff-status.ok{color:#7bf1a3}
 .ff-status.err{color:#ff8e9a}
-@media (max-width:640px){.ff-row{grid-template-columns:1fr}}
+.feedback-alt{margin:12px 0 0;font-size:12.5px;color:#8a8a93}
+.feedback-alt a{color:#ffb3bb;text-decoration:underline;text-underline-offset:3px}
+.feedback-alt a:hover{color:#fff}
+@media (max-width:760px){.ff-row{grid-template-columns:1fr}}
 
 .progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;
   background:linear-gradient(90deg,var(--red),var(--red-2));
@@ -1129,6 +1135,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <option value="26">Chapter 26</option>
             </select>
           </label>
+          <label class="ff-field">
+            <span class="ff-label">Question no. <i>optional</i></span>
+            <input id="fb-question" name="question_number" type="text" inputmode="numeric"
+              autocomplete="off" maxlength="2" placeholder="e.g. 12"
+              aria-describedby="fb-question-hint">
+            <span class="ff-count" id="fb-question-hint">1&ndash;99</span>
+          </label>
         </div>
         <label class="ff-field">
           <span class="ff-label">Description</span>
@@ -1142,6 +1155,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="ff-status" id="fb-status" role="status" aria-live="polite"></p>
         </div>
       </form>
+      <p class="feedback-alt">Prefer to email directly?
+        <a href="mailto:tealskyblueur@proton.me?subject=ACCA%20MA%20Studyhub%20feedback">tealskyblueur@proton.me</a>
+      </p>
     </section>
 
     <footer class="site">
@@ -1527,6 +1543,7 @@ show();
   const issueEl = document.getElementById('fb-issue');
   const chapterEl = document.getElementById('fb-chapter');
   const descEl = document.getElementById('fb-desc');
+  const questionEl = document.getElementById('fb-question');
   const countEl = document.getElementById('fb-count');
   const statusEl = document.getElementById('fb-status');
   const submitEl = document.getElementById('fb-submit');
@@ -1562,6 +1579,10 @@ show();
   descEl.addEventListener('input', function(){
     countEl.textContent = descEl.value.length + ' / 2000';
   });
+  questionEl.addEventListener('input', function(){
+    const digits = questionEl.value.replace(/[^0-9]/g, '').slice(0, 2);
+    if (questionEl.value !== digits) questionEl.value = digits;
+  });
 
   setBusy(true);
   fetch(API, { headers: { accept: 'application/json' } })
@@ -1583,7 +1604,7 @@ show();
     .catch(function(){
       ready = false;
       setBusy(false);
-      setStatus('Feedback is not available right now. Please try again later.', 'err');
+      setStatus('The form is not connected yet — you can still email the owner directly below.', 'err');
     });
 
   form.addEventListener('submit', async function(e){
@@ -1592,8 +1613,13 @@ show();
     const issue = issueEl.value;
     const chapter = chapterEl.value;
     const description = descEl.value.trim();
+    const question = questionEl.value.trim();
     if (!issue) { setStatus('Choose an issue type.', 'err'); issueEl.focus(); return; }
     if (!chapter) { setStatus('Choose a chapter.', 'err'); chapterEl.focus(); return; }
+    if (question && Number(question) < 1) {
+      setStatus('Question number must be between 1 and 99.', 'err');
+      questionEl.focus(); return;
+    }
     if (description.length < MIN_DESC) {
       setStatus('Please describe the issue in at least ' + MIN_DESC + ' characters.', 'err');
       descEl.focus(); return;
@@ -1611,6 +1637,7 @@ show();
         body: JSON.stringify({
           issue_type: issue,
           chapter: Number(chapter),
+          question_number: question ? Number(question) : null,
           description: description,
           turnstile_token: token,
           page_url: location.href
@@ -1622,6 +1649,7 @@ show();
         ok = true;
         form.reset();
         countEl.textContent = '0 / 2000';
+        questionEl.value = '';
         setStatus('Thanks — your feedback was sent anonymously. No reply address needed.', 'ok');
       } else {
         setStatus(data.error || 'The feedback could not be sent. Please try again.', 'err');

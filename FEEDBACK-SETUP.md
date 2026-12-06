@@ -25,6 +25,7 @@ Files:
      ```
      Issue type: {{issue_type}}
      Chapter:    {{chapter}}
+     Question:   {{question}}
      Sent at:    {{submitted_at}}
 
      {{description}}
@@ -38,7 +39,8 @@ Files:
    stay server-side only).
 
 Available template variables: `{{issue_type}}`, `{{chapter}}`,
-`{{chapter_number}}`, `{{description}}`, `{{submitted_at}}` (e.g.
+`{{chapter_number}}`, `{{question}}` (e.g. `Q12`, or `not specified`),
+`{{question_number}}`, `{{description}}`, `{{submitted_at}}` (e.g.
 `06 Dec 2026 10:56 UTC`), `{{submitted_at_iso}}`, `{{page_url}}`.
 
 ## 2. Cloudflare Turnstile
@@ -62,8 +64,10 @@ redeploy:
 | `EMAILJS_PUBLIC_KEY` | from EmailJS |
 | `EMAILJS_PRIVATE_KEY` | from EmailJS |
 
-Until these are set, `GET /api/feedback` reports `configured: false` and the form
-shows "Feedback is not available right now" instead of accepting reports.
+Until these are set, `GET /api/feedback` reports `configured: false`, the form
+shows "The form is not connected yet" and its button stays disabled. The
+"Prefer to email directly?" link under the form always works without any keys,
+because it is a plain `mailto:` link to the same inbox.
 
 ## 4. Verify
 
@@ -75,7 +79,8 @@ shows "Feedback is not available right now" instead of accepting reports.
 
 ## Guards
 
-- Issue type must be one of the four options; chapter must be 1–26; description
+- Issue type must be one of the four options; chapter must be 1–26; question
+  number is optional but, when given, must be a whole number 1–99; description
   must be 10–2000 characters; request bodies over 16 KB are rejected.
 - Turnstile tokens are single-use and verified server-side; failures are refused.
 - Rate limit: 3 reports per IP per 10 minutes, plus 60 per warm instance per hour.

@@ -132,6 +132,20 @@ function validate(payload) {
     errors.chapter = 'Choose a chapter between 1 and 26.';
   }
 
+  let questionNumber = null;
+  if (
+    payload.question_number !== undefined &&
+    payload.question_number !== null &&
+    payload.question_number !== ''
+  ) {
+    const n = Number(payload.question_number);
+    if (!Number.isInteger(n) || n < 1 || n > 99) {
+      errors.question_number = 'Question number must be between 1 and 99.';
+    } else {
+      questionNumber = n;
+    }
+  }
+
   const description =
     typeof payload.description === 'string' ? payload.description.trim() : '';
   if (!description) {
@@ -148,7 +162,7 @@ function validate(payload) {
     errors.turnstile = 'Complete the spam check.';
   }
 
-  return { errors, issueType, chapter, description, turnstileToken };
+  return { errors, issueType, chapter, questionNumber, description, turnstileToken };
 }
 
 function oneLine(value, max) {
@@ -261,7 +275,8 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  const { errors, issueType, chapter, description, turnstileToken } = validate(payload || {});
+  const { errors, issueType, chapter, questionNumber, description, turnstileToken } =
+    validate(payload || {});
   if (Object.keys(errors).length) {
     return sendJson(res, 400, {
       ok: false,
@@ -303,6 +318,8 @@ module.exports = async function handler(req, res) {
     issue_type: issueType,
     chapter: 'Chapter ' + chapter,
     chapter_number: chapter,
+    question_number: questionNumber === null ? '' : questionNumber,
+    question: questionNumber === null ? 'not specified' : 'Q' + questionNumber,
     description,
     submitted_at: formatSubmittedAt(now),
     submitted_at_iso: now.toISOString(),
