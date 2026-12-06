@@ -6656,51 +6656,26 @@ function shareCard(data, btn){
   g.font = '500 14px system-ui, -apple-system, Segoe UI, sans-serif';
   g.fillText('MEOW · STUDYHUB PROGRESS', px + 72, py + 189);
 
-  /* ---------- playful accuracy ring (bigger, with a cheeky tick) ---------- */
-  var cx = W / 2, cy = py + 520, r = 180, lw = 30;
+  var cx = W / 2, cy = py + 410, r = 150, lw = 26;
   g.lineWidth = lw; g.lineCap = 'round';
-  g.strokeStyle = 'rgba(255,255,255,.12)';
+  g.strokeStyle = 'rgba(255,255,255,.09)';
   g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
   var frac = Math.max(0, Math.min(100, Number(data.pct) || 0)) / 100;
-  var arcC = g.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-  arcC.addColorStop(0, '#ffd17a');
-  arcC.addColorStop(.4, '#ff7a5a');
-  arcC.addColorStop(.75, '#ff3b6b');
-  arcC.addColorStop(1, '#c42a8a');
-  g.strokeStyle = arcC;
+  var arc = g.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+  arc.addColorStop(0, '#ff8e9a'); arc.addColorStop(.55, '#ff3347'); arc.addColorStop(1, '#b90f1c');
+  g.strokeStyle = arc;
   if (frac > 0) {
     g.beginPath();
     g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
     g.stroke();
   }
-
-  /* playful glow behind the ring */
-  var ringGlow = g.createRadialGradient(cx, cy, r * 0.7, cx, cy, r * 1.15);
-  ringGlow.addColorStop(0, 'rgba(255,120,120,.35)');
-  ringGlow.addColorStop(1, 'rgba(255,120,120,0)');
-  g.fillStyle = ringGlow; g.beginPath(); g.arc(cx, cy, r * 1.15, 0, Math.PI * 2); g.fill();
-
-  /* playful percentage text inside ring */
   g.textAlign = 'center';
   g.fillStyle = '#ffffff';
-  g.font = '700 112px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText(data.pct + '%', cx, cy + 28);
-  g.fillStyle = 'rgba(255,255,255,.7)';
-  g.font = '500 18px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('ACCURACY', cx, cy + 70);
-
-  /* playful little tick/check under the ring when pct is decent */
-  if (frac >= 0.5) {
-    g.fillStyle = '#bff5c8';
-    g.beginPath();
-    var tx = cx + r * 0.78, ty = cy - r * 0.55;
-    g.moveTo(tx - 16, ty); g.lineTo(tx - 4, ty + 12); g.lineTo(tx + 18, ty - 10);
-    g.lineWidth = 8; g.strokeStyle = '#bff5c8'; g.lineCap = 'round'; g.lineJoin = 'round';
-    g.stroke();
-    g.fillStyle = 'rgba(255,255,255,.7)';
-    g.font = '500 14px system-ui, -apple-system, Segoe UI, sans-serif';
-    g.fillText('SO GOOD', cx + r * 0.78, ty + 44);
-  }
+  g.font = '700 94px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText(data.pct + '%', cx, cy + 20);
+  g.fillStyle = 'rgba(255,255,255,.48)';
+  g.font = '600 16px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('ACCURACY', cx, cy + 62);
   g.textAlign = 'left';
 
   /* ---------- playful stat tiles ---------- */
