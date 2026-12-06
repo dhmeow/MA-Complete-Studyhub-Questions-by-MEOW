@@ -5491,28 +5491,11 @@ body.paging .view{animation:viewIn .45s var(--ease)}
   mask:radial-gradient(farthest-side,transparent 60%,#000 61%)}
 .card-prog.full{color:#7bf1a3}
 
-.theme-toggle{position:fixed;right:22px;bottom:82px;z-index:50;width:46px;height:46px;border-radius:50%;
-  display:grid;place-items:center;cursor:pointer;color:#dcdce3;padding:0;
-  border:1px solid rgba(255,255,255,.16);background:rgba(16,16,20,.86);
-  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 14px 32px -18px #000}
-.theme-toggle svg{width:18px;height:18px}
-.theme-toggle:hover{border-color:var(--red);color:var(--red)}
-.theme-toggle .ic-sun,.theme-mini .ic-sun{display:none}
-[data-theme="light"] .theme-toggle .ic-sun,[data-theme="light"] .theme-mini .ic-sun{display:block}
-[data-theme="light"] .theme-toggle .ic-moon,[data-theme="light"] .theme-mini .ic-moon{display:none}
-.theme-mini{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;flex:none;padding:0;
-  cursor:pointer;color:inherit;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
-.theme-mini svg{width:15px;height:15px}
-.theme-mini:hover{border-color:var(--red);color:var(--red)}
-body.paging .theme-toggle{display:none}
 .tool-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
-html[data-theme="light"] .theme-mini{border-color:rgba(0,0,0,.14);background:rgba(0,0,0,.03)}
 .q.mkq .opt{cursor:pointer}
 .q.mkq .opt:hover{background:rgba(255,255,255,.045)}
 .q.mkq .opt.sel{border-color:rgba(255,51,71,.62);background:rgba(255,51,71,.15)}
 .q.mkq .opt.sel .opt-k{border-color:rgba(255,51,71,.8);color:#ffb3bb}
-html[data-theme="light"] .q.mkq .opt:hover{background:rgba(0,0,0,.03)}
-html[data-theme="light"] .q.mkq .opt.sel{background:rgba(224,27,46,.1)}
 
 /* ---------- mock / drill / progress ---------- */
 .toolpage{padding:36px 24px 90px;max-width:var(--max);margin:0 auto}
@@ -5573,6 +5556,10 @@ html[data-theme="light"] .q.mkq .opt.sel{background:rgba(224,27,46,.1)}
 .fcard-back em{font-style:normal;font-size:22px;color:#fff;line-height:1.5}
 .fcard-back span{display:block;margin-top:12px;font-size:12.5px;color:#b9b9c2;line-height:1.55}
 .card-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.deck-nav{display:flex;gap:10px;margin-top:12px}
+.deck-nav .btn-ghost2{flex:1;text-align:center}
+.btn-ghost2[disabled]{opacity:.36;cursor:not-allowed}
+.btn-ghost2[disabled]:hover{border-color:rgba(255,255,255,.18);color:#dcdce3}
 .card-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;
   font-size:11.5px;color:#8a8a93;letter-spacing:.08em;text-transform:uppercase;margin-top:14px}
 
@@ -5582,6 +5569,24 @@ html[data-theme="light"] .q.mkq .opt.sel{background:rgba(224,27,46,.1)}
   background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.018))}
 .stat-box b{display:block;font-size:26px;color:#fff;line-height:1.2}
 .stat-box span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a93}
+/* the summary card at the top of My progress */
+.pm-hero{position:relative;display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+  padding:24px 26px;margin-bottom:18px;border-radius:22px;overflow:hidden;
+  border:1px solid rgba(255,51,71,.28);
+  background:radial-gradient(120% 130% at 100% 0%,rgba(255,51,71,.2),rgba(255,51,71,0) 58%),
+    linear-gradient(158deg,rgba(255,255,255,.08),rgba(255,255,255,.015))}
+.pm-ring{position:relative;width:142px;height:142px;border-radius:50%;flex:none;
+  background:conic-gradient(from -90deg,#ff3347 calc(var(--p,0) * 1%),rgba(255,255,255,.1) 0)}
+.pm-ring::before{content:"";position:absolute;inset:13px;border-radius:50%;background:#0d0d11}
+.pm-ring div{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding-top:2px}
+.pm-ring b{display:block;font-size:30px;font-weight:700;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.pm-ring span{display:block;margin-top:5px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#8a8a93}
+.pm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:10px;flex:1;min-width:220px}
+.pm-kpi{padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.pm-kpi b{display:block;font-size:22px;font-weight:700;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums}
+.pm-kpi span{display:block;margin-top:4px;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#8a8a93}
 .pbar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
 .pbar i{display:block;height:100%;background:linear-gradient(90deg,#ff3347,#ff8e9a)}
 
@@ -5592,130 +5597,6 @@ html[data-theme="light"] .q.mkq .opt.sel{background:rgba(224,27,46,.1)}
 .q-why b{color:#fff;font-weight:600}
 .q-why a{color:#ffb3bb;text-decoration:underline;text-underline-offset:3px}
 
-/* ---------- light theme ---------- */
-html[data-theme="light"]{background:#f4f4f7}
-html[data-theme="light"] body{background:#f4f4f7;color:#1b1b20}
-html[data-theme="light"] body::before{opacity:.5}
-html[data-theme="light"] .home{background:#fff;color:#17171b}
-html[data-theme="light"] .topbar .brand,html[data-theme="light"] .brand-txt{color:#5a5a63}
-html[data-theme="light"] .brand-name{background:linear-gradient(100deg,#8a1622,#e01b2e 40%,#b3122a 62%,#ff4a5c 88%);filter:none}
-html[data-theme="light"] .pill{color:#5a5a63;border-color:rgba(0,0,0,.12);background:rgba(0,0,0,.03)}
-html[data-theme="light"] .pill b{color:#17171b}
-html[data-theme="light"] .hero h1{color:#141418}
-html[data-theme="light"] .hero h1 .out{-webkit-text-stroke:1.5px rgba(20,20,24,.5);color:transparent}
-html[data-theme="light"] .hero .sub,html[data-theme="light"] .hero .credit .label{color:#6b6b74}
-html[data-theme="light"] .stat{border-color:rgba(0,0,0,.1);background:rgba(0,0,0,.025)}
-html[data-theme="light"] .stat b{color:#17171b}
-html[data-theme="light"] .stat span{color:#6b6b74}
-html[data-theme="light"] .home .card{border-color:rgba(0,0,0,.1);
-  background:linear-gradient(180deg,rgba(0,0,0,.045),rgba(0,0,0,.012))}
-html[data-theme="light"] .home .card .name,html[data-theme="light"] .home .card h3{color:#1b1b20}
-html[data-theme="light"] .home .card .wm{color:rgba(0,0,0,.06)}
-html[data-theme="light"] .home .card .no{color:#8a8a93}
-html[data-theme="light"] .home .card .open{color:#8a8a93}
-html[data-theme="light"] .chapters-head h2{color:#b3122a}
-html[data-theme="light"] .chapters-head .count{color:#6b6b74}
-html[data-theme="light"] .tool{border-color:rgba(0,0,0,.1);
-  background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.01))}
-html[data-theme="light"] .tool b{color:#17171b}
-html[data-theme="light"] .tool span{color:#6b6b74}
-html[data-theme="light"] .cont a{background:rgba(224,27,46,.07);color:#8a1622}
-html[data-theme="light"] .cont b{color:#17171b}
-html[data-theme="light"] .card-prog{color:#6b6b74}
-html[data-theme="light"] .card-prog .ring{background:conic-gradient(var(--red-2) calc(var(--p,0)*1%),rgba(0,0,0,.12) 0)}
-html[data-theme="light"] .bar{background:rgba(255,255,255,.94);border-bottom-color:rgba(0,0,0,.1);
-  box-shadow:0 12px 28px -30px rgba(0,0,0,.4)}
-html[data-theme="light"] .back{color:#5a5a63}
-html[data-theme="light"] .bar .meta{color:#7a7a83}
-html[data-theme="light"] .chapter header{border-color:rgba(0,0,0,.1);
-  background:linear-gradient(180deg,rgba(0,0,0,.035),rgba(0,0,0,.01))}
-html[data-theme="light"] .chapter h1{color:#141418}
-html[data-theme="light"] .chapter .lede{color:#6b6b74}
-html[data-theme="light"] .q{border-color:rgba(0,0,0,.1);
-  background:linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.008))}
-html[data-theme="light"] .q:hover{background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.015))}
-html[data-theme="light"] .q-title{color:#17171b}
-html[data-theme="light"] .q-body,html[data-theme="light"] .q-body p,html[data-theme="light"] .numitem{color:#2a2a31}
-html[data-theme="light"] .q-body .opt{border-top-color:rgba(0,0,0,.08)}
-html[data-theme="light"] .opt-v{color:#2f2f36}
-html[data-theme="light"] .opt-k{border-color:rgba(0,0,0,.16);color:#5a5a63;background:rgba(0,0,0,.03)}
-html[data-theme="light"] .q.pick .opt:hover:not(.done){background:rgba(0,0,0,.035)}
-html[data-theme="light"] .q.reveal,html[data-theme="light"] .q-reveal{color:#b3122a;background:rgba(224,27,46,.07)}
-html[data-theme="light"] .q-meta{color:#7a7a83}
-html[data-theme="light"] .key{border-color:rgba(0,0,0,.1);background:rgba(0,0,0,.02)}
-html[data-theme="light"] .key-sum .key-txt b{color:#17171b}
-html[data-theme="light"] .key-txt i,html[data-theme="light"] .key-note{color:#6b6b74}
-html[data-theme="light"] .kchip{border-color:rgba(0,0,0,.12);background:rgba(0,0,0,.03)}
-html[data-theme="light"] .kchip i{color:#17171b}
-html[data-theme="light"] .kchip b{color:#7a7a83}
-html[data-theme="light"] .kchip.kdash i{color:#9a9aa3}
-html[data-theme="light"] .num-input{color:#17171b;border-color:rgba(0,0,0,.18);background:#fff}
-html[data-theme="light"] .num-input::placeholder{color:#9a9aa3}
-html[data-theme="light"] .num-hint{color:#7a7a83}
-html[data-theme="light"] .fixed-table th{background:rgba(0,0,0,.06);color:#17171b}
-html[data-theme="light"] .fixed-table td{color:#2a2a31;border-color:rgba(0,0,0,.1)}
-html[data-theme="light"] .tf-cell{background:#fff}
-html[data-theme="light"] footer.site{border-top-color:rgba(0,0,0,.08)}
-html[data-theme="light"] .foot-row{color:#7a7a83}
-html[data-theme="light"] .credits-big .cb-note,html[data-theme="light"] .credits-big .cb-label{color:#4a4a52}
-html[data-theme="light"] .totop,html[data-theme="light"] .theme-toggle{color:#3a3a42;
-  background:rgba(255,255,255,.92);border-color:rgba(0,0,0,.14)}
-html[data-theme="light"] .marquee{color:#7a7a83}
-html[data-theme="light"] .tools-head h2{color:#b3122a}
-html[data-theme="light"] .toolpage h1,html[data-theme="light"] .mock h1{color:#141418}
-html[data-theme="light"] .mk-setup{border-color:rgba(0,0,0,.1);
-  background:linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.008))}
-html[data-theme="light"] .mk-setup label{color:#6b6b74}
-html[data-theme="light"] .mk-setup select{color:#17171b;border-color:rgba(0,0,0,.16);background:#fff}
-html[data-theme="light"] .mk-setup select option{background:#fff;color:#17171b}
-html[data-theme="light"] .mk-bar{background:rgba(255,255,255,.95);color:#2a2a31;border-bottom-color:rgba(0,0,0,.1)}
-html[data-theme="light"] .mk-result,html[data-theme="light"] .deck,
-html[data-theme="light"] .stat-box{border-color:rgba(0,0,0,.1);
-  background:linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.008))}
-html[data-theme="light"] .mk-score,html[data-theme="light"] .stat-box b{color:#141418}
-html[data-theme="light"] .mk-table th{color:#6b6b74}
-html[data-theme="light"] .mk-table td{border-bottom-color:rgba(0,0,0,.08);color:#2a2a31}
-html[data-theme="light"] .fcard-face{border-color:rgba(0,0,0,.12);
-  background:linear-gradient(180deg,rgba(0,0,0,.035),rgba(0,0,0,.008)),#fff}
-html[data-theme="light"] .fcard-face b,html[data-theme="light"] .fcard-back em{color:#141418}
-html[data-theme="light"] .fcard-back{background:linear-gradient(180deg,rgba(224,27,46,.1),rgba(0,0,0,.01)),#fff}
-html[data-theme="light"] .fcard-back span{color:#4a4a52}
-html[data-theme="light"] .pbar{background:rgba(0,0,0,.1)}
-html[data-theme="light"] .q-why{background:rgba(0,0,0,.03);color:#3a3a42}
-html[data-theme="light"] .q-why b{color:#141418}
-html[data-theme="light"] .opt.is-wrong{border-color:rgba(224,27,46,.45)}
-html[data-theme="light"] .opt.is-wrong .opt-v{color:#7f1220}
-html[data-theme="light"] .opt.is-wrong .opt-k{color:#a1121f;border-color:rgba(224,27,46,.45);background:rgba(224,27,46,.1)}
-html[data-theme="light"] .opt.is-correct .opt-v{color:#14532d}
-html[data-theme="light"] .opt.is-correct .opt-k{color:#14532d;border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.12)}
-html[data-theme="light"] .q.pick table.fixed-table td.opt.is-correct,
-html[data-theme="light"] .q.pick table.fixed-table tr.opt-row.is-correct td{color:#14532d}
-html[data-theme="light"] .q.pick table.fixed-table td.opt.is-wrong,
-html[data-theme="light"] .q.pick table.fixed-table tr.opt-row.is-wrong td{color:#7f1220}
-html[data-theme="light"] .num-input.is-wrong{color:#7f1220}
-html[data-theme="light"] .num-input.is-correct{color:#14532d}
-html[data-theme="light"] .aura{opacity:.45}
-html[data-theme="light"] .shapes{display:none}
-html[data-theme="light"] .q-reveal.done{background:rgba(0,0,0,.05);color:#8a8a93;border-color:rgba(0,0,0,.12)}
-html[data-theme="light"] body::before{opacity:.3}
-html[data-theme="light"] .q-toast span{color:#b3122a;border-color:rgba(224,27,46,.3);background:rgba(224,27,46,.08)}
-html[data-theme="light"] .btn-ghost2{color:#2a2a31;border-color:rgba(0,0,0,.16);background:rgba(0,0,0,.03)}
-/* the PDF link, resume strip, hero kicker and credits go dark on white */
-html[data-theme="light"] .btn.btn-ghost{color:#2a2a31;border-color:rgba(0,0,0,.18);background:rgba(0,0,0,.03)}
-html[data-theme="light"] .cta .btn-ghost svg{color:#b3122a}
-html[data-theme="light"] .cta .btn-ghost:hover{color:#b3122a;border-color:rgba(224,27,46,.5)}
-html[data-theme="light"] .kicker{color:#8a1622;border-color:rgba(224,27,46,.28);background:rgba(224,27,46,.06)}
-html[data-theme="light"] .hero:hover .kicker{color:#6f1019;border-color:rgba(224,27,46,.45)}
-html[data-theme="light"] .credit .name b{color:#b3122a}
-html[data-theme="light"] .cont .go{color:#8a1622}
-html[data-theme="light"] .credits-big .ig-txt{color:#4a4a52}
-html[data-theme="light"] .credits-big .ig-link:hover .ig-txt{color:#17171b}
-html[data-theme="light"] .credits-big .cb-name b{background:linear-gradient(100deg,#8a1622 6%,#d11a30 30%,#b3122a 50%,#ff4a5c 70%,#8a1622 94%)}
-html[data-theme="light"] .mk-sub,html[data-theme="light"] .card-meta{color:#6b6b74}
-html[data-theme="light"] .fcard-face small{color:#6b6b74}
-html[data-theme="light"] .missed a{color:#8a1622;border-color:rgba(224,27,46,.3);background:rgba(224,27,46,.07)}
-html[data-theme="light"] .sheet-table th span{color:#6b6b74}
-html[data-theme="light"] .sheet-table .sheet-blank{color:#8a8a93}
 '''
 
 JS = r'''
@@ -5807,13 +5688,6 @@ function buildChapter(ch){
       <a class="back" href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>All chapters</a>
       <span class="meta">Chapter ${ch.n} of ${chapters.length}</span>
-      <button class="theme-mini js-theme" type="button" aria-label="Toggle theme">
-        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-          stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/>
-          <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
-        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-          stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.4A8.2 8.2 0 1 1 10.6 4a6.6 6.6 0 0 0 9.4 9.4z"/></svg>
-      </button>
     </div></div>
     <div class="chapter">
       <header>
@@ -6157,7 +6031,7 @@ function chTitle(n){
 
 /* ---------- saved progress ---------- */
 var store = {
-  d: {answers:{}, cards:{}, mocks:[], theme:null, last:null},
+  d: {answers:{}, cards:{}, mocks:[], last:null},
   load: function(){
     try {
       var raw = localStorage.getItem(STORE_KEY);
@@ -6385,26 +6259,6 @@ document.addEventListener('keydown', function(e){
   }
 });
 
-/* ---------- theme ---------- */
-function applyTheme(t){
-  document.documentElement.setAttribute('data-theme', t);
-  document.querySelectorAll('.js-theme').forEach(function(btn){
-    btn.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-  });
-}
-function toggleTheme(){
-  var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-  applyTheme(next);
-  store.d.theme = next;
-  store.save();
-}
-document.addEventListener('click', function(e){
-  if (e.target.closest && e.target.closest('.js-theme')) toggleTheme();
-});
-function initTheme(){
-  applyTheme(store.d.theme === 'light' ? 'light' : 'dark');
-}
-
 /* ---------- tool pages ---------- */
 var tools = {};
 function toolEl(kind){
@@ -6421,11 +6275,7 @@ function toolEl(kind){
     + 'font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a93">'
     + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'
     + '<path d="M15 18l-6-6 6-6"/></svg>All chapters</a>'
-    + '<button class="theme-mini js-theme" type="button" aria-label="Toggle theme">'
-    + '<svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">'
-    + '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>'
-    + '<svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
-    + '<path d="M20 13.4A8.2 8.2 0 1 1 10.6 4a6.6 6.6 0 0 0 9.4 9.4z"/></svg></button></div>'
+    + '</div>'
     + '<h1>' + head[0] + '</h1><p class="sub">' + head[1] + '</p><div class="mk-body"></div>';
   root.appendChild(sec);
   tools[kind] = sec;
@@ -6587,7 +6437,10 @@ function submitMock(sec){
     + '<a class="btn-ghost2" href="#progress">My progress</a></div>';
   sec._body.querySelector('.mk-again').onclick = function(){ renderMockSetup(sec); };
   sec._body.querySelector('.mk-share').onclick = function(){
-    shareCard({pct: pct, line: score + ' of ' + total + ' correct', sub: 'Practice test · ' + new Date().toLocaleDateString()}, this);
+    shareCard({pct: pct, title: 'Practice test',
+      sub: score + ' of ' + total + ' correct · ' + new Date().toLocaleDateString(),
+      stats: [{v: score + '/' + total, l: 'Correct'}, {v: total, l: 'Questions'},
+              {v: pct + '%', l: 'Score'}]}, this);
   };
 }
 
@@ -6645,7 +6498,6 @@ var DECKS = [
   {id:'pv', topic:'Investment', front:'Present value of a cash flow', formula:'Cash flow ÷ (1 + r)^n', note:'The discount factor for year n at rate r; discount tables give it rounded to three decimals.'},
   {id:'lasp', topic:'Index numbers', front:'Laspeyre price index', formula:'Σ(current price × base quantity) ÷ Σ(base price × base quantity) × 100', note:'Base-year quantities with current prices. Paasche uses current-year quantities instead.'},
   {id:'cma', topic:'Time series', front:'Centred moving average (4 quarters)', formula:'(Q1/2 + Q2 + Q3 + Q4 + Q5/2) ÷ 4', note:'Halving the first and last figures centres the average on the middle quarter.'},
-  {id:'abn', topic:'Process costing', front:'Abnormal loss or gain', formula:'(Actual loss − normal loss) × cost per unit', note:'Normal loss carries only scrap value; abnormal loss is at full cost, and an abnormal gain is credited at full cost.'},
   {id:'absref', topic:'Spreadsheets', front:'Absolute cell reference', formula:'$B$5 locks the column and the row when the formula is copied', note:'$B5 locks the column only, B$5 locks the row only, B5 moves with both.'}
 ];
 function initDeck(sec){
@@ -6659,6 +6511,7 @@ function startDeck(sec){
   sec._started = true;
   sec._queue = shuffle(DECKS.slice());
   sec._done = 0;
+  sec._pos = 0;
   renderCard(sec);
 }
 function renderCard(sec){
@@ -6671,29 +6524,45 @@ function renderCard(sec){
     body.querySelector('.deck-restart').onclick = function(){ startDeck(sec); };
     return;
   }
-  var c = sec._queue[0];
+  if (sec._pos < 0) sec._pos = 0;
+  if (sec._pos > sec._queue.length - 1) sec._pos = sec._queue.length - 1;
+  var c = sec._queue[sec._pos];
+  var atStart = sec._pos === 0;
+  var atEnd = sec._pos === sec._queue.length - 1;
   body.innerHTML = '<div class="deck"><div class="fcard" tabindex="0" role="button" aria-label="Flip card">'
     + '<div class="fcard-in">'
     + '<div class="fcard-face fcard-front"><div><b>' + c.front + '</b><small>' + c.topic + ' · tap to flip</small></div></div>'
     + '<div class="fcard-face fcard-back"><div><em>' + c.formula + '</em><span>' + c.note + '</span></div></div>'
     + '</div></div>'
+    + '<div class="deck-nav">'
+    + '<button class="btn-ghost2 deck-prev" type="button"' + (atStart ? ' disabled' : '') + '>← Previous</button>'
+    + '<button class="btn-ghost2 deck-next" type="button"' + (atEnd ? ' disabled' : '') + '>Next →</button></div>'
     + '<div class="card-actions"><button class="btn-ghost2 deck-again" type="button">Again</button>'
     + '<button class="btn-red deck-known" type="button">Got it</button></div>'
-    + '<div class="card-meta"><span>' + (sec._done + 1) + ' / ' + (sec._done + sec._queue.length) + '</span>'
+    + '<div class="card-meta"><span>Card ' + (sec._pos + 1) + ' of ' + sec._queue.length + '</span>'
     + '<span>' + Object.keys(store.d.cards).length + ' known</span></div></div>';
   var card = body.querySelector('.fcard');
   function flip(){ card.classList.toggle('flip'); }
   card.onclick = flip;
   card.onkeydown = function(e){ if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } };
+  body.querySelector('.deck-prev').onclick = function(){
+    if (sec._pos > 0) { sec._pos--; renderCard(sec); }
+  };
+  body.querySelector('.deck-next').onclick = function(){
+    if (sec._pos < sec._queue.length - 1) { sec._pos++; renderCard(sec); }
+  };
   body.querySelector('.deck-again').onclick = function(){
-    sec._queue.push(sec._queue.shift());
+    var moved = sec._queue.splice(sec._pos, 1)[0];
+    sec._queue.push(moved);
+    if (sec._pos > sec._queue.length - 1) sec._pos = 0;
     renderCard(sec);
   };
   body.querySelector('.deck-known').onclick = function(){
-    var gone = sec._queue.shift();
+    var gone = sec._queue.splice(sec._pos, 1)[0];
     store.d.cards[gone.id] = 1;
     store.save();
     sec._done++;
+    if (sec._pos > sec._queue.length - 1) sec._pos = sec._queue.length - 1;
     renderCard(sec);
   };
 }
@@ -6714,11 +6583,13 @@ function renderProgress(sec){
     return '<tr><td>' + new Date(m.t).toLocaleDateString() + '</td><td>' + m.score + '/' + m.total + '</td><td>' + Math.round(m.score / m.total * 100) + '%</td></tr>';
   }).join('');
   sec._body.innerHTML =
-    '<div class="stat-row">'
-    + '<div class="stat-box"><b>' + t.answered + '</b><span>Answered</span></div>'
-    + '<div class="stat-box"><b>' + t.accuracy + '%</b><span>Accuracy</span></div>'
-    + '<div class="stat-box"><b>' + t.touched + '/' + chapters.length + '</b><span>Chapters started</span></div>'
-    + '<div class="stat-box"><b>' + t.mocks + '</b><span>Tests taken</span></div></div>'
+    '<div class="pm-hero">'
+    + '<div class="pm-ring" style="--p:' + t.accuracy + '"><div><b>' + t.accuracy + '%</b><span>Accuracy</span></div></div>'
+    + '<div class="pm-kpis">'
+    + '<div class="pm-kpi"><b>' + t.answered + '</b><span>Answered</span></div>'
+    + '<div class="pm-kpi"><b>' + t.touched + '/' + chapters.length + '</b><span>Chapters</span></div>'
+    + '<div class="pm-kpi"><b>' + t.mocks + '</b><span>Tests</span></div>'
+    + '</div></div>'
     + '<div class="mk-result"><div class="mk-score" style="font-size:22px">Weak topics</div>'
     + (weak.length ? '<p class="mk-sub">Lowest accuracy first, out of the chapters you have tried.</p>'
         + '<table class="mk-table"><tr><th>Chapter</th><th>Score</th></tr>'
@@ -6740,11 +6611,13 @@ function renderProgress(sec){
     location.hash = '#mock';
   };
   sec._body.querySelector('.share').onclick = function(){
-    shareCard({pct: t.accuracy, line: t.correct + ' of ' + t.answered + ' answered correctly',
-      sub: t.touched + ' of ' + chapters.length + ' chapters started'}, this);
+    shareCard({pct: t.accuracy, title: 'Study progress',
+      sub: t.correct + ' of ' + t.answered + ' answered correctly',
+      stats: [{v: t.answered, l: 'Answered'}, {v: t.touched + '/' + chapters.length, l: 'Chapters started'},
+              {v: t.mocks, l: 'Tests taken'}]}, this);
   };
   sec._body.querySelector('.reset').onclick = function(){
-    if (!confirm('Clear every saved answer, test result and theme on this device?')) return;
+    if (!confirm('Clear every saved answer and test result on this device?')) return;
     store.d.answers = {}; store.d.mocks = []; store.d.cards = {}; store.d.last = null;
     store.save();
     renderProgress(sec);
@@ -6755,40 +6628,104 @@ function renderProgress(sec){
 
 /* ---------- share card ---------- */
 function shareCard(data, btn){
+  var W = 1080, H = 1350;
   var c = document.createElement('canvas');
-  c.width = 1200; c.height = 1200;
+  c.width = W; c.height = H;
   var g = c.getContext('2d');
-  var bg = g.createLinearGradient(0, 0, 1200, 1200);
-  bg.addColorStop(0, '#08080a'); bg.addColorStop(.55, '#140508'); bg.addColorStop(1, '#08080a');
-  g.fillStyle = bg; g.fillRect(0, 0, 1200, 1200);
-  var glow = g.createRadialGradient(960, 120, 40, 960, 120, 760);
-  glow.addColorStop(0, 'rgba(255,51,71,.30)'); glow.addColorStop(1, 'rgba(255,51,71,0)');
-  g.fillStyle = glow; g.fillRect(0, 0, 1200, 1200);
+  function rrect(x, y, w, h, r){
+    g.beginPath();
+    if (g.roundRect) { g.roundRect(x, y, w, h, r); return; }
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+  var bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#0a0a0d'); bg.addColorStop(.5, '#17070b'); bg.addColorStop(1, '#08080a');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  var glow = g.createRadialGradient(880, 60, 20, 880, 60, 720);
+  glow.addColorStop(0, 'rgba(255,51,71,.32)'); glow.addColorStop(1, 'rgba(255,51,71,0)');
+  g.fillStyle = glow; g.fillRect(0, 0, W, H);
+  var glow2 = g.createRadialGradient(110, 1250, 20, 110, 1250, 540);
+  glow2.addColorStop(0, 'rgba(224,27,46,.16)'); glow2.addColorStop(1, 'rgba(224,27,46,0)');
+  g.fillStyle = glow2; g.fillRect(0, 0, W, H);
+
   g.fillStyle = '#ff3347';
-  g.beginPath(); g.arc(96, 100, 9, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#9a9aa3';
-  g.font = '500 22px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('ACCA MA · STUDYHUB', 124, 108);
-  g.fillStyle = 'rgba(255,255,255,.14)';
-  g.fillRect(96, 152, 1008, 1);
-  g.fillStyle = '#ffffff';
-  g.font = '700 210px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText(data.pct + '%', 88, 500);
-  g.fillStyle = '#e6e6ec';
-  g.font = '500 34px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText(data.line, 96, 590);
-  g.fillStyle = '#8a8a93';
-  g.font = '500 26px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText(data.sub, 96, 640);
-  g.fillStyle = 'rgba(255,255,255,.14)';
-  g.fillRect(96, 1000, 1008, 1);
-  g.fillStyle = '#ffffff';
-  g.font = '700 54px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('MEOW', 96, 1090);
-  g.fillStyle = '#ff8e9a';
-  g.font = '500 22px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.beginPath(); g.arc(86, 92, 8, 0, Math.PI * 2); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.72)';
+  g.font = '600 21px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('ACCA MA · STUDYHUB', 110, 99);
   g.textAlign = 'right';
-  g.fillText('accameow.vercel.app', 1104, 1086);
+  g.fillStyle = 'rgba(255,255,255,.32)';
+  g.font = '600 17px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('STUDY REPORT', 994, 99);
+  g.textAlign = 'left';
+
+  var px = 60, py = 150, pw = W - 120, ph = 900;
+  var panel = g.createLinearGradient(px, py, px + pw, py + ph);
+  panel.addColorStop(0, 'rgba(255,255,255,.09)'); panel.addColorStop(1, 'rgba(255,255,255,.02)');
+  g.fillStyle = panel; rrect(px, py, pw, ph, 34); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.13)'; g.lineWidth = 1.5;
+  rrect(px, py, pw, ph, 34); g.stroke();
+
+  g.fillStyle = '#ffffff';
+  g.font = '700 42px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText(data.title || 'Study progress', px + 52, py + 90);
+  g.fillStyle = 'rgba(255,255,255,.58)';
+  g.font = '500 22px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText(data.sub || '', px + 52, py + 132);
+
+  var cx = W / 2, cy = py + 410, r = 150, lw = 26;
+  g.lineWidth = lw; g.lineCap = 'round';
+  g.strokeStyle = 'rgba(255,255,255,.09)';
+  g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+  var arc = g.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+  arc.addColorStop(0, '#ff8e9a'); arc.addColorStop(.55, '#ff3347'); arc.addColorStop(1, '#b90f1c');
+  g.strokeStyle = arc;
+  var frac = Math.max(0, Math.min(100, Number(data.pct) || 0)) / 100;
+  if (frac > 0) {
+    g.beginPath();
+    g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
+    g.stroke();
+  }
+  g.textAlign = 'center';
+  g.fillStyle = '#ffffff';
+  g.font = '700 94px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText(data.pct + '%', cx, cy + 20);
+  g.fillStyle = 'rgba(255,255,255,.48)';
+  g.font = '600 16px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('ACCURACY', cx, cy + 62);
+  g.textAlign = 'left';
+
+  var stats = data.stats || [];
+  var sw = pw - 104;
+  var colW = sw / Math.max(stats.length, 1);
+  var sy = py + 740;
+  stats.forEach(function(s, i){
+    var x = px + 52 + colW * i;
+    if (i) { g.fillStyle = 'rgba(255,255,255,.1)'; g.fillRect(x - 18, sy - 48, 1, 96); }
+    g.fillStyle = '#ffffff';
+    g.font = '700 44px system-ui, -apple-system, Segoe UI, sans-serif';
+    g.fillText(String(s.v), x, sy + 6);
+    g.fillStyle = 'rgba(255,255,255,.46)';
+    g.font = '500 16px system-ui, -apple-system, Segoe UI, sans-serif';
+    g.fillText(String(s.l).toUpperCase(), x, sy + 40);
+  });
+
+  g.fillStyle = 'rgba(255,255,255,.13)';
+  g.fillRect(px, py + ph + 52, pw, 1);
+  g.fillStyle = '#ffffff';
+  g.font = '700 58px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('MEOW', px, py + ph + 146);
+  g.fillStyle = 'rgba(255,255,255,.4)';
+  g.font = '500 18px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('MA Complete Studyhub Questions', px, py + ph + 182);
+  g.textAlign = 'right';
+  g.fillStyle = '#ff8e9a';
+  g.font = '600 21px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('accameow.vercel.app', px + pw, py + ph + 146);
   g.textAlign = 'left';
   var a = document.createElement('a');
   a.download = 'acca-ma-' + data.pct + 'pc.png';
@@ -6796,7 +6733,7 @@ function shareCard(data, btn){
   document.body.appendChild(a);
   a.click();
   a.remove();
-  var summary = 'ACCA MA Studyhub — ' + data.pct + '% · ' + data.line + ' · ' + data.sub + ' · accameow.vercel.app';
+  var summary = 'ACCA MA Studyhub — ' + data.pct + '% · ' + (data.title || '') + ' · ' + (data.sub || '') + ' · accameow.vercel.app';
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(summary).catch(function(){});
   if (btn) {
     var old = btn.textContent;
@@ -6805,7 +6742,6 @@ function shareCard(data, btn){
   }
 }
 
-initTheme();
 paintHome();
 
 const _show = show;
@@ -7044,14 +6980,6 @@ html_doc = f'''<!DOCTYPE html>
 <button class="totop" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
     <path d="M12 19V5M6 11l6-6 6 6"/></svg>
-</button>
-
-<button class="theme-toggle js-theme" type="button" aria-label="Switch to light theme">
-  <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-    stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/>
-    <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
-  <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-    stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.4A8.2 8.2 0 1 1 10.6 4a6.6 6.6 0 0 0 9.4 9.4z"/></svg>
 </button>
 
 <div id="views"></div>
