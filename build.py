@@ -5134,6 +5134,49 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .foot-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
   margin-top:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6a6a72}
 
+/* ---------- homepage feedback ---------- */
+.feedback{padding:0 0 52px}
+.feedback-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  margin-bottom:14px;flex-wrap:wrap}
+.feedback-head h2{margin:0;font-size:13px;letter-spacing:.22em;text-transform:uppercase;
+  color:#f0a7ad;font-weight:500}
+.feedback-head .count{font-size:13px;color:#6f6f78}
+.feedback-form{display:flex;flex-direction:column;gap:14px;padding:20px 20px 18px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.11);
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);
+  box-shadow:0 1px 0 rgba(255,255,255,.09) inset,0 24px 52px -40px #000}
+.ff-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ff-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.ff-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a8a93}
+.ff-field select,.ff-field textarea{width:100%;font:inherit;font-size:14px;color:#e8e8ee;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);border-radius:10px;
+  padding:10px 12px;outline:none;transition:border-color .25s var(--ease),background .25s var(--ease)}
+.ff-field select{-webkit-appearance:none;appearance:none;padding-right:34px;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,#9a9aa3 50%),linear-gradient(135deg,#9a9aa3 50%,transparent 50%);
+  background-position:calc(100% - 18px) calc(50% - 2px),calc(100% - 13px) calc(50% - 2px);
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.ff-field select option{background:#151517;color:#e8e8ee}
+.ff-field textarea{min-height:132px;resize:vertical;line-height:1.6}
+.ff-field select:focus,.ff-field textarea:focus{border-color:rgba(255,51,71,.6);background-color:rgba(255,255,255,.07)}
+.ff-field textarea::placeholder{color:#6b6b78}
+.ff-count{align-self:flex-end;margin-top:-6px;font-size:11px;color:#6f6f78;
+  font-variant-numeric:tabular-nums}
+.ff-turnstile{min-height:0}
+.ff-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ff-submit{font:inherit;font-size:13px;font-weight:600;letter-spacing:.04em;color:#fff;
+  padding:11px 24px;border-radius:999px;cursor:pointer;border:1px solid rgba(255,51,71,.55);
+  background:linear-gradient(180deg,#ff3347,#c8121f);
+  box-shadow:0 12px 30px -14px rgba(224,27,46,.9);
+  transition:transform .25s var(--ease),filter .25s var(--ease),opacity .25s var(--ease)}
+.ff-submit:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06)}
+.ff-submit:focus-visible{outline:2px solid rgba(255,51,71,.7);outline-offset:2px}
+.ff-submit:disabled{cursor:default;opacity:.55}
+.ff-status{margin:0;font-size:12.5px;line-height:1.5;color:#8a8a93;min-height:18px}
+.ff-status.ok{color:#7bf1a3}
+.ff-status.err{color:#ff8e9a}
+@media (max-width:640px){.ff-row{grid-template-columns:1fr}}
+
 .progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;
   background:linear-gradient(90deg,var(--red),var(--red-2));
   box-shadow:0 0 14px rgba(224,27,46,.55)}
@@ -5741,6 +5784,122 @@ window.addEventListener('afterprint', ()=>{
 const _show = show;
 show = function(){ _show(); onScroll(); };
 show();
+
+/* ---------- homepage feedback (anonymous, EmailJS via /api/feedback) ---------- */
+(function feedbackForm(){
+  const form = document.getElementById('feedback-form');
+  if (!form) return;
+  const issueEl = document.getElementById('fb-issue');
+  const chapterEl = document.getElementById('fb-chapter');
+  const descEl = document.getElementById('fb-desc');
+  const countEl = document.getElementById('fb-count');
+  const statusEl = document.getElementById('fb-status');
+  const submitEl = document.getElementById('fb-submit');
+  const slot = document.getElementById('fb-turnstile');
+  const API = '/api/feedback';
+  const MIN_DESC = 10;
+  let widgetId = null;
+  let ready = false;
+
+  function setStatus(msg, kind){
+    statusEl.textContent = msg || '';
+    statusEl.className = 'ff-status' + (kind ? ' ' + kind : '');
+  }
+  function setBusy(busy){
+    submitEl.disabled = busy || !ready;
+    submitEl.textContent = busy ? 'Sending…' : 'Send feedback';
+  }
+  function resetCaptcha(){
+    if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
+  }
+  function loadTurnstile(){
+    return new Promise(function(resolve, reject){
+      if (window.turnstile) return resolve(window.turnstile);
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true; s.defer = true;
+      s.onload = function(){ window.turnstile ? resolve(window.turnstile) : reject(new Error('unavailable')); };
+      s.onerror = function(){ reject(new Error('unavailable')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  descEl.addEventListener('input', function(){
+    countEl.textContent = descEl.value.length + ' / 2000';
+  });
+
+  setBusy(true);
+  fetch(API, { headers: { accept: 'application/json' } })
+    .then(function(r){ return r.json(); })
+    .then(function(cfg){
+      if (!cfg || !cfg.configured || !cfg.siteKey) throw new Error('unavailable');
+      return loadTurnstile().then(function(ts){
+        widgetId = ts.render(slot, {
+          sitekey: cfg.siteKey,
+          theme: 'dark',
+          action: 'feedback',
+          'expired-callback': function(){ setStatus('The spam check expired — please complete it again.', 'err'); },
+          'error-callback': function(){ setStatus('The spam check could not load. Please refresh and try again.', 'err'); }
+        });
+        ready = true;
+        setBusy(false);
+      });
+    })
+    .catch(function(){
+      ready = false;
+      setBusy(false);
+      setStatus('Feedback is not available right now. Please try again later.', 'err');
+    });
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    if (!ready || submitEl.disabled) return;
+    const issue = issueEl.value;
+    const chapter = chapterEl.value;
+    const description = descEl.value.trim();
+    if (!issue) { setStatus('Choose an issue type.', 'err'); issueEl.focus(); return; }
+    if (!chapter) { setStatus('Choose a chapter.', 'err'); chapterEl.focus(); return; }
+    if (description.length < MIN_DESC) {
+      setStatus('Please describe the issue in at least ' + MIN_DESC + ' characters.', 'err');
+      descEl.focus(); return;
+    }
+    const token = window.turnstile && widgetId !== null ? window.turnstile.getResponse(widgetId) : '';
+    if (!token) { setStatus('Please complete the spam check first.', 'err'); return; }
+
+    setBusy(true);
+    setStatus('');
+    let ok = false;
+    try {
+      const res = await fetch(API, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          issue_type: issue,
+          chapter: Number(chapter),
+          description: description,
+          turnstile_token: token,
+          page_url: location.href
+        })
+      });
+      let data = {};
+      try { data = await res.json(); } catch (_) {}
+      if (res.ok && data.ok) {
+        ok = true;
+        form.reset();
+        countEl.textContent = '0 / 2000';
+        setStatus('Thanks — your feedback was sent anonymously. No reply address needed.', 'ok');
+      } else {
+        setStatus(data.error || 'The feedback could not be sent. Please try again.', 'err');
+      }
+    } catch (err) {
+      setStatus('Network error — please check your connection and try again.', 'err');
+    } finally {
+      setBusy(false);
+      if (window.turnstile && widgetId !== null) resetCaptcha();
+      if (ok) submitEl.blur();
+    }
+  });
+})();
 '''
 
 def page_html(ch):
@@ -5792,6 +5951,9 @@ TRACKING_BODY = f'''<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GA_CONTAINER}"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->'''
+
+chapter_options = '\n'.join(
+    '              <option value="%d">Chapter %d</option>' % (n, n) for n in range(1, 27))
 
 html_doc = f'''<!DOCTYPE html>
 <html lang="en">
@@ -5880,6 +6042,45 @@ html_doc = f'''<!DOCTYPE html>
 {cards}
       </div>
     </div>
+
+    <section class="feedback" id="feedback" aria-labelledby="feedback-title">
+      <div class="feedback-head">
+        <h2 id="feedback-title">Send feedback</h2>
+        <span class="count">Anonymous · no email address needed</span>
+      </div>
+      <form class="feedback-form" id="feedback-form" novalidate>
+        <div class="ff-row">
+          <label class="ff-field">
+            <span class="ff-label">Issue type</span>
+            <select id="fb-issue" name="issue_type" required>
+              <option value="">Choose an issue type</option>
+              <option value="Answer is wrong">Answer is wrong</option>
+              <option value="Question is wrong">Question is wrong</option>
+              <option value="Something is missing">Something is missing</option>
+              <option value="Other feedback">Other feedback</option>
+            </select>
+          </label>
+          <label class="ff-field">
+            <span class="ff-label">Chapter number</span>
+            <select id="fb-chapter" name="chapter" required>
+              <option value="">Choose a chapter</option>
+{chapter_options}
+            </select>
+          </label>
+        </div>
+        <label class="ff-field">
+          <span class="ff-label">Description</span>
+          <textarea id="fb-desc" name="description" rows="5" maxlength="2000" required
+            placeholder="Describe the problem — chapter, question number and what looks wrong."></textarea>
+        </label>
+        <div class="ff-count" id="fb-count" aria-hidden="true">0 / 2000</div>
+        <div class="ff-turnstile" id="fb-turnstile"></div>
+        <div class="ff-actions">
+          <button class="ff-submit" type="submit" id="fb-submit">Send feedback</button>
+          <p class="ff-status" id="fb-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
 
     <footer class="site">
       <div class="credits-big">
