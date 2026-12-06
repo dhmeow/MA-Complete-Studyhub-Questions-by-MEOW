@@ -241,6 +241,17 @@ figure.fig{margin:18px auto 10px;border:1px solid rgba(255,255,255,.12);border-r
   background:#fff;padding:10px;
   box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 18px 36px -28px #000}
 figure.fig img{width:100%;height:auto;border-radius:9px}
+/* held open with a soft shimmer while questions-images.json downloads */
+figure.fig.is-loading{min-height:180px;position:relative}
+/* the 1x1 placeholder must not stretch the white card while the data is in flight */
+figure.fig.is-loading img{width:1px;height:1px;opacity:0}
+figure.fig.is-loading::after{content:"";position:absolute;inset:10px;border-radius:9px;
+  background:linear-gradient(100deg,#f2f2f5 20%,#e0e0e8 38%,#f2f2f5 56%);
+  background-size:220% 100%;animation:figShimmer 1.4s linear infinite}
+img.fig.is-loading{height:180px;object-fit:cover;border-radius:12px;
+  background:linear-gradient(100deg,rgba(255,255,255,.05) 20%,rgba(255,255,255,.11) 38%,rgba(255,255,255,.05) 56%);
+  background-size:220% 100%;animation:figShimmer 1.4s linear infinite}
+@keyframes figShimmer{from{background-position:120% 50%}to{background-position:-120% 50%}}
 figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
 .q-meta{color:#9a9aa2;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
   padding-left:48px;margin-top:16px}
@@ -1100,13 +1111,20 @@ const IMG_PLACEHOLDER = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA
 let imgsReady = Object.keys(imgs).length > 0;
 let imgsRequest = null;
 
-function img(src){ return imgs[src] || ''; }
-
-function fillImages(root){
-  root.querySelectorAll('img[data-src]').forEach(el=>{
-    const k = el.getAttribute('data-src');
-    if (imgs[k]) el.src = imgs[k];
-  });
+/* gives one figure its picture, or holds the box in a quiet loading state
+   until the diagram file arrives */
+function showImage(el){
+  const k = el.getAttribute('data-src');
+  if (!k) return;
+  const box = el.closest('figure') || el;
+  if (imgs[k]){
+    el.addEventListener('load', function(){ box.classList.remove('is-loading'); }, {once:true});
+    el.src = imgs[k];
+    el.removeAttribute('data-src');
+  } else {
+    box.classList.add('is-loading');
+    el.src = IMG_PLACEHOLDER;
+  }
 }
 
 /* the diagrams are about a megabyte of data, so they live in their own file:
@@ -1130,14 +1148,12 @@ function loadImages(){
     .then(function(d){
       imgs = (d && d.imgs) || d || {};
       imgsReady = true;
-      document.querySelectorAll('img[data-src]').forEach(function(el){
-        const k = el.getAttribute('data-src');
-        if (imgs[k]) el.src = imgs[k];
-      });
+      document.querySelectorAll('img[data-src]').forEach(showImage);
       return imgs;
     })
     .catch(function(err){
       imgsRequest = null;   /* allow a retry the next time such a chapter opens */
+      document.querySelectorAll('.is-loading').forEach(function(b){ b.classList.remove('is-loading'); });
       throw err;
     });
   return imgsRequest;
@@ -1202,12 +1218,7 @@ const builtChapters = new Map();
 /* chapters are built the first time they are opened, so the home screen does
    not pay for 370 questions of DOM up front */
 function setupChapter(sec){
-  sec.querySelectorAll('img[data-src]').forEach(el=>{
-    const k = el.getAttribute('data-src');
-    /* placeholder keeps the box from showing a broken-image icon until the
-       separate image file arrives */
-    el.src = imgs[k] || IMG_PLACEHOLDER;
-  });
+  sec.querySelectorAll('img[data-src]').forEach(showImage);
   setupOptions(sec);
   setupNumeric(sec);
   observeAll(sec);
