@@ -5538,31 +5538,6 @@ body.paging .view{animation:viewIn .45s var(--ease)}
   border:1px solid rgba(255,51,71,.32);background:rgba(224,27,46,.1)}
 .missed a:hover{color:#fff;background:rgba(224,27,46,.2)}
 
-/* ---------- formula cards ---------- */
-.deck{padding:18px;border-radius:18px;border:1px solid rgba(255,255,255,.12);
-  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.018));margin-bottom:16px}
-.fcard{position:relative;min-height:210px;perspective:1200px;cursor:pointer}
-.fcard-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s var(--ease)}
-.fcard.flip .fcard-in{transform:rotateY(180deg)}
-.fcard-face{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:26px;
-  border-radius:18px;border:1px solid rgba(255,255,255,.14);
-  -webkit-backface-visibility:hidden;backface-visibility:hidden;
-  /* the faces are opaque: a see-through face shows the answer through the prompt */
-  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),#121215}
-.fcard-back{transform:rotateY(180deg);border-color:rgba(255,51,71,.35);
-  background:linear-gradient(180deg,rgba(224,27,46,.16),rgba(255,255,255,.02)),#161016}
-.fcard-face b{display:block;font-size:20px;color:#fff;line-height:1.4}
-.fcard-face small{display:block;margin-top:10px;font-size:12px;color:#8a8a93;letter-spacing:.1em;text-transform:uppercase}
-.fcard-back em{font-style:normal;font-size:22px;color:#fff;line-height:1.5}
-.fcard-back span{display:block;margin-top:12px;font-size:12.5px;color:#b9b9c2;line-height:1.55}
-.card-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-.deck-nav{display:flex;gap:10px;margin-top:12px}
-.deck-nav .btn-ghost2{flex:1;text-align:center}
-.btn-ghost2[disabled]{opacity:.36;cursor:not-allowed}
-.btn-ghost2[disabled]:hover{border-color:rgba(255,255,255,.18);color:#dcdce3}
-.card-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;
-  font-size:11.5px;color:#8a8a93;letter-spacing:.08em;text-transform:uppercase;margin-top:14px}
-
 /* ---------- progress ---------- */
 .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
 .stat-box{padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);
@@ -5905,7 +5880,7 @@ function observeAll(scope){
 function show(){
   const h = location.hash.replace('#','');
   const m = /^ch(\d+)(?:q(\d+))?$/.exec(h);
-  const tool = (h === 'mock' || h === 'formulas' || h === 'progress') ? h : null;
+  const tool = (h === 'mock' || h === 'progress') ? h : null;
   const page = m ? chapterEl(Number(m[1])) : (tool ? toolEl(tool) : null);
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   if (page) {
@@ -5921,7 +5896,6 @@ function show(){
       if (t) setTimeout(function(){ t.scrollIntoView({block:'start'}); t.classList.add('flash'); }, 90);
     }
     if (tool === 'mock') mockEnter(page);
-    if (tool === 'formulas') deckEnter(page);
     if (tool === 'progress') progressEnter(page);
   } else {
     home.style.display='block';
@@ -6265,7 +6239,6 @@ function toolEl(kind){
   if (tools[kind]) return tools[kind];
   var head = {
     mock: ['Practice test', 'Pick the chapters, set the clock, and answer without the keys showing. Scored when you submit.'],
-    formulas: ['Formula cards', 'Flip each card, then say whether you knew it. "Again" brings it back later in the deck.'],
     progress: ['My progress', 'Saved in this browser only — nothing leaves your device.']
   }[kind];
   var sec = document.createElement('section');
@@ -6280,7 +6253,6 @@ function toolEl(kind){
   root.appendChild(sec);
   tools[kind] = sec;
   if (kind === 'mock') initMock(sec);
-  if (kind === 'formulas') initDeck(sec);
   if (kind === 'progress') initProgress(sec);
   return sec;
 }
@@ -6454,117 +6426,6 @@ function weakList(){
   });
   out.sort(function(a, b){ return a.rate - b.rate; });
   return out;
-}
-
-/* ---------- formula cards ---------- */
-var DECKS = [
-  {id:'hl', topic:'Cost behaviour', front:'High–low method', formula:'VC per unit = (highest cost − lowest cost) ÷ (highest activity − lowest activity)', note:'Then fixed cost = total cost at either point − (VC per unit × activity at that point).'},
-  {id:'eoq', topic:'Inventory', front:'Economic order quantity', formula:'EOQ = √(2 × Co × D ÷ Ch)', note:'Co = cost per order, D = annual demand, Ch = holding cost per unit per year. Order at EOQ to minimise ordering + holding cost.'},
-  {id:'hold', topic:'Inventory', front:'Total annual holding cost', formula:'Average inventory × holding cost per unit', note:'Average inventory = order quantity ÷ 2 (no safety stock).'},
-  {id:'oar', topic:'Overheads', front:'Overhead absorption rate', formula:'Budgeted overhead ÷ budgeted activity', note:'Activity can be labour hours, machine hours or units — use the same base as the actual activity when absorbing.'},
-  {id:'abs', topic:'Overheads', front:'Over / under absorption', formula:'Overhead absorbed − overhead actually incurred', note:'Absorbed = actual activity × OAR. Positive = over-absorbed, negative = under-absorbed.'},
-  {id:'diff', topic:'Absorption vs marginal', front:'Profit difference', formula:'Change in inventory units × fixed overhead per unit', note:'Absorption profit is higher than marginal profit when inventory rises, lower when inventory falls.'},
-  {id:'cm', topic:'CVP', front:'Contribution per unit', formula:'Selling price − variable cost per unit', note:'Contribution covers fixed costs first; whatever is left is profit.'},
-  {id:'cs', topic:'CVP', front:'Contribution to sales (C/S) ratio', formula:'Contribution ÷ sales revenue × 100%', note:'Also (selling price − variable cost) ÷ selling price for a single product.'},
-  {id:'bep', topic:'CVP', front:'Break-even point', formula:'Fixed costs ÷ contribution per unit (units)  ·  Fixed costs ÷ C/S ratio (revenue)', note:'At break-even, total contribution exactly equals fixed costs.'},
-  {id:'tgt', topic:'CVP', front:'Units for a target profit', formula:'(Fixed costs + target profit) ÷ contribution per unit', note:'Target profit is profit, not contribution — add fixed costs back first.'},
-  {id:'mos', topic:'CVP', front:'Margin of safety', formula:'(Budgeted sales − break-even sales) ÷ budgeted sales × 100%', note:'The fall in sales the business can absorb before making a loss.'},
-  {id:'mpv', topic:'Variances', front:'Material price variance', formula:'(Standard price − actual price) × actual quantity purchased', note:'Favourable when the actual price is below standard.'},
-  {id:'muv', topic:'Variances', front:'Material usage variance', formula:'(Standard quantity for actual output − actual quantity used) × standard price', note:'Isolates waste and efficiency at standard prices.'},
-  {id:'lrv', topic:'Variances', front:'Labour rate variance', formula:'(Standard rate − actual rate) × actual hours paid', note:'Favourable when the actual rate is below standard.'},
-  {id:'lev', topic:'Variances', front:'Labour efficiency variance', formula:'(Standard hours for actual output − actual hours worked) × standard rate', note:'Uses hours worked, not hours paid, so idle time is separated out.'},
-  {id:'idle', topic:'Labour', front:'Idle time ratio', formula:'Idle hours ÷ total hours paid × 100%', note:'Idle time is a fixed-cost overhead, not a direct labour cost.'},
-  {id:'pay', topic:'Investment', front:'Payback period', formula:'Years before full recovery + (unrecovered cost ÷ cash flow in the recovery year)', note:'Uses cash flows, ignores the time value of money.'},
-  {id:'npv', topic:'Investment', front:'Net present value', formula:'Σ (cash flow × discount factor) − initial investment', note:'Accept when NPV is positive; the discount rate is the cost of capital.'},
-  {id:'arr', topic:'Investment', front:'Accounting rate of return', formula:'Average annual profit ÷ average investment × 100%', note:'Average investment is usually (initial cost + scrap value) ÷ 2.'},
-  {id:'idx', topic:'Index numbers', front:'Index number', formula:'(Current year value ÷ base year value) × 100', note:'A value of 112 means a 12% rise on the base year.'},
-  {id:'os', topic:'Overheads', front:'Overhead per unit (OAR basis)', formula:'Total absorbed overhead ÷ units produced', note:'Use when the OAR is per unit; with machine hours, absorbed = hours × rate.'},
-  {id:'proc', topic:'Process costing', front:'Value of normal loss', formula:'Normal loss units × scrap value per unit', note:'Normal loss is not shared by good output; abnormal loss/gain is valued at full cost per unit.'},
-  {id:'rel', topic:'Decision making', front:'Relevant cost', formula:'Future, incremental cash flow that differs between alternatives', note:'Ignore sunk costs, committed costs and non-cash items such as depreciation.'},
-  {id:'tcb', topic:'Cost behaviour', front:'Total cost (semi-variable)', formula:'y = a + bx', note:'a = fixed cost, b = variable cost per unit, x = activity level in units or hours.'},
-  {id:'sl', topic:'Depreciation', front:'Straight-line depreciation', formula:'(Cost − residual value) ÷ useful life', note:'The same charge every year, so the carrying value falls in a straight line to the residual value.'},
-  {id:'rb', topic:'Depreciation', front:'Reducing balance depreciation', formula:'Carrying value at the start of the year × rate', note:'The charge falls each year because it is applied to a shrinking balance.'},
-  {id:'mup', topic:'Pricing', front:'Mark-up and margin', formula:'Mark-up = profit ÷ cost  ·  Margin = profit ÷ selling price', note:'A 25% mark-up on $80 gives a $100 price; the margin on that sale is 20%, not 25%.'},
-  {id:'rol', topic:'Inventory', front:'Reorder level', formula:'Maximum usage × maximum lead time', note:'Reorder early enough that stock cannot run out even at peak demand and the slowest delivery.'},
-  {id:'freeinv', topic:'Inventory', front:'Free inventory', formula:'Inventory on hand + on order − allocated to customers', note:'What is really available to promise; compare it with the reorder level.'},
-  {id:'limf', topic:'Decision making', front:'Contribution per unit of limiting factor', formula:'Contribution per unit ÷ scarce resource per unit', note:'Rank products by this, not by contribution per unit, when a resource is limited.'},
-  {id:'shut', topic:'Decision making', front:'Shutdown decision', formula:'Contribution lost vs avoidable fixed costs saved', note:'Keep a product or division while its contribution covers the fixed costs that disappear if it closes.'},
-  {id:'foexp', topic:'Variances', front:'Fixed overhead expenditure variance', formula:'Budgeted fixed overhead − actual fixed overhead', note:'A spending variance only: output does not enter the calculation.'},
-  {id:'fovol', topic:'Variances', front:'Fixed overhead volume variance', formula:'(Actual production − budgeted production) × standard fixed overhead per unit', note:'Favourable when output beats budget; it splits into capacity and efficiency variances.'},
-  {id:'spv', topic:'Variances', front:'Sales price variance', formula:'(Actual price − standard price) × actual units sold', note:'Favourable when the actual selling price is above standard.'},
-  {id:'svv', topic:'Variances', front:'Sales volume contribution variance', formula:'(Actual volume − budgeted volume) × standard contribution per unit', note:'Values the volume difference at standard contribution, not at sales revenue.'},
-  {id:'voeff', topic:'Variances', front:'Variable overhead efficiency variance', formula:'(Standard hours for actual output − actual hours) × standard variable overhead rate', note:'The same hours difference as the labour efficiency variance, valued at the overhead rate.'},
-  {id:'lto', topic:'Labour', front:'Labour turnover rate', formula:'Number of leavers ÷ average number of employees × 100%', note:'Average employees = (opening + closing employees) ÷ 2.'},
-  {id:'pv', topic:'Investment', front:'Present value of a cash flow', formula:'Cash flow ÷ (1 + r)^n', note:'The discount factor for year n at rate r; discount tables give it rounded to three decimals.'},
-  {id:'lasp', topic:'Index numbers', front:'Laspeyre price index', formula:'Σ(current price × base quantity) ÷ Σ(base price × base quantity) × 100', note:'Base-year quantities with current prices. Paasche uses current-year quantities instead.'},
-  {id:'cma', topic:'Time series', front:'Centred moving average (4 quarters)', formula:'(Q1/2 + Q2 + Q3 + Q4 + Q5/2) ÷ 4', note:'Halving the first and last figures centres the average on the middle quarter.'},
-  {id:'absref', topic:'Spreadsheets', front:'Absolute cell reference', formula:'$B$5 locks the column and the row when the formula is copied', note:'$B5 locks the column only, B$5 locks the row only, B5 moves with both.'}
-];
-function initDeck(sec){
-  sec._body = sec.querySelector('.mk-body');
-  sec._started = false;
-}
-function deckEnter(sec){
-  if (!sec._started) startDeck(sec);
-}
-function startDeck(sec){
-  sec._started = true;
-  sec._queue = shuffle(DECKS.slice());
-  sec._done = 0;
-  sec._pos = 0;
-  renderCard(sec);
-}
-function renderCard(sec){
-  var body = sec._body;
-  if (!sec._queue.length) {
-    body.innerHTML = '<div class="mk-result"><div class="mk-score">Deck cleared <span>' + sec._done + ' cards</span></div>'
-      + '<p class="mk-sub">Any card you mark "Again" comes back later in the deck.</p></div>'
-      + '<div class="mk-actions"><button class="btn-red deck-restart" type="button">Shuffle again</button>'
-      + '<a class="btn-ghost2" href="#progress">My progress</a></div>';
-    body.querySelector('.deck-restart').onclick = function(){ startDeck(sec); };
-    return;
-  }
-  if (sec._pos < 0) sec._pos = 0;
-  if (sec._pos > sec._queue.length - 1) sec._pos = sec._queue.length - 1;
-  var c = sec._queue[sec._pos];
-  var atStart = sec._pos === 0;
-  var atEnd = sec._pos === sec._queue.length - 1;
-  body.innerHTML = '<div class="deck"><div class="fcard" tabindex="0" role="button" aria-label="Flip card">'
-    + '<div class="fcard-in">'
-    + '<div class="fcard-face fcard-front"><div><b>' + c.front + '</b><small>' + c.topic + ' · tap to flip</small></div></div>'
-    + '<div class="fcard-face fcard-back"><div><em>' + c.formula + '</em><span>' + c.note + '</span></div></div>'
-    + '</div></div>'
-    + '<div class="deck-nav">'
-    + '<button class="btn-ghost2 deck-prev" type="button"' + (atStart ? ' disabled' : '') + '>← Previous</button>'
-    + '<button class="btn-ghost2 deck-next" type="button"' + (atEnd ? ' disabled' : '') + '>Next →</button></div>'
-    + '<div class="card-actions"><button class="btn-ghost2 deck-again" type="button">Again</button>'
-    + '<button class="btn-red deck-known" type="button">Got it</button></div>'
-    + '<div class="card-meta"><span>Card ' + (sec._pos + 1) + ' of ' + sec._queue.length + '</span>'
-    + '<span>' + Object.keys(store.d.cards).length + ' known</span></div></div>';
-  var card = body.querySelector('.fcard');
-  function flip(){ card.classList.toggle('flip'); }
-  card.onclick = flip;
-  card.onkeydown = function(e){ if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } };
-  body.querySelector('.deck-prev').onclick = function(){
-    if (sec._pos > 0) { sec._pos--; renderCard(sec); }
-  };
-  body.querySelector('.deck-next').onclick = function(){
-    if (sec._pos < sec._queue.length - 1) { sec._pos++; renderCard(sec); }
-  };
-  body.querySelector('.deck-again').onclick = function(){
-    var moved = sec._queue.splice(sec._pos, 1)[0];
-    sec._queue.push(moved);
-    if (sec._pos > sec._queue.length - 1) sec._pos = 0;
-    renderCard(sec);
-  };
-  body.querySelector('.deck-known').onclick = function(){
-    var gone = sec._queue.splice(sec._pos, 1)[0];
-    store.d.cards[gone.id] = 1;
-    store.save();
-    sec._done++;
-    if (sec._pos > sec._queue.length - 1) sec._pos = sec._queue.length - 1;
-    renderCard(sec);
-  };
 }
 
 /* ---------- progress panel ---------- */
@@ -6941,8 +6802,7 @@ html_doc = f'''<!DOCTYPE html>
           <span>Timed mock over any chapters, scored when you submit.</span></a>
         <a class="tool" href="#progress"><b>My progress</b>
           <span>What you have answered, accuracy by chapter, weak topics.</span></a>
-        <a class="tool" href="#formulas"><b>Formula cards</b>
-          <span>Flip-through revision of the MA formulas and rules.</span></a>
+
       </div>
     </div>
 
