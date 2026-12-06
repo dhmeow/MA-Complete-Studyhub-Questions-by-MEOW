@@ -6650,7 +6650,7 @@ function shareCard(data, btn){
     g.fillRect(x + 6, sy + 6, (colW - 14) - 12, 6);
     g.fillStyle = '#ffffff';
     g.font = '700 58px system-ui, -apple-system, Segoe UI, sans-serif';
-    g.fillText(String(s.v), x + (colW - 14) / 2, sy + 56);
+    g.fillText(String(s.v), x + (colW - 14) / 2, sy + 54);
     g.fillStyle = 'rgba(255,255,255,.6)';
     g.font = '500 15px system-ui, -apple-system, Segoe UI, sans-serif';
     var label = String(s.l);
@@ -6663,10 +6663,10 @@ function shareCard(data, btn){
         if ((line1 + words[wi]).length > 11 && line1) { line2 = words[wi]; break; }
         line1 = (line1 ? line1 + ' ' : '') + words[wi];
       }
-      g.fillText(line1, labX, sy + 90);
-      if (line2) g.fillText(line2, labX, sy + 110);
+      g.fillText(line1, labX, sy + 94);
+      if (line2) g.fillText(line2, labX, sy + 116);
     } else {
-      g.fillText(label.toUpperCase(), labX, sy + 98);
+      g.fillText(label.toUpperCase(), labX, sy + 104);
     }
     g.textAlign = 'left';
   });
@@ -6679,18 +6679,18 @@ function shareCard(data, btn){
   /* ---------- footer ---------- */
   g.fillStyle = '#ffffff';
   g.font = '700 68px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('MEOW', px + 56, dividerY + 60);
+  g.fillText('MEOW', px + 56, dividerY + 56);
   g.fillStyle = 'rgba(255,255,255,.55)';
   g.font = '500 18px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('MA Complete Studyhub Questions', px + 56, dividerY + 92);
+  g.fillText('MA Complete Studyhub Questions', px + 56, dividerY + 100);
 
   g.textAlign = 'right';
   g.fillStyle = 'rgba(255,255,255,.7)';
   g.font = '500 16px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('accameow.vercel.app', px + pw - 56, dividerY + 60);
+  g.fillText('accameow.vercel.app', px + pw - 56, dividerY + 56);
   g.fillStyle = 'rgba(255,255,255,.35)';
   g.font = '400 12px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('STUDY REPORT \u00b7 by MEOW', px + pw - 56, dividerY + 84);
+  g.fillText('STUDY REPORT \u00b7 by MEOW', px + pw - 56, dividerY + 96);
   g.textAlign = 'left';
 
   /* ---------- download + clipboard ---------- */
