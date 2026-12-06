@@ -6627,7 +6627,6 @@ var DECKS = [
   {id:'idx', topic:'Index numbers', front:'Index number', formula:'(Current year value ÷ base year value) × 100', note:'A value of 112 means a 12% rise on the base year.'},
   {id:'os', topic:'Overheads', front:'Overhead per unit (OAR basis)', formula:'Total absorbed overhead ÷ units produced', note:'Use when the OAR is per unit; with machine hours, absorbed = hours × rate.'},
   {id:'proc', topic:'Process costing', front:'Value of normal loss', formula:'Normal loss units × scrap value per unit', note:'Normal loss is not shared by good output; abnormal loss/gain is valued at full cost per unit.'},
-  {id:'equiv', topic:'Process costing', front:'Cost per equivalent unit', formula:'Total process cost ÷ equivalent units', note:'Equivalent units weight partly finished output by its percentage completion.'},
   {id:'rel', topic:'Decision making', front:'Relevant cost', formula:'Future, incremental cash flow that differs between alternatives', note:'Ignore sunk costs, committed costs and non-cash items such as depreciation.'},
   {id:'tcb', topic:'Cost behaviour', front:'Total cost (semi-variable)', formula:'y = a + bx', note:'a = fixed cost, b = variable cost per unit, x = activity level in units or hours.'},
   {id:'sl', topic:'Depreciation', front:'Straight-line depreciation', formula:'(Cost − residual value) ÷ useful life', note:'The same charge every year, so the carrying value falls in a straight line to the residual value.'},
