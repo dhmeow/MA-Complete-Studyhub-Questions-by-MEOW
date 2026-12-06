@@ -5422,8 +5422,12 @@ body.paging .view{animation:viewIn .45s var(--ease)}
 
 JS = r'''
 const data = JSON.parse(document.getElementById('site-data').textContent);
-const imgs = data.imgs;
 const chapters = data.chapters;
+let imgs = data.imgs || {};
+const IMAGES_URL = 'questions-images.json';
+const IMG_PLACEHOLDER = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+let imgsReady = Object.keys(imgs).length > 0;
+let imgsRequest = null;
 
 function img(src){ return imgs[src] || ''; }
 
@@ -5432,6 +5436,40 @@ function fillImages(root){
     const k = el.getAttribute('data-src');
     if (imgs[k]) el.src = imgs[k];
   });
+}
+
+/* the diagrams are about a megabyte of data, so they live in their own file:
+   it is only requested when a chapter that really contains a figure is opened.
+   The standalone single-file copy still carries them inline, and in that case
+   imgsReady is already true and nothing is fetched. */
+function chapterHasImages(ch){
+  for (let i = 0; i < ch.items.length; i++){
+    if ((ch.items[i].body || '').indexOf('data-src=') !== -1) return true;
+  }
+  return false;
+}
+function loadImages(){
+  if (imgsReady) return Promise.resolve(imgs);
+  if (imgsRequest) return imgsRequest;
+  imgsRequest = fetch(IMAGES_URL, {credentials:'same-origin'})
+    .then(function(r){
+      if (!r.ok) throw new Error('image data http ' + r.status);
+      return r.json();
+    })
+    .then(function(d){
+      imgs = (d && d.imgs) || d || {};
+      imgsReady = true;
+      document.querySelectorAll('img[data-src]').forEach(function(el){
+        const k = el.getAttribute('data-src');
+        if (imgs[k]) el.src = imgs[k];
+      });
+      return imgs;
+    })
+    .catch(function(err){
+      imgsRequest = null;   /* allow a retry the next time such a chapter opens */
+      throw err;
+    });
+  return imgsRequest;
 }
 
 function answerKey(ch){
@@ -5494,7 +5532,10 @@ const builtChapters = new Map();
    not pay for 370 questions of DOM up front */
 function setupChapter(sec){
   sec.querySelectorAll('img[data-src]').forEach(el=>{
-    el.src = imgs[el.getAttribute('data-src')] || '';
+    const k = el.getAttribute('data-src');
+    /* placeholder keeps the box from showing a broken-image icon until the
+       separate image file arrives */
+    el.src = imgs[k] || IMG_PLACEHOLDER;
   });
   setupOptions(sec);
   setupNumeric(sec);
@@ -5510,6 +5551,7 @@ function chapterEl(n){
   root.appendChild(sec);
   builtChapters.set(n, sec);
   setupChapter(sec);
+  if (!imgsReady && chapterHasImages(ch)) loadImages().catch(function(){});
   return sec;
 }
 
@@ -5834,6 +5876,13 @@ TRACKING_BODY = f'''<!-- Google Tag Manager (noscript) -->
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->'''
 
+# hosted pages keep the chapter data inline but leave the ~1 MB diagram payload
+# to questions-images.json; the downloadable single-file copy keeps everything
+# inline so it still works offline from one file
+hosted_json = json.dumps({'chapters': site_data['chapters']}, separators=(',', ':'))
+inline_json = json.dumps(site_data, separators=(',', ':'))
+images_json = json.dumps({'imgs': data_uris}, separators=(',', ':'))
+
 html_doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5960,7 +6009,7 @@ html_doc = f'''<!DOCTYPE html>
 
 <div id="views"></div>
 
-<script id="site-data" type="application/json">{json.dumps(site_data, separators=(',', ':'))}</script>
+<script id="site-data" type="application/json">@@SITE_DATA@@</script>
 <script>{JS}</script>
 </body>
 </html>
@@ -5987,12 +6036,21 @@ if '--check' in sys.argv:
 OUT_HTML = 'index.html'
 OUT_MIRROR = 'ACCA MA Studyhub Questions by MEOW.html'
 OUT_ZIP = 'ACCA MA Studyhub Questions by MEOW.zip'
+OUT_IMAGES = 'questions-images.json'
+html_hosted = html_doc.replace('@@SITE_DATA@@', hosted_json)
+html_inline = html_doc.replace('@@SITE_DATA@@', inline_json)
 os.makedirs('site', exist_ok=True)
-for path in (OUT_HTML, os.path.join('site', 'index.html'), OUT_MIRROR):
+for path in (OUT_HTML, os.path.join('site', 'index.html')):
     with open(path, 'w', encoding='utf-8') as f:
-        f.write(html_doc)
+        f.write(html_hosted)
+with open(OUT_MIRROR, 'w', encoding='utf-8') as f:
+    f.write(html_inline)
+# the diagram payload sits next to both copies of the page (byte-identical data)
+for path in (OUT_IMAGES, os.path.join('site', OUT_IMAGES)):
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(images_json)
 with zipfile.ZipFile(OUT_ZIP, 'w', zipfile.ZIP_DEFLATED) as z:
-    z.writestr(OUT_MIRROR, html_doc)
+    z.writestr(OUT_MIRROR, html_inline)
 
 # social share image and tab icon live next to the deployed page
 for src_name, out_name in (('og-cover.jpg', 'og-home.jpg'), ('favicon.png', 'favicon.png')):
