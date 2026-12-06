@@ -6464,18 +6464,11 @@ function renderProgress(sec){
     + '<table class="mk-table"><tr><th>Chapter</th><th></th><th>Done</th><th>Score</th></tr>' + rows + '</table></div>'
     + (mocks ? '<div class="mk-result"><div class="mk-score" style="font-size:22px">Recent tests</div>'
         + '<table class="mk-table"><tr><th>Date</th><th>Score</th><th>%</th></tr>' + mocks + '</table></div>' : '')
-    + '<div class="mk-actions"><button class="btn-red share" type="button">Share my stats</button>'
-    + '<button class="btn-ghost2 reset" type="button">Reset progress</button></div>';
+    + '<div class="mk-actions"><button class="btn-ghost2 reset" type="button">Reset progress</button></div>';
   var drill = sec._body.querySelector('.drill');
   if (drill) drill.onclick = function(){
     pendingDrill = weak.slice(0, 3).map(function(w){ return w.ch.n; });
     location.hash = '#mock';
-  };
-  sec._body.querySelector('.share').onclick = function(){
-    shareCard({pct: t.accuracy, title: 'Study progress',
-      sub: t.correct + ' of ' + t.answered + ' answered correctly',
-      stats: [{v: t.answered, l: 'Answered'}, {v: t.touched + '/' + chapters.length, l: 'Chapters started'},
-              {v: t.mocks, l: 'Tests taken'}]}, this);
   };
   sec._body.querySelector('.reset').onclick = function(){
     if (!confirm('Clear every saved answer and test result on this device?')) return;
