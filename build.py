@@ -839,38 +839,36 @@ progress. The following data are available for last period:</p>
 ''',
     # Chapter 15 (index 14) question 1 — spreadsheet formula for production units; ans D
     (14, 1): '''
-<p style="margin-bottom:10px">An accountant wishes to use the following spreadsheet to calculate budgeted production units:</p>
-<table class="fixed-table">
+<p style="margin-bottom:10px">An accountant is preparing a spreadsheet to budget production units for the first quarter.</p>
+<table class="fixed-table sheet-table">
+  <thead>
   <tr>
     <th style="text-align:left">&nbsp;</th>
-    <th>B</th>
-    <th>C</th>
-    <th>D</th>
+    <th>B<span>January</span></th>
+    <th>C<span>February</span></th>
+    <th>D<span>March</span></th>
   </tr>
+  </thead>
+  <tbody>
   <tr>
-    <td style="text-align:left">&nbsp;</td>
-    <td>January</td>
-    <td>February</td>
-    <td>March</td>
-  </tr>
-  <tr>
-    <td style="text-align:left">Production budget</td>
+    <td>Production budget</td>
     <td></td>
     <td></td>
     <td></td>
   </tr>
   <tr>
-    <td style="text-align:left">Sales (units)</td>
+    <td>Sales (units)</td>
     <td>5,000</td>
     <td>6,000</td>
     <td>8,000</td>
   </tr>
   <tr>
-    <td style="text-align:left">Production (units)</td>
-    <td></td>
-    <td></td>
-    <td></td>
+    <td>Production (units)</td>
+    <td class="sheet-blank">?</td>
+    <td class="sheet-blank">?</td>
+    <td class="sheet-blank">?</td>
   </tr>
+  </tbody>
 </table>
 <p style="margin-bottom:10px">It is company policy to always maintain finished goods inventory at a level equal to 30% of next month\'s forecast sales.</p>
 <p style="margin-bottom:10px">Which formula should be entered in cell B5 (production units for January)?</p>
@@ -878,6 +876,18 @@ progress. The following data are available for last period:</p>
 <div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">=1.3*C5-D5*0.3</span></div>
 <div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">=C5+C5*0.3-0.7*D5</span></div>
 <div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">=C5+(D5-C5)*0.3</span></div>
+''',
+    # Chapter 15 (index 14) question 3 — spreadsheet contribution formula; ans D
+    # (the extractor split the question around the spreadsheet image and read
+    # the four A-D formulas as numbered notes, so the options were not clickable)
+    (14, 3): '''
+<p style="margin-bottom:10px">The following spreadsheet shows the calculation of a company\'s profit:</p>
+<figure class="fig fig-image" style="max-width:520px"><img data-src="b2acdc3ab115a641.png" alt="Spreadsheet showing sales revenue $20,000, variable production costs $5,000, fixed production costs $3,000, gross profit $12,000, variable selling costs $1,000, fixed selling costs $500 and profit $10,500"></figure>
+<p style="margin-bottom:10px">Which formula would calculate contribution?</p>
+<div class="opt" data-k="A"><span class="opt-k">A</span><span class="opt-v">=B2 - B3</span></div>
+<div class="opt" data-k="B"><span class="opt-k">B</span><span class="opt-v">=B5 - B6</span></div>
+<div class="opt" data-k="C"><span class="opt-k">C</span><span class="opt-v">=B8 + B7</span></div>
+<div class="opt" data-k="D"><span class="opt-k">D</span><span class="opt-v">=B8 + B7 + B4</span></div>
 ''',
     # Chapter 23 (index 22) question 41 — actual contribution from standard + variances; ans $46500
     (22, 41): '''
@@ -4498,6 +4508,12 @@ ANS_OVERRIDE = {
     (22, 45): 'C',    # $213,000
 }
 
+# Question headings the extractor cut short, or made a duplicate of the body.
+TITLE_OVERRIDE = {
+    (14, 1): 'Budgeted production units spreadsheet',
+    (14, 3): 'Spreadsheet formulas for contribution',
+}
+
 def q_override_body(ch_idx, num):
     """Return a hand-written HTML body for a question, or None."""
     return Q_OVERRIDE.get((ch_idx, num))
@@ -4661,6 +4677,7 @@ for ci, name in enumerate(CHAPTERS):
                 title = first[:150] if len(first) > 150 else first
                 if first:
                     title = title + '…' if len(first) >= 150 else title
+        title = TITLE_OVERRIDE.get((ci, q['num']), title)
         ans = ANSWERS.get(ci, {}).get(q['num'], '')
         ans = ANS_OVERRIDE.get((ci, q['num']), ans)
         labels = set(re.findall(r'data-k="([A-D])"', body))
@@ -4860,6 +4877,15 @@ footer.site b{color:#e6e6ea;letter-spacing:.2em}
 .fixed-table td{text-align:left}
 .fixed-table td:last-child,th:last-child{text-align:right}
 .fixed-table th:first-child,.fixed-table td:first-child{text-align:left}
+
+/* compact spreadsheet grid: four columns that still fit a phone */
+.sheet-table{table-layout:fixed}
+.sheet-table th,.sheet-table td{padding:6px 7px;font-size:12.5px}
+.sheet-table th span{display:block;margin-top:2px;font-size:10px;font-weight:400;
+  letter-spacing:.1em;text-transform:uppercase;color:#8a8a93}
+.sheet-table td:first-child,.sheet-table th:first-child{width:42%}
+.sheet-table td:last-child,.sheet-table th:last-child{text-align:center}
+.sheet-table .sheet-blank{color:#8a8a93;text-align:center}
 
 /* scroll container so wide tables never push the page sideways */
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 14px;
@@ -5293,7 +5319,7 @@ body.is-scrolling .credits-big::before,body.is-scrolling .credits-big::after{ani
 
 /* ---------- option picking ---------- */
 .q.pick .opt{cursor:pointer;border-radius:12px;padding:9px 10px;margin:2px -6px;
-  border-top-color:rgba(255,255,255,.06);
+  border-top-color:rgba(255,255,255,.06);touch-action:manipulation;
   transition:background .3s var(--ease),transform .3s var(--ease),
     box-shadow .3s var(--ease),color .3s var(--ease)}
 .q.pick .opt:hover:not(.done){background:rgba(255,255,255,.06);transform:translateX(3px)}
@@ -5400,6 +5426,7 @@ body.paging .view{animation:viewIn .45s var(--ease)}
   .q{padding:20px 16px;border-radius:18px}
   figure.fig{max-width:100%!important;padding:7px;border-radius:14px}
   .table-scroll>table.fixed-table{min-width:440px}
+  .table-scroll>table.sheet-table{min-width:0;width:100%}
 }
 
 /* ---------- print ---------- */
@@ -5429,6 +5456,266 @@ body.paging .view{animation:viewIn .45s var(--ease)}
   .key-body,.key-grid{background:none!important}
   .key::after{display:none}
 }
+
+/* ---------- study tools ---------- */
+.tools{padding:0 0 38px}
+.tools-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  margin-bottom:12px;flex-wrap:wrap}
+.tools-head h2{margin:0;font-size:13px;letter-spacing:.22em;text-transform:uppercase;
+  color:#f0a7ad;font-weight:500}
+.tools-head .count{font-size:12px;color:#6f6f78}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tool{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 18px 44px -34px #000;
+  transition:border-color .3s var(--ease),transform .3s var(--ease)}
+.tool:hover{border-color:rgba(255,51,71,.5);transform:translateY(-2px)}
+.tool b{font-size:14px;color:#fff;font-weight:600}
+.tool span{font-size:12px;color:#8a8a93;line-height:1.5}
+
+.cont{display:none;margin:0 0 24px}
+.cont.on{display:block}
+.cont a{display:flex;align-items:center;gap:12px;padding:13px 18px;border-radius:14px;
+  border:1px solid rgba(255,51,71,.34);background:rgba(224,27,46,.10);
+  font-size:13px;color:#ffd4d8;transition:background .3s var(--ease)}
+.cont a:hover{background:rgba(224,27,46,.18);color:#fff}
+.cont b{color:#fff;font-weight:600}
+.cont .go{margin-left:auto;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#ff8e9a}
+
+.card-prog{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;color:#8a8a93}
+.card-prog .ring{width:20px;height:20px;border-radius:50%;flex:none;
+  background:conic-gradient(var(--red-2) calc(var(--p,0) * 1%),rgba(255,255,255,.15) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent 60%,#000 61%);
+  mask:radial-gradient(farthest-side,transparent 60%,#000 61%)}
+.card-prog.full{color:#7bf1a3}
+
+.theme-toggle{position:fixed;right:22px;bottom:82px;z-index:50;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;color:#dcdce3;padding:0;
+  border:1px solid rgba(255,255,255,.16);background:rgba(16,16,20,.86);
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 14px 32px -18px #000}
+.theme-toggle svg{width:18px;height:18px}
+.theme-toggle:hover{border-color:var(--red);color:var(--red)}
+.theme-toggle .ic-sun,.theme-mini .ic-sun{display:none}
+[data-theme="light"] .theme-toggle .ic-sun,[data-theme="light"] .theme-mini .ic-sun{display:block}
+[data-theme="light"] .theme-toggle .ic-moon,[data-theme="light"] .theme-mini .ic-moon{display:none}
+.theme-mini{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;flex:none;padding:0;
+  cursor:pointer;color:inherit;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
+.theme-mini svg{width:15px;height:15px}
+.theme-mini:hover{border-color:var(--red);color:var(--red)}
+body.paging .theme-toggle{display:none}
+.tool-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+html[data-theme="light"] .theme-mini{border-color:rgba(0,0,0,.14);background:rgba(0,0,0,.03)}
+.q.mkq .opt{cursor:pointer}
+.q.mkq .opt:hover{background:rgba(255,255,255,.045)}
+.q.mkq .opt.sel{border-color:rgba(255,51,71,.62);background:rgba(255,51,71,.15)}
+.q.mkq .opt.sel .opt-k{border-color:rgba(255,51,71,.8);color:#ffb3bb}
+html[data-theme="light"] .q.mkq .opt:hover{background:rgba(0,0,0,.03)}
+html[data-theme="light"] .q.mkq .opt.sel{background:rgba(224,27,46,.1)}
+
+/* ---------- mock / drill / progress ---------- */
+.toolpage{padding:36px 24px 90px;max-width:var(--max);margin:0 auto}
+.toolpage h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);letter-spacing:-.025em;color:#fff}
+.toolpage .sub{color:#8a8a93;font-size:14px;margin:0 0 20px}
+.mk-setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;
+  padding:20px;border-radius:18px;border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.018))}
+.mk-setup label{display:flex;flex-direction:column;gap:7px;font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:#8a8a93}
+.mk-setup select{width:100%;font:inherit;font-size:14px;color:#e8e8ee;border-radius:10px;
+  padding:10px 12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.045);
+  outline:none;cursor:pointer}
+.mk-setup select option{background:#151517;color:#e8e8ee}
+.mk-actions{display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.btn-red{font:inherit;font-size:13px;font-weight:600;color:#fff;padding:11px 22px;border-radius:999px;
+  cursor:pointer;border:1px solid rgba(255,51,71,.55);
+  background:linear-gradient(180deg,#ff3347,#c8121f);box-shadow:0 12px 30px -16px rgba(224,27,46,.9)}
+.btn-red:hover{filter:brightness(1.07)}
+.btn-ghost2{font:inherit;font-size:13px;color:#dcdce3;padding:10px 18px;border-radius:999px;
+  cursor:pointer;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
+.btn-ghost2:hover{border-color:rgba(255,51,71,.5);color:#fff}
+.mk-bar{position:sticky;top:0;z-index:22;display:flex;justify-content:space-between;align-items:center;
+  gap:12px;padding:12px 0;margin-bottom:10px;font-size:13px;color:#dcdce3;
+  background:rgba(8,8,10,.94);border-bottom:1px solid rgba(255,255,255,.08)}
+.mk-bar b{font-variant-numeric:tabular-nums}
+.mk-bar .warn{color:#ff8e9a}
+.mk-q.answered{box-shadow:0 0 0 1px rgba(34,197,94,.28) inset}
+.mk-result{padding:22px;border-radius:18px;border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));margin-bottom:18px}
+.mk-score{font-size:44px;font-weight:700;color:#fff;line-height:1.1}
+.mk-score span{font-size:16px;color:#8a8a93;font-weight:400}
+.mk-sub{color:#8a8a93;font-size:13px;margin:6px 0 0}
+.mk-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px}
+.mk-table th,.mk-table td{text-align:left;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
+.mk-table th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8a8a93;font-weight:500}
+.mk-table td:last-child,.mk-table th:last-child{text-align:right}
+.missed{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.missed a{padding:6px 10px;border-radius:9px;font-size:12px;color:#ffb3bb;
+  border:1px solid rgba(255,51,71,.32);background:rgba(224,27,46,.1)}
+.missed a:hover{color:#fff;background:rgba(224,27,46,.2)}
+
+/* ---------- formula cards ---------- */
+.deck{padding:18px;border-radius:18px;border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.018));margin-bottom:16px}
+.fcard{position:relative;min-height:210px;perspective:1200px;cursor:pointer}
+.fcard-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.fcard.flip .fcard-in{transform:rotateY(180deg)}
+.fcard-face{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:26px;
+  border-radius:18px;border:1px solid rgba(255,255,255,.14);
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  /* the faces are opaque: a see-through face shows the answer through the prompt */
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),#121215}
+.fcard-back{transform:rotateY(180deg);border-color:rgba(255,51,71,.35);
+  background:linear-gradient(180deg,rgba(224,27,46,.16),rgba(255,255,255,.02)),#161016}
+.fcard-face b{display:block;font-size:20px;color:#fff;line-height:1.4}
+.fcard-face small{display:block;margin-top:10px;font-size:12px;color:#8a8a93;letter-spacing:.1em;text-transform:uppercase}
+.fcard-back em{font-style:normal;font-size:22px;color:#fff;line-height:1.5}
+.fcard-back span{display:block;margin-top:12px;font-size:12.5px;color:#b9b9c2;line-height:1.55}
+.card-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.card-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:11.5px;color:#8a8a93;letter-spacing:.08em;text-transform:uppercase;margin-top:14px}
+
+/* ---------- progress ---------- */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
+.stat-box{padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.018))}
+.stat-box b{display:block;font-size:26px;color:#fff;line-height:1.2}
+.stat-box span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a93}
+.pbar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#ff3347,#ff8e9a)}
+
+/* ---------- explanations ---------- */
+.q-why{margin:14px 0 0;padding:12px 15px;border-radius:0 12px 12px 0;
+  border-left:2px solid rgba(255,51,71,.55);background:rgba(255,255,255,.035);
+  font-size:13px;line-height:1.62;color:#b9b9c2;animation:keyIn .4s var(--ease)}
+.q-why b{color:#fff;font-weight:600}
+.q-why a{color:#ffb3bb;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- light theme ---------- */
+html[data-theme="light"]{background:#f4f4f7}
+html[data-theme="light"] body{background:#f4f4f7;color:#1b1b20}
+html[data-theme="light"] body::before{opacity:.5}
+html[data-theme="light"] .home{background:#fff;color:#17171b}
+html[data-theme="light"] .topbar .brand,html[data-theme="light"] .brand-txt{color:#5a5a63}
+html[data-theme="light"] .brand-name{background:linear-gradient(100deg,#8a1622,#e01b2e 40%,#b3122a 62%,#ff4a5c 88%);filter:none}
+html[data-theme="light"] .pill{color:#5a5a63;border-color:rgba(0,0,0,.12);background:rgba(0,0,0,.03)}
+html[data-theme="light"] .pill b{color:#17171b}
+html[data-theme="light"] .hero h1{color:#141418}
+html[data-theme="light"] .hero h1 .out{-webkit-text-stroke:1.5px rgba(20,20,24,.5);color:transparent}
+html[data-theme="light"] .hero .sub,html[data-theme="light"] .hero .credit .label{color:#6b6b74}
+html[data-theme="light"] .stat{border-color:rgba(0,0,0,.1);background:rgba(0,0,0,.025)}
+html[data-theme="light"] .stat b{color:#17171b}
+html[data-theme="light"] .stat span{color:#6b6b74}
+html[data-theme="light"] .home .card{border-color:rgba(0,0,0,.1);
+  background:linear-gradient(180deg,rgba(0,0,0,.045),rgba(0,0,0,.012))}
+html[data-theme="light"] .home .card .name,html[data-theme="light"] .home .card h3{color:#1b1b20}
+html[data-theme="light"] .home .card .wm{color:rgba(0,0,0,.06)}
+html[data-theme="light"] .home .card .no{color:#8a8a93}
+html[data-theme="light"] .home .card .open{color:#8a8a93}
+html[data-theme="light"] .chapters-head h2{color:#b3122a}
+html[data-theme="light"] .chapters-head .count{color:#6b6b74}
+html[data-theme="light"] .tool{border-color:rgba(0,0,0,.1);
+  background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.01))}
+html[data-theme="light"] .tool b{color:#17171b}
+html[data-theme="light"] .tool span{color:#6b6b74}
+html[data-theme="light"] .cont a{background:rgba(224,27,46,.07);color:#8a1622}
+html[data-theme="light"] .cont b{color:#17171b}
+html[data-theme="light"] .card-prog{color:#6b6b74}
+html[data-theme="light"] .card-prog .ring{background:conic-gradient(var(--red-2) calc(var(--p,0)*1%),rgba(0,0,0,.12) 0)}
+html[data-theme="light"] .bar{background:rgba(255,255,255,.94);border-bottom-color:rgba(0,0,0,.1);
+  box-shadow:0 12px 28px -30px rgba(0,0,0,.4)}
+html[data-theme="light"] .back{color:#5a5a63}
+html[data-theme="light"] .bar .meta{color:#7a7a83}
+html[data-theme="light"] .chapter header{border-color:rgba(0,0,0,.1);
+  background:linear-gradient(180deg,rgba(0,0,0,.035),rgba(0,0,0,.01))}
+html[data-theme="light"] .chapter h1{color:#141418}
+html[data-theme="light"] .chapter .lede{color:#6b6b74}
+html[data-theme="light"] .q{border-color:rgba(0,0,0,.1);
+  background:linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.008))}
+html[data-theme="light"] .q:hover{background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.015))}
+html[data-theme="light"] .q-title{color:#17171b}
+html[data-theme="light"] .q-body,html[data-theme="light"] .q-body p,html[data-theme="light"] .numitem{color:#2a2a31}
+html[data-theme="light"] .q-body .opt{border-top-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .opt-v{color:#2f2f36}
+html[data-theme="light"] .opt-k{border-color:rgba(0,0,0,.16);color:#5a5a63;background:rgba(0,0,0,.03)}
+html[data-theme="light"] .q.pick .opt:hover:not(.done){background:rgba(0,0,0,.035)}
+html[data-theme="light"] .q.reveal,html[data-theme="light"] .q-reveal{color:#b3122a;background:rgba(224,27,46,.07)}
+html[data-theme="light"] .q-meta{color:#7a7a83}
+html[data-theme="light"] .key{border-color:rgba(0,0,0,.1);background:rgba(0,0,0,.02)}
+html[data-theme="light"] .key-sum .key-txt b{color:#17171b}
+html[data-theme="light"] .key-txt i,html[data-theme="light"] .key-note{color:#6b6b74}
+html[data-theme="light"] .kchip{border-color:rgba(0,0,0,.12);background:rgba(0,0,0,.03)}
+html[data-theme="light"] .kchip i{color:#17171b}
+html[data-theme="light"] .kchip b{color:#7a7a83}
+html[data-theme="light"] .kchip.kdash i{color:#9a9aa3}
+html[data-theme="light"] .num-input{color:#17171b;border-color:rgba(0,0,0,.18);background:#fff}
+html[data-theme="light"] .num-input::placeholder{color:#9a9aa3}
+html[data-theme="light"] .num-hint{color:#7a7a83}
+html[data-theme="light"] .fixed-table th{background:rgba(0,0,0,.06);color:#17171b}
+html[data-theme="light"] .fixed-table td{color:#2a2a31;border-color:rgba(0,0,0,.1)}
+html[data-theme="light"] .tf-cell{background:#fff}
+html[data-theme="light"] footer.site{border-top-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .foot-row{color:#7a7a83}
+html[data-theme="light"] .credits-big .cb-note,html[data-theme="light"] .credits-big .cb-label{color:#4a4a52}
+html[data-theme="light"] .totop,html[data-theme="light"] .theme-toggle{color:#3a3a42;
+  background:rgba(255,255,255,.92);border-color:rgba(0,0,0,.14)}
+html[data-theme="light"] .marquee{color:#7a7a83}
+html[data-theme="light"] .tools-head h2{color:#b3122a}
+html[data-theme="light"] .toolpage h1,html[data-theme="light"] .mock h1{color:#141418}
+html[data-theme="light"] .mk-setup{border-color:rgba(0,0,0,.1);
+  background:linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.008))}
+html[data-theme="light"] .mk-setup label{color:#6b6b74}
+html[data-theme="light"] .mk-setup select{color:#17171b;border-color:rgba(0,0,0,.16);background:#fff}
+html[data-theme="light"] .mk-setup select option{background:#fff;color:#17171b}
+html[data-theme="light"] .mk-bar{background:rgba(255,255,255,.95);color:#2a2a31;border-bottom-color:rgba(0,0,0,.1)}
+html[data-theme="light"] .mk-result,html[data-theme="light"] .deck,
+html[data-theme="light"] .stat-box{border-color:rgba(0,0,0,.1);
+  background:linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.008))}
+html[data-theme="light"] .mk-score,html[data-theme="light"] .stat-box b{color:#141418}
+html[data-theme="light"] .mk-table th{color:#6b6b74}
+html[data-theme="light"] .mk-table td{border-bottom-color:rgba(0,0,0,.08);color:#2a2a31}
+html[data-theme="light"] .fcard-face{border-color:rgba(0,0,0,.12);
+  background:linear-gradient(180deg,rgba(0,0,0,.035),rgba(0,0,0,.008)),#fff}
+html[data-theme="light"] .fcard-face b,html[data-theme="light"] .fcard-back em{color:#141418}
+html[data-theme="light"] .fcard-back{background:linear-gradient(180deg,rgba(224,27,46,.1),rgba(0,0,0,.01)),#fff}
+html[data-theme="light"] .fcard-back span{color:#4a4a52}
+html[data-theme="light"] .pbar{background:rgba(0,0,0,.1)}
+html[data-theme="light"] .q-why{background:rgba(0,0,0,.03);color:#3a3a42}
+html[data-theme="light"] .q-why b{color:#141418}
+html[data-theme="light"] .opt.is-wrong{border-color:rgba(224,27,46,.45)}
+html[data-theme="light"] .opt.is-wrong .opt-v{color:#7f1220}
+html[data-theme="light"] .opt.is-wrong .opt-k{color:#a1121f;border-color:rgba(224,27,46,.45);background:rgba(224,27,46,.1)}
+html[data-theme="light"] .opt.is-correct .opt-v{color:#14532d}
+html[data-theme="light"] .opt.is-correct .opt-k{color:#14532d;border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.12)}
+html[data-theme="light"] .q.pick table.fixed-table td.opt.is-correct,
+html[data-theme="light"] .q.pick table.fixed-table tr.opt-row.is-correct td{color:#14532d}
+html[data-theme="light"] .q.pick table.fixed-table td.opt.is-wrong,
+html[data-theme="light"] .q.pick table.fixed-table tr.opt-row.is-wrong td{color:#7f1220}
+html[data-theme="light"] .num-input.is-wrong{color:#7f1220}
+html[data-theme="light"] .num-input.is-correct{color:#14532d}
+html[data-theme="light"] .aura{opacity:.45}
+html[data-theme="light"] .shapes{display:none}
+html[data-theme="light"] .q-reveal.done{background:rgba(0,0,0,.05);color:#8a8a93;border-color:rgba(0,0,0,.12)}
+html[data-theme="light"] body::before{opacity:.3}
+html[data-theme="light"] .q-toast span{color:#b3122a;border-color:rgba(224,27,46,.3);background:rgba(224,27,46,.08)}
+html[data-theme="light"] .btn-ghost2{color:#2a2a31;border-color:rgba(0,0,0,.16);background:rgba(0,0,0,.03)}
+/* the PDF link, resume strip, hero kicker and credits go dark on white */
+html[data-theme="light"] .btn.btn-ghost{color:#2a2a31;border-color:rgba(0,0,0,.18);background:rgba(0,0,0,.03)}
+html[data-theme="light"] .cta .btn-ghost svg{color:#b3122a}
+html[data-theme="light"] .cta .btn-ghost:hover{color:#b3122a;border-color:rgba(224,27,46,.5)}
+html[data-theme="light"] .kicker{color:#8a1622;border-color:rgba(224,27,46,.28);background:rgba(224,27,46,.06)}
+html[data-theme="light"] .hero:hover .kicker{color:#6f1019;border-color:rgba(224,27,46,.45)}
+html[data-theme="light"] .credit .name b{color:#b3122a}
+html[data-theme="light"] .cont .go{color:#8a1622}
+html[data-theme="light"] .credits-big .ig-txt{color:#4a4a52}
+html[data-theme="light"] .credits-big .ig-link:hover .ig-txt{color:#17171b}
+html[data-theme="light"] .credits-big .cb-name b{background:linear-gradient(100deg,#8a1622 6%,#d11a30 30%,#b3122a 50%,#ff4a5c 70%,#8a1622 94%)}
+html[data-theme="light"] .mk-sub,html[data-theme="light"] .card-meta{color:#6b6b74}
+html[data-theme="light"] .fcard-face small{color:#6b6b74}
+html[data-theme="light"] .missed a{color:#8a1622;border-color:rgba(224,27,46,.3);background:rgba(224,27,46,.07)}
+html[data-theme="light"] .sheet-table th span{color:#6b6b74}
+html[data-theme="light"] .sheet-table .sheet-blank{color:#8a8a93}
 '''
 
 JS = r'''
@@ -5520,6 +5807,13 @@ function buildChapter(ch){
       <a class="back" href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>All chapters</a>
       <span class="meta">Chapter ${ch.n} of ${chapters.length}</span>
+      <button class="theme-mini js-theme" type="button" aria-label="Toggle theme">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+          stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+          stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.4A8.2 8.2 0 1 1 10.6 4a6.6 6.6 0 0 0 9.4 9.4z"/></svg>
+      </button>
     </div></div>
     <div class="chapter">
       <header>
@@ -5529,7 +5823,7 @@ function buildChapter(ch){
       </header>
                   ${ch.items.map((q,i)=>`
         <article class="q fade${q.title?'':' bare'}${q.pick?' pick':''}"
-          data-num="${q.num}" data-ans="${q.ans||''}">
+          data-ch="${ch.n}" data-num="${q.num}" data-ans="${q.ans||''}">
           <div class="q-head"><span class="q-no">${q.num}</span>
             ${q.title?`<h2 class="q-title">${q.title}</h2>`:''}</div>
           <div class="q-body">${q.body}</div>
@@ -5551,6 +5845,7 @@ function setupChapter(sec){
   setupOptions(sec);
   setupNumeric(sec);
   observeAll(sec);
+  restoreAnswers(sec);
 }
 
 function chapterEl(n){
@@ -5735,8 +6030,9 @@ function observeAll(scope){
 
 function show(){
   const h = location.hash.replace('#','');
-  const m = /^ch(\d+)$/.exec(h);
-  const page = m ? chapterEl(Number(m[1])) : null;
+  const m = /^ch(\d+)(?:q(\d+))?$/.exec(h);
+  const tool = (h === 'mock' || h === 'formulas' || h === 'progress') ? h : null;
+  const page = m ? chapterEl(Number(m[1])) : (tool ? toolEl(tool) : null);
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   if (page) {
     home.style.display='none';
@@ -5746,12 +6042,20 @@ function show(){
     document.body.classList.add('paging');
     window.scrollTo(0,0);
     page.querySelectorAll('.fade').forEach(el=>el.classList.add('in'));
+    if (m && m[2]) {
+      const t = page.querySelector('.q[data-num="' + m[2] + '"]');
+      if (t) setTimeout(function(){ t.scrollIntoView({block:'start'}); t.classList.add('flash'); }, 90);
+    }
+    if (tool === 'mock') mockEnter(page);
+    if (tool === 'formulas') deckEnter(page);
+    if (tool === 'progress') progressEnter(page);
   } else {
     home.style.display='block';
     home.classList.remove('enter');
     void home.offsetWidth;
     home.classList.add('enter');
     window.scrollTo(0,0);
+    paintHome();
   }
 }
 /* Google Analytics 4 (G-G2G7FHYKV0) is loaded once by the Google Tag Manager
@@ -5773,7 +6077,6 @@ function trackView(){
   });
 }
 window.addEventListener('hashchange', function(){ show(); trackView(); });
-show();
 
 /* cursor glow on the home screen */
 const homeEl = document.getElementById('home');
@@ -5832,10 +6135,718 @@ window.addEventListener('afterprint', ()=>{
     d._wasOpen = undefined;
   });
 });
+/* =====================================================================
+   Study tools: saved progress, keyboard flow, practice test, weak-topic
+   drill, formula cards, progress panel, share card, light theme, why-lines.
+   Everything is kept in localStorage; nothing is sent anywhere.
+   ===================================================================== */
+var DATA = JSON.parse(document.getElementById('site-data').textContent);
+var EXPL = DATA.expl || {};
+var PDF_URL = 'https://drive.google.com/file/d/1TzUup2zFMrTLTt87kQVqq6yKfIyuokWG/view?usp=sharing';
+var STORE_KEY = 'ma:v1';
+
+function escH(s){
+  return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+  });
+}
+function chTitle(n){
+  var c = chapters.find(function(x){ return x.n === Number(n); });
+  return c ? c.title : ('Chapter ' + n);
+}
+
+/* ---------- saved progress ---------- */
+var store = {
+  d: {answers:{}, cards:{}, mocks:[], theme:null, last:null},
+  load: function(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') {
+          this.d = Object.assign(this.d, o);
+          if (!this.d.answers || typeof this.d.answers !== 'object') this.d.answers = {};
+          if (!this.d.cards || typeof this.d.cards !== 'object') this.d.cards = {};
+          if (!Array.isArray(this.d.mocks)) this.d.mocks = [];
+        }
+      }
+    } catch(e) {}
+    return this.d;
+  },
+  save: function(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(this.d)); } catch(e) {}
+  },
+  get: function(ch, num){ return this.d.answers[ch + ':' + num] || null; },
+  put: function(ch, num, rec){
+    this.d.answers[ch + ':' + num] = rec;
+    this.d.last = {ch: Number(ch), num: Number(num)};
+    this.save();
+  },
+  chapter: function(n, total){
+    var c = chapters.find(function(x){ return x.n === n; });
+    var answered = 0, correct = 0;
+    if (c) c.items.forEach(function(q){
+      var r = store.get(n, q.num);
+      if (r) { answered++; if (r.ok) correct++; }
+    });
+    return {answered: answered, correct: correct, total: total || (c ? c.items.length : 0)};
+  },
+  totals: function(){
+    var answered = 0, correct = 0, touched = 0, total = 0;
+    chapters.forEach(function(c){
+      var a = 0;
+      total += c.items.length;
+      c.items.forEach(function(q){
+        var r = store.get(c.n, q.num);
+        if (r) { a++; answered++; if (r.ok) correct++; }
+      });
+      if (a) touched++;
+    });
+    return {answered: answered, correct: correct, touched: touched, total: total,
+            mocks: this.d.mocks.length, accuracy: answered ? Math.round(correct / answered * 100) : 0};
+  }
+};
+store.load();
+
+/* ---------- restore answered state when a chapter is built ---------- */
+function restoreAnswers(sec){
+  var m = /^ch(\d+)$/.exec(sec.id || '');
+  if (!m) return;
+  var ch = Number(m[1]);
+  sec.querySelectorAll('.q[data-num]').forEach(function(q){
+    var rec = store.get(ch, q.getAttribute('data-num'));
+    if (!rec) return;
+    var ans = (q.getAttribute('data-ans') || '').split('');
+    var group = q.querySelector('.opt-row[data-k]') ? '.opt-row' : '.opt';
+    (rec.pick || '').split('').forEach(function(k){
+      var o = q.querySelector(group + '[data-k="' + k + '"]');
+      if (!o || o.classList.contains('done')) return;
+      o.classList.add('done');
+      o.classList.add(ans.indexOf(k) !== -1 ? 'is-correct' : 'is-wrong');
+    });
+    if (rec.ok) {
+      q.classList.add('solved');
+      showWhy(q);
+    } else if (rec.pick) {
+      addReveal(q);
+    }
+    var inp = q.querySelector('.num-input');
+    if (inp && rec.val != null) {
+      inp.value = rec.val;
+      if (rec.ok) {
+        inp.classList.add('is-correct');
+        var h = q.querySelector('.num-hint');
+        if (h) { h.className = 'num-hint ok'; h.textContent = '✓ Correct! Well done.'; }
+      }
+    }
+  });
+  paintBar(sec);
+}
+
+function paintBar(sec){
+  if (!sec) return;
+  var m = /^ch(\d+)$/.exec(sec.id || '');
+  if (!m) return;
+  var n = Number(m[1]);
+  var st = store.chapter(n);
+  var meta = sec.querySelector('.bar .meta');
+  if (meta) meta.textContent = 'Chapter ' + n + '/' + chapters.length + ' · ' + st.answered + '/' + st.total + ' done';
+}
+
+function recordFrom(q){
+  if (!q) return;
+  var ch = q.getAttribute('data-ch'), num = q.getAttribute('data-num');
+  if (!ch || !num) return;
+  var group = q.querySelector('.opt-row[data-k]') ? '.opt-row' : '.opt';
+  var picked = Array.prototype.map.call(q.querySelectorAll(group + '.done'), function(o){
+    return o.getAttribute('data-k');
+  });
+  if (!picked.length) return;
+  store.put(ch, num, {pick: picked.join(''), ok: q.classList.contains('solved')});
+  paintBar(q.closest('.page'));
+  paintCards();
+  if (q.classList.contains('solved')) showWhy(q);
+}
+
+/* picks made through the normal chapter UI are read back from the DOM, so the
+   existing scoring code stays the single source of truth */
+document.addEventListener('click', function(e){
+  var o = e.target.closest && e.target.closest('.q.pick .opt, .q.pick .opt-row');
+  if (o) setTimeout(function(){ recordFrom(o.closest('.q')); }, 0);
+});
+document.addEventListener('keydown', function(e){
+  var inp = e.target.closest && e.target.closest('.num-input');
+  if (!inp || e.key !== 'Enter') return;
+  setTimeout(function(){
+    var q = inp.closest('.q');
+    if (!q) return;
+    var ok = inp.classList.contains('is-correct');
+    store.put(q.getAttribute('data-ch'), q.getAttribute('data-num'), {pick:'', val: inp.value, ok: ok});
+    paintBar(q.closest('.page'));
+    paintCards();
+    if (ok) showWhy(q);
+  }, 0);
+});
+
+/* ---------- why lines ---------- */
+function showWhy(q){
+  if (!q || q.querySelector('.q-why')) return;
+  var e = EXPL[q.getAttribute('data-ch') + ':' + q.getAttribute('data-num')];
+  if (!e) return;
+  var box = document.createElement('div');
+  box.className = 'q-why';
+  box.innerHTML = '<b>Why:</b> ' + e.text;
+  (q.querySelector('.q-body') || q).appendChild(box);
+}
+document.addEventListener('click', function(e){
+  var btn = e.target.closest && e.target.closest('.q-reveal');
+  if (!btn) return;
+  var q = btn.closest('.q');
+  if (q) setTimeout(function(){ showWhy(q); }, 0);
+});
+
+/* ---------- home: continue strip + card rings ---------- */
+function paintCards(){
+  document.querySelectorAll('.grid .card').forEach(function(a){
+    var m = /^#ch(\d+)$/.exec(a.getAttribute('href') || '');
+    if (!m) return;
+    var n = Number(m[1]);
+    var st = store.chapter(n);
+    var p = a.querySelector('.card-prog');
+    if (!p) { p = document.createElement('div'); p.className = 'card-prog'; a.appendChild(p); }
+    p.style.setProperty('--p', st.total ? Math.round(st.answered / st.total * 100) : 0);
+    p.classList.toggle('full', st.answered >= st.total && st.total > 0);
+    p.innerHTML = '<span class="ring"></span>' +
+      (st.answered ? st.answered + '/' + st.total + ' answered' : st.total + ' questions');
+  });
+}
+function paintHome(){
+  paintCards();
+  var cont = document.getElementById('cont');
+  if (!cont) return;
+  var last = store.d.last;
+  if (!last) { cont.classList.remove('on'); return; }
+  var link = cont.querySelector('a');
+  var txt = cont.querySelector('.cont-txt');
+  var rec = store.get(last.ch, last.num);
+  if (!rec) { cont.classList.remove('on'); return; }
+  cont.classList.add('on');
+  link.setAttribute('href', '#ch' + last.ch + 'q' + last.num);
+  txt.innerHTML = 'Continue <b>Chapter ' + last.ch + ' · Q' + last.num + '</b> · ' + escH(chTitle(last.ch));
+}
+
+/* ---------- keyboard flow ---------- */
+function currentQuestion(sec){
+  var qs = Array.prototype.slice.call(sec.querySelectorAll('.q'));
+  var best = null, dist = 1e9;
+  qs.forEach(function(q){
+    var r = q.getBoundingClientRect();
+    if (r.bottom < 90 || r.top > window.innerHeight) return;
+    var d = Math.abs(r.top - 96);
+    if (d < dist) { dist = d; best = q; }
+  });
+  return best || qs[0] || null;
+}
+document.addEventListener('keydown', function(e){
+  var t = e.target;
+  if (!t || t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  var sec = document.querySelector('.page.active');
+  if (!sec || !/^ch\d+$/.test(sec.id || '')) return;
+  var k = e.key;
+  if (k === 'Escape') {
+    var open = sec.querySelector('details.key[open]');
+    if (open) { open.open = false; e.preventDefault(); }
+    return;
+  }
+  var q = currentQuestion(sec);
+  if (!q) return;
+  if (/^[1-4]$/.test(k)) {
+    var letter = 'ABCD'[Number(k) - 1];
+    var opt = q.querySelector('.opt[data-k="' + letter + '"]');
+    if (opt && !opt.classList.contains('done')) { e.preventDefault(); pickOption(opt); }
+    return;
+  }
+  var low = k.toLowerCase();
+  if (low === 'r') {
+    var btn = q.querySelector('.q-reveal');
+    if (btn && !btn.disabled) { e.preventDefault(); revealAnswer(q); showWhy(q); }
+    return;
+  }
+  if (low === 'j' || low === 'k') {
+    var qs = Array.prototype.slice.call(sec.querySelectorAll('.q'));
+    var i = qs.indexOf(q) + (low === 'j' ? 1 : -1);
+    if (i >= 0 && i < qs.length) {
+      e.preventDefault();
+      qs[i].scrollIntoView({block:'start'});
+      qs[i].classList.add('flash');
+      setTimeout(function(){ qs[i].classList.remove('flash'); }, 1900);
+    }
+  }
+});
+
+/* ---------- theme ---------- */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  document.querySelectorAll('.js-theme').forEach(function(btn){
+    btn.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+  });
+}
+function toggleTheme(){
+  var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+  store.d.theme = next;
+  store.save();
+}
+document.addEventListener('click', function(e){
+  if (e.target.closest && e.target.closest('.js-theme')) toggleTheme();
+});
+function initTheme(){
+  applyTheme(store.d.theme === 'light' ? 'light' : 'dark');
+}
+
+/* ---------- tool pages ---------- */
+var tools = {};
+function toolEl(kind){
+  if (tools[kind]) return tools[kind];
+  var head = {
+    mock: ['Practice test', 'Pick the chapters, set the clock, and answer without the keys showing. Scored when you submit.'],
+    formulas: ['Formula cards', 'Flip each card, then say whether you knew it. "Again" brings it back later in the deck.'],
+    progress: ['My progress', 'Saved in this browser only — nothing leaves your device.']
+  }[kind];
+  var sec = document.createElement('section');
+  sec.className = 'page view toolpage';
+  sec.id = kind;
+  sec.innerHTML = '<div class="tool-top"><a class="back" href="#home" style="display:inline-flex;align-items:center;gap:7px;'
+    + 'font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a93">'
+    + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'
+    + '<path d="M15 18l-6-6 6-6"/></svg>All chapters</a>'
+    + '<button class="theme-mini js-theme" type="button" aria-label="Toggle theme">'
+    + '<svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">'
+    + '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>'
+    + '<svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+    + '<path d="M20 13.4A8.2 8.2 0 1 1 10.6 4a6.6 6.6 0 0 0 9.4 9.4z"/></svg></button></div>'
+    + '<h1>' + head[0] + '</h1><p class="sub">' + head[1] + '</p><div class="mk-body"></div>';
+  root.appendChild(sec);
+  tools[kind] = sec;
+  if (kind === 'mock') initMock(sec);
+  if (kind === 'formulas') initDeck(sec);
+  if (kind === 'progress') initProgress(sec);
+  return sec;
+}
+
+/* ---------- practice test ---------- */
+var pendingDrill = null;
+function initMock(sec){
+  sec._body = sec.querySelector('.mk-body');
+  sec._running = false;
+}
+function mockEnter(sec){
+  if (pendingDrill) {
+    var d = pendingDrill; pendingDrill = null;
+    startMock(sec, {chapters: d, count: 20, mins: 25});
+    return;
+  }
+  if (!sec._running) renderMockSetup(sec);
+}
+function renderMockSetup(sec){
+  var opts = chapters.map(function(c){
+    return '<option value="' + c.n + '">' + c.n + '. ' + escH(c.title) + '</option>';
+  }).join('');
+  sec._body.innerHTML =
+    '<div class="mk-setup">'
+    + '<label>From chapter<select class="mk-from">' + opts + '</select></label>'
+    + '<label>To chapter<select class="mk-to">' + opts + '</select></label>'
+    + '<label>Questions<select class="mk-n"><option>10</option><option selected>20</option><option>30</option><option>40</option></select></label>'
+    + '<label>Time<select class="mk-t"><option value="10">10 min</option><option value="20">20 min</option><option value="30" selected>30 min</option><option value="45">45 min</option></select></label>'
+    + '</div>'
+    + '<div class="mk-actions"><button class="btn-red mk-start" type="button">Start test</button>'
+    + '<button class="btn-ghost2 mk-weak" type="button">Drill my weak chapters</button></div>'
+    + '<p class="mk-sub">Answers stay hidden until you submit. The weak drill takes your three lowest-accuracy chapters.</p>';
+  sec._body.querySelector('.mk-to').value = String(chapters.length);
+  sec._body.querySelector('.mk-start').onclick = function(){
+    var a = Number(sec._body.querySelector('.mk-from').value);
+    var b = Number(sec._body.querySelector('.mk-to').value);
+    if (a > b) { var t = a; a = b; b = t; }
+    startMock(sec, {from: a, to: b,
+      count: Number(sec._body.querySelector('.mk-n').value),
+      mins: Number(sec._body.querySelector('.mk-t').value)});
+  };
+  sec._body.querySelector('.mk-weak').onclick = function(){
+    var w = weakList().slice(0, 3).map(function(x){ return x.ch.n; });
+    if (!w.length) { startMock(sec, {from: 1, to: chapters.length, count: 20, mins: 30}); return; }
+    startMock(sec, {chapters: w, count: 20, mins: 25});
+  };
+}
+function shuffle(a){
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function mqHtml(ch, q, i){
+  return '<article class="q fade in mkq" data-ch="' + ch + '" data-num="' + q.num + '" data-mi="' + i + '" data-ans="' + (q.ans || '') + '">'
+    + '<div class="q-head"><span class="q-no">' + (i + 1) + '</span>'
+    + (q.title ? '<h2 class="q-title">' + q.title + '</h2>' : '') + '</div>'
+    + '<div class="q-body">' + q.body + '</div>'
+    + '<div class="q-meta">Chapter ' + ch + ' · PDF page ' + q.page + '</div></article>';
+}
+function startMock(sec, conf){
+  var pool = [];
+  chapters.forEach(function(c){
+    if (conf.chapters) {
+      if (conf.chapters.indexOf(c.n) === -1) return;
+    } else if (c.n < conf.from || c.n > conf.to) return;
+    c.items.forEach(function(q){
+      if (q.body.indexOf('class="opt') === -1) return;
+      if (q.body.indexOf('tf-table') !== -1) return;
+      if (!q.ans) return;
+      pool.push({ch: c.n, q: q});
+    });
+  });
+  shuffle(pool);
+  var list = pool.slice(0, Math.min(conf.count, pool.length));
+  if (!list.length) return;
+  sec._running = true;
+  sec._list = list;
+  sec._left = conf.mins * 60;
+  sec._body.innerHTML =
+    '<div class="mk-bar"><span>Time left <b class="mk-clock">--:--</b></span>'
+    + '<span class="mk-count">0 / ' + list.length + ' answered</span>'
+    + '<button class="btn-ghost2 mk-submit" type="button">Submit</button></div>'
+    + '<div class="mk-qs">' + list.map(function(x, i){ return mqHtml(x.ch, x.q, i); }).join('') + '</div>';
+  var qs = sec._body.querySelector('.mk-qs');
+  qs.addEventListener('click', function(e){
+    var o = e.target.closest && e.target.closest('.opt');
+    if (!o || !sec._running) return;
+    var q = o.closest('.q');
+    var ans = (q.getAttribute('data-ans') || '').split('');
+    if (ans.length > 1) o.classList.toggle('sel');
+    else {
+      Array.prototype.forEach.call(q.querySelectorAll('.opt'), function(x){ x.classList.remove('sel'); });
+      o.classList.add('sel');
+    }
+    var done = Array.prototype.filter.call(sec._body.querySelectorAll('.q'), function(qq){
+      return qq.querySelector('.opt.sel');
+    }).length;
+    sec._body.querySelector('.mk-count').textContent = done + ' / ' + list.length + ' answered';
+  });
+  sec._body.querySelector('.mk-submit').onclick = function(){ submitMock(sec); };
+  clearInterval(sec._clock);
+  paintClock(sec);
+  sec._clock = setInterval(function(){
+    if (!document.body.contains(sec) || !sec._running) { clearInterval(sec._clock); return; }
+    sec._left--;
+    if (sec._left <= 0) { clearInterval(sec._clock); submitMock(sec); return; }
+    paintClock(sec);
+  }, 1000);
+}
+function paintClock(sec){
+  var el = sec._body.querySelector('.mk-clock');
+  if (!el) return;
+  var m = Math.max(0, Math.floor(sec._left / 60));
+  var s = Math.max(0, sec._left % 60);
+  el.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  el.classList.toggle('warn', sec._left < 60);
+}
+function submitMock(sec){
+  if (!sec._running) return;
+  sec._running = false;
+  clearInterval(sec._clock);
+  var by = new Map(), score = 0, missed = [];
+  sec._list.forEach(function(x, i){
+    var el = sec._body.querySelector('.q[data-mi="' + i + '"]');
+    var ans = (x.q.ans || '').split('');
+    var picked = el ? Array.prototype.map.call(el.querySelectorAll('.opt.sel'), function(o){ return o.getAttribute('data-k'); }) : [];
+    var ok = picked.length === ans.length && picked.every(function(k){ return ans.indexOf(k) !== -1; });
+    if (ok) score++; else missed.push({ch: x.ch, num: x.q.num});
+    var r = by.get(x.ch) || {total: 0, correct: 0};
+    r.total++; if (ok) r.correct++;
+    by.set(x.ch, r);
+  });
+  var total = sec._list.length;
+  var pct = Math.round(score / total * 100);
+  store.d.mocks.push({t: Date.now(), score: score, total: total,
+    by: Array.from(by, function(e){ return {ch: e[0], correct: e[1].correct, total: e[1].total}; })});
+  if (store.d.mocks.length > 20) store.d.mocks = store.d.mocks.slice(-20);
+  store.save();
+  var rows = Array.from(by).sort(function(a, b){ return a[0] - b[0]; }).map(function(e){
+    return '<tr><td>' + e[0] + '. ' + escH(chTitle(e[0])) + '</td><td>' + e[1].correct + '/' + e[1].total + '</td></tr>';
+  }).join('');
+  sec._body.innerHTML =
+    '<div class="mk-result"><div class="mk-score">' + pct + '% <span>' + score + ' of ' + total + ' correct</span></div>'
+    + '<p class="mk-sub">' + new Date().toLocaleString() + '</p>'
+    + (rows ? '<table class="mk-table"><tr><th>Chapter</th><th>Correct</th></tr>' + rows + '</table>' : '')
+    + (missed.length ? '<p class="mk-sub" style="margin-top:16px">Worth another look</p><div class="missed">'
+        + missed.map(function(m){ return '<a href="#ch' + m.ch + 'q' + m.num + '">Ch ' + m.ch + ' · Q' + m.num + '</a>'; }).join('')
+        + '</div>' : '<p class="mk-sub" style="margin-top:16px">Clean sheet — every question right.</p>')
+    + '</div>'
+    + '<div class="mk-actions"><button class="btn-red mk-again" type="button">Another test</button>'
+    + '<button class="btn-ghost2 mk-share" type="button">Share result</button>'
+    + '<a class="btn-ghost2" href="#progress">My progress</a></div>';
+  sec._body.querySelector('.mk-again').onclick = function(){ renderMockSetup(sec); };
+  sec._body.querySelector('.mk-share').onclick = function(){
+    shareCard({pct: pct, line: score + ' of ' + total + ' correct', sub: 'Practice test · ' + new Date().toLocaleDateString()}, this);
+  };
+}
+
+/* ---------- weak topics ---------- */
+function weakList(){
+  var out = [];
+  chapters.forEach(function(c){
+    var st = store.chapter(c.n);
+    if (st.answered < 3) return;
+    out.push({ch: c, answered: st.answered, correct: st.correct, rate: st.correct / st.answered});
+  });
+  out.sort(function(a, b){ return a.rate - b.rate; });
+  return out;
+}
+
+/* ---------- formula cards ---------- */
+var DECKS = [
+  {id:'hl', topic:'Cost behaviour', front:'High–low method', formula:'VC per unit = (highest cost − lowest cost) ÷ (highest activity − lowest activity)', note:'Then fixed cost = total cost at either point − (VC per unit × activity at that point).'},
+  {id:'eoq', topic:'Inventory', front:'Economic order quantity', formula:'EOQ = √(2 × Co × D ÷ Ch)', note:'Co = cost per order, D = annual demand, Ch = holding cost per unit per year. Order at EOQ to minimise ordering + holding cost.'},
+  {id:'hold', topic:'Inventory', front:'Total annual holding cost', formula:'Average inventory × holding cost per unit', note:'Average inventory = order quantity ÷ 2 (no safety stock).'},
+  {id:'oar', topic:'Overheads', front:'Overhead absorption rate', formula:'Budgeted overhead ÷ budgeted activity', note:'Activity can be labour hours, machine hours or units — use the same base as the actual activity when absorbing.'},
+  {id:'abs', topic:'Overheads', front:'Over / under absorption', formula:'Overhead absorbed − overhead actually incurred', note:'Absorbed = actual activity × OAR. Positive = over-absorbed, negative = under-absorbed.'},
+  {id:'diff', topic:'Absorption vs marginal', front:'Profit difference', formula:'Change in inventory units × fixed overhead per unit', note:'Absorption profit is higher than marginal profit when inventory rises, lower when inventory falls.'},
+  {id:'cm', topic:'CVP', front:'Contribution per unit', formula:'Selling price − variable cost per unit', note:'Contribution covers fixed costs first; whatever is left is profit.'},
+  {id:'cs', topic:'CVP', front:'Contribution to sales (C/S) ratio', formula:'Contribution ÷ sales revenue × 100%', note:'Also (selling price − variable cost) ÷ selling price for a single product.'},
+  {id:'bep', topic:'CVP', front:'Break-even point', formula:'Fixed costs ÷ contribution per unit (units)  ·  Fixed costs ÷ C/S ratio (revenue)', note:'At break-even, total contribution exactly equals fixed costs.'},
+  {id:'tgt', topic:'CVP', front:'Units for a target profit', formula:'(Fixed costs + target profit) ÷ contribution per unit', note:'Target profit is profit, not contribution — add fixed costs back first.'},
+  {id:'mos', topic:'CVP', front:'Margin of safety', formula:'(Budgeted sales − break-even sales) ÷ budgeted sales × 100%', note:'The fall in sales the business can absorb before making a loss.'},
+  {id:'mpv', topic:'Variances', front:'Material price variance', formula:'(Standard price − actual price) × actual quantity purchased', note:'Favourable when the actual price is below standard.'},
+  {id:'muv', topic:'Variances', front:'Material usage variance', formula:'(Standard quantity for actual output − actual quantity used) × standard price', note:'Isolates waste and efficiency at standard prices.'},
+  {id:'lrv', topic:'Variances', front:'Labour rate variance', formula:'(Standard rate − actual rate) × actual hours paid', note:'Favourable when the actual rate is below standard.'},
+  {id:'lev', topic:'Variances', front:'Labour efficiency variance', formula:'(Standard hours for actual output − actual hours worked) × standard rate', note:'Uses hours worked, not hours paid, so idle time is separated out.'},
+  {id:'idle', topic:'Labour', front:'Idle time ratio', formula:'Idle hours ÷ total hours paid × 100%', note:'Idle time is a fixed-cost overhead, not a direct labour cost.'},
+  {id:'pay', topic:'Investment', front:'Payback period', formula:'Years before full recovery + (unrecovered cost ÷ cash flow in the recovery year)', note:'Uses cash flows, ignores the time value of money.'},
+  {id:'npv', topic:'Investment', front:'Net present value', formula:'Σ (cash flow × discount factor) − initial investment', note:'Accept when NPV is positive; the discount rate is the cost of capital.'},
+  {id:'arr', topic:'Investment', front:'Accounting rate of return', formula:'Average annual profit ÷ average investment × 100%', note:'Average investment is usually (initial cost + scrap value) ÷ 2.'},
+  {id:'idx', topic:'Index numbers', front:'Index number', formula:'(Current year value ÷ base year value) × 100', note:'A value of 112 means a 12% rise on the base year.'},
+  {id:'os', topic:'Overheads', front:'Overhead per unit (OAR basis)', formula:'Total absorbed overhead ÷ units produced', note:'Use when the OAR is per unit; with machine hours, absorbed = hours × rate.'},
+  {id:'proc', topic:'Process costing', front:'Value of normal loss', formula:'Normal loss units × scrap value per unit', note:'Normal loss is not shared by good output; abnormal loss/gain is valued at full cost per unit.'},
+  {id:'equiv', topic:'Process costing', front:'Cost per equivalent unit', formula:'Total process cost ÷ equivalent units', note:'Equivalent units weight partly finished output by its percentage completion.'},
+  {id:'rel', topic:'Decision making', front:'Relevant cost', formula:'Future, incremental cash flow that differs between alternatives', note:'Ignore sunk costs, committed costs and non-cash items such as depreciation.'},
+  {id:'tcb', topic:'Cost behaviour', front:'Total cost (semi-variable)', formula:'y = a + bx', note:'a = fixed cost, b = variable cost per unit, x = activity level in units or hours.'},
+  {id:'sl', topic:'Depreciation', front:'Straight-line depreciation', formula:'(Cost − residual value) ÷ useful life', note:'The same charge every year, so the carrying value falls in a straight line to the residual value.'},
+  {id:'rb', topic:'Depreciation', front:'Reducing balance depreciation', formula:'Carrying value at the start of the year × rate', note:'The charge falls each year because it is applied to a shrinking balance.'},
+  {id:'mup', topic:'Pricing', front:'Mark-up and margin', formula:'Mark-up = profit ÷ cost  ·  Margin = profit ÷ selling price', note:'A 25% mark-up on $80 gives a $100 price; the margin on that sale is 20%, not 25%.'},
+  {id:'rol', topic:'Inventory', front:'Reorder level', formula:'Maximum usage × maximum lead time', note:'Reorder early enough that stock cannot run out even at peak demand and the slowest delivery.'},
+  {id:'freeinv', topic:'Inventory', front:'Free inventory', formula:'Inventory on hand + on order − allocated to customers', note:'What is really available to promise; compare it with the reorder level.'},
+  {id:'limf', topic:'Decision making', front:'Contribution per unit of limiting factor', formula:'Contribution per unit ÷ scarce resource per unit', note:'Rank products by this, not by contribution per unit, when a resource is limited.'},
+  {id:'shut', topic:'Decision making', front:'Shutdown decision', formula:'Contribution lost vs avoidable fixed costs saved', note:'Keep a product or division while its contribution covers the fixed costs that disappear if it closes.'},
+  {id:'foexp', topic:'Variances', front:'Fixed overhead expenditure variance', formula:'Budgeted fixed overhead − actual fixed overhead', note:'A spending variance only: output does not enter the calculation.'},
+  {id:'fovol', topic:'Variances', front:'Fixed overhead volume variance', formula:'(Actual production − budgeted production) × standard fixed overhead per unit', note:'Favourable when output beats budget; it splits into capacity and efficiency variances.'},
+  {id:'spv', topic:'Variances', front:'Sales price variance', formula:'(Actual price − standard price) × actual units sold', note:'Favourable when the actual selling price is above standard.'},
+  {id:'svv', topic:'Variances', front:'Sales volume contribution variance', formula:'(Actual volume − budgeted volume) × standard contribution per unit', note:'Values the volume difference at standard contribution, not at sales revenue.'},
+  {id:'voeff', topic:'Variances', front:'Variable overhead efficiency variance', formula:'(Standard hours for actual output − actual hours) × standard variable overhead rate', note:'The same hours difference as the labour efficiency variance, valued at the overhead rate.'},
+  {id:'lto', topic:'Labour', front:'Labour turnover rate', formula:'Number of leavers ÷ average number of employees × 100%', note:'Average employees = (opening + closing employees) ÷ 2.'},
+  {id:'pv', topic:'Investment', front:'Present value of a cash flow', formula:'Cash flow ÷ (1 + r)^n', note:'The discount factor for year n at rate r; discount tables give it rounded to three decimals.'},
+  {id:'lasp', topic:'Index numbers', front:'Laspeyre price index', formula:'Σ(current price × base quantity) ÷ Σ(base price × base quantity) × 100', note:'Base-year quantities with current prices. Paasche uses current-year quantities instead.'},
+  {id:'cma', topic:'Time series', front:'Centred moving average (4 quarters)', formula:'(Q1/2 + Q2 + Q3 + Q4 + Q5/2) ÷ 4', note:'Halving the first and last figures centres the average on the middle quarter.'},
+  {id:'abn', topic:'Process costing', front:'Abnormal loss or gain', formula:'(Actual loss − normal loss) × cost per unit', note:'Normal loss carries only scrap value; abnormal loss is at full cost, and an abnormal gain is credited at full cost.'},
+  {id:'absref', topic:'Spreadsheets', front:'Absolute cell reference', formula:'$B$5 locks the column and the row when the formula is copied', note:'$B5 locks the column only, B$5 locks the row only, B5 moves with both.'}
+];
+function initDeck(sec){
+  sec._body = sec.querySelector('.mk-body');
+  sec._started = false;
+}
+function deckEnter(sec){
+  if (!sec._started) startDeck(sec);
+}
+function startDeck(sec){
+  sec._started = true;
+  sec._queue = shuffle(DECKS.slice());
+  sec._done = 0;
+  renderCard(sec);
+}
+function renderCard(sec){
+  var body = sec._body;
+  if (!sec._queue.length) {
+    body.innerHTML = '<div class="mk-result"><div class="mk-score">Deck cleared <span>' + sec._done + ' cards</span></div>'
+      + '<p class="mk-sub">Any card you mark "Again" comes back later in the deck.</p></div>'
+      + '<div class="mk-actions"><button class="btn-red deck-restart" type="button">Shuffle again</button>'
+      + '<a class="btn-ghost2" href="#progress">My progress</a></div>';
+    body.querySelector('.deck-restart').onclick = function(){ startDeck(sec); };
+    return;
+  }
+  var c = sec._queue[0];
+  body.innerHTML = '<div class="deck"><div class="fcard" tabindex="0" role="button" aria-label="Flip card">'
+    + '<div class="fcard-in">'
+    + '<div class="fcard-face fcard-front"><div><b>' + c.front + '</b><small>' + c.topic + ' · tap to flip</small></div></div>'
+    + '<div class="fcard-face fcard-back"><div><em>' + c.formula + '</em><span>' + c.note + '</span></div></div>'
+    + '</div></div>'
+    + '<div class="card-actions"><button class="btn-ghost2 deck-again" type="button">Again</button>'
+    + '<button class="btn-red deck-known" type="button">Got it</button></div>'
+    + '<div class="card-meta"><span>' + (sec._done + 1) + ' / ' + (sec._done + sec._queue.length) + '</span>'
+    + '<span>' + Object.keys(store.d.cards).length + ' known</span></div></div>';
+  var card = body.querySelector('.fcard');
+  function flip(){ card.classList.toggle('flip'); }
+  card.onclick = flip;
+  card.onkeydown = function(e){ if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } };
+  body.querySelector('.deck-again').onclick = function(){
+    sec._queue.push(sec._queue.shift());
+    renderCard(sec);
+  };
+  body.querySelector('.deck-known').onclick = function(){
+    var gone = sec._queue.shift();
+    store.d.cards[gone.id] = 1;
+    store.save();
+    sec._done++;
+    renderCard(sec);
+  };
+}
+
+/* ---------- progress panel ---------- */
+function initProgress(sec){ sec._body = sec.querySelector('.mk-body'); }
+function progressEnter(sec){ renderProgress(sec); }
+function renderProgress(sec){
+  var t = store.totals();
+  var weak = weakList();
+  var rows = chapters.map(function(c){
+    var st = store.chapter(c.n);
+    var pct = st.total ? Math.round(st.answered / st.total * 100) : 0;
+    return '<tr><td>' + c.n + '. ' + escH(c.title) + '</td><td style="width:38%"><div class="pbar"><i style="width:' + pct + '%"></i></div></td>'
+      + '<td>' + st.answered + '/' + st.total + '</td><td>' + (st.answered ? Math.round(st.correct / st.answered * 100) + '%' : '—') + '</td></tr>';
+  }).join('');
+  var mocks = store.d.mocks.slice(-5).reverse().map(function(m){
+    return '<tr><td>' + new Date(m.t).toLocaleDateString() + '</td><td>' + m.score + '/' + m.total + '</td><td>' + Math.round(m.score / m.total * 100) + '%</td></tr>';
+  }).join('');
+  sec._body.innerHTML =
+    '<div class="stat-row">'
+    + '<div class="stat-box"><b>' + t.answered + '</b><span>Answered</span></div>'
+    + '<div class="stat-box"><b>' + t.accuracy + '%</b><span>Accuracy</span></div>'
+    + '<div class="stat-box"><b>' + t.touched + '/' + chapters.length + '</b><span>Chapters started</span></div>'
+    + '<div class="stat-box"><b>' + t.mocks + '</b><span>Tests taken</span></div></div>'
+    + '<div class="mk-result"><div class="mk-score" style="font-size:22px">Weak topics</div>'
+    + (weak.length ? '<p class="mk-sub">Lowest accuracy first, out of the chapters you have tried.</p>'
+        + '<table class="mk-table"><tr><th>Chapter</th><th>Score</th></tr>'
+        + weak.slice(0, 5).map(function(w){
+            return '<tr><td>' + w.ch.n + '. ' + escH(w.ch.title) + '</td><td>' + Math.round(w.rate * 100) + '% <span style="color:#8a8a93">(' + w.correct + '/' + w.answered + ')</span></td></tr>';
+          }).join('') + '</table>'
+        + '<div class="mk-actions"><button class="btn-red drill" type="button">Drill my weakest 3</button></div>'
+      : '<p class="mk-sub">Answer a few questions in any chapter and your weakest topics will show up here.</p>')
+    + '</div>'
+    + '<div class="mk-result"><div class="mk-score" style="font-size:22px">By chapter</div>'
+    + '<table class="mk-table"><tr><th>Chapter</th><th></th><th>Done</th><th>Score</th></tr>' + rows + '</table></div>'
+    + (mocks ? '<div class="mk-result"><div class="mk-score" style="font-size:22px">Recent tests</div>'
+        + '<table class="mk-table"><tr><th>Date</th><th>Score</th><th>%</th></tr>' + mocks + '</table></div>' : '')
+    + '<div class="mk-actions"><button class="btn-red share" type="button">Share my stats</button>'
+    + '<button class="btn-ghost2 reset" type="button">Reset progress</button></div>';
+  var drill = sec._body.querySelector('.drill');
+  if (drill) drill.onclick = function(){
+    pendingDrill = weak.slice(0, 3).map(function(w){ return w.ch.n; });
+    location.hash = '#mock';
+  };
+  sec._body.querySelector('.share').onclick = function(){
+    shareCard({pct: t.accuracy, line: t.correct + ' of ' + t.answered + ' answered correctly',
+      sub: t.touched + ' of ' + chapters.length + ' chapters started'}, this);
+  };
+  sec._body.querySelector('.reset').onclick = function(){
+    if (!confirm('Clear every saved answer, test result and theme on this device?')) return;
+    store.d.answers = {}; store.d.mocks = []; store.d.cards = {}; store.d.last = null;
+    store.save();
+    renderProgress(sec);
+    paintCards();
+    paintHome();
+  };
+}
+
+/* ---------- share card ---------- */
+function shareCard(data, btn){
+  var c = document.createElement('canvas');
+  c.width = 1200; c.height = 1200;
+  var g = c.getContext('2d');
+  var bg = g.createLinearGradient(0, 0, 1200, 1200);
+  bg.addColorStop(0, '#08080a'); bg.addColorStop(.55, '#140508'); bg.addColorStop(1, '#08080a');
+  g.fillStyle = bg; g.fillRect(0, 0, 1200, 1200);
+  var glow = g.createRadialGradient(960, 120, 40, 960, 120, 760);
+  glow.addColorStop(0, 'rgba(255,51,71,.30)'); glow.addColorStop(1, 'rgba(255,51,71,0)');
+  g.fillStyle = glow; g.fillRect(0, 0, 1200, 1200);
+  g.fillStyle = '#ff3347';
+  g.beginPath(); g.arc(96, 100, 9, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#9a9aa3';
+  g.font = '500 22px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('ACCA MA · STUDYHUB', 124, 108);
+  g.fillStyle = 'rgba(255,255,255,.14)';
+  g.fillRect(96, 152, 1008, 1);
+  g.fillStyle = '#ffffff';
+  g.font = '700 210px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText(data.pct + '%', 88, 500);
+  g.fillStyle = '#e6e6ec';
+  g.font = '500 34px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText(data.line, 96, 590);
+  g.fillStyle = '#8a8a93';
+  g.font = '500 26px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText(data.sub, 96, 640);
+  g.fillStyle = 'rgba(255,255,255,.14)';
+  g.fillRect(96, 1000, 1008, 1);
+  g.fillStyle = '#ffffff';
+  g.font = '700 54px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('MEOW', 96, 1090);
+  g.fillStyle = '#ff8e9a';
+  g.font = '500 22px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.textAlign = 'right';
+  g.fillText('accameow.vercel.app', 1104, 1086);
+  g.textAlign = 'left';
+  var a = document.createElement('a');
+  a.download = 'acca-ma-' + data.pct + 'pc.png';
+  a.href = c.toDataURL('image/png');
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  var summary = 'ACCA MA Studyhub — ' + data.pct + '% · ' + data.line + ' · ' + data.sub + ' · accameow.vercel.app';
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(summary).catch(function(){});
+  if (btn) {
+    var old = btn.textContent;
+    btn.textContent = 'Saved ✓';
+    setTimeout(function(){ btn.textContent = old; }, 1800);
+  }
+}
+
+initTheme();
+paintHome();
+
 const _show = show;
 show = function(){ _show(); measureDoc(); paintScroll(); };
 show();
 '''
+
+# Short "why" lines shown under a revealed answer, keyed "chapter:question".
+# Only questions that can be explained from their own stem are listed; the rest
+# keep the existing "use the PDF" advice.
+EXPLANATIONS = {
+    '1:3': {'text': 'Cost and management accounting is there to plan, control and ' \
+            'support decisions. Research and development is a business function, ' \
+            'not one of the three purposes of management information.'},
+    '1:4': {'text': 'Control means monitoring actual performance against the plan and ' \
+            'taking action when it drifts off course. Choosing between alternatives ' \
+            'is decision-making, and setting a plan for a future period is planning.'},
+    '3:1': {'text': 'Annual demand is 12,500 x 4 = 50,000 units and the holding cost is ' \
+            '10% x $15 = $1.50 per unit a year. EOQ = sqrt(2 x 20 x 50,000 / 1.50) ' \
+            '= 1,155 units.'},
+    '3:4': {'text': 'Holding cost is 8% x $40 = $3.20 a unit a year. EOQ = ' \
+            'sqrt(2 x 160 x 9,000 / 3.20) = 949 units.'},
+    '4:1': {'text': 'Indirect labour supports production without working on the product ' \
+            'itself. Maintenance workers keep the factory running but never touch ' \
+            'the shoes, so their wages are an overhead; machinists, bricklayers and ' \
+            'assembly workers are direct labour.'},
+    '4:2': {'text': 'Idle time is time that is paid for but not worked - a machine ' \
+            'breakdown or waiting for work. It is treated as a production overhead, ' \
+            'not as direct labour, so it is not charged to the product as labour cost.'},
+    '4:4': {'text': 'The overtime premium is the extra paid on top of the normal ' \
+            'hourly rate for hours beyond the basic week. The basic hours are still ' \
+            'paid at the normal rate; only the premium is usually treated as overhead.'},
+    '5:2': {'text': 'Overhead absorbed = 30,000 actual machine hours x $3.50 = $105,000. ' \
+            'Actual overhead was $108,875, so $3,875 was not absorbed: under-absorbed ' \
+            'by $3,875.'},
+    '6:2': {'text': 'Stock rose by 200 units (2,000 produced - 1,800 sold) and each unit ' \
+            'carries $3 of fixed overhead. Absorption profit therefore includes 200 x ' \
+            '$3 = $600 that marginal costing would carry forward in inventory, so the ' \
+            'marginal profit is $3,600 - $600 = $3,000.'},
+}
 
 def page_html(ch):
     return ''
@@ -5844,6 +6855,7 @@ def page_html(ch):
 site_data = {
     'chapters': [{'n': c['n'], 'title': c['title'], 'items': c['items']} for c in chapters],
     'imgs': data_uris,
+    'expl': EXPLANATIONS,
 }
 
 cards = '\n'.join(
@@ -5890,7 +6902,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 # hosted pages keep the chapter data inline but leave the ~1 MB diagram payload
 # to questions-images.json; the downloadable single-file copy keeps everything
 # inline so it still works offline from one file
-hosted_json = json.dumps({'chapters': site_data['chapters']}, separators=(',', ':'))
+hosted_json = json.dumps({'chapters': site_data['chapters'], 'expl': site_data['expl']}, separators=(',', ':'))
 inline_json = json.dumps(site_data, separators=(',', ':'))
 images_json = json.dumps({'imgs': data_uris}, separators=(',', ':'))
 
@@ -5970,6 +6982,8 @@ html_doc = f'''<!DOCTYPE html>
       </div>
     </div>
 
+    <div class="cont" id="cont"><a href="#home"><span class="cont-txt"></span><span class="go">Resume →</span></a></div>
+
     <div class="marquee" id="chapters"><div class="marquee-track">{ticker}</div></div>
 
     <div class="chapters">
@@ -5979,6 +6993,21 @@ html_doc = f'''<!DOCTYPE html>
       </div>
       <div class="grid">
 {cards}
+      </div>
+    </div>
+
+    <div class="tools" id="tools">
+      <div class="tools-head">
+        <h2>Study tools</h2>
+        <span class="count">Practice, drill, revise</span>
+      </div>
+      <div class="tools-grid">
+        <a class="tool" href="#mock"><b>Practice test</b>
+          <span>Timed mock over any chapters, scored when you submit.</span></a>
+        <a class="tool" href="#progress"><b>My progress</b>
+          <span>What you have answered, accuracy by chapter, weak topics.</span></a>
+        <a class="tool" href="#formulas"><b>Formula cards</b>
+          <span>Flip-through revision of the MA formulas and rules.</span></a>
       </div>
     </div>
 
@@ -6016,6 +7045,14 @@ html_doc = f'''<!DOCTYPE html>
 <button class="totop" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
     <path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<button class="theme-toggle js-theme" type="button" aria-label="Switch to light theme">
+  <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+    stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/>
+    <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
+  <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+    stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.4A8.2 8.2 0 1 1 10.6 4a6.6 6.6 0 0 0 9.4 9.4z"/></svg>
 </button>
 
 <div id="views"></div>
