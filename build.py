@@ -6639,7 +6639,7 @@ function shareCard(data, btn){
   var sy = py + 720;
   var tileH = 128;
   stats.forEach(function(s, i){
-    var x = px + 56 + colW * i;
+    var x = px + 46 + colW * i;
     var col = colors[i % colors.length];
     g.fillStyle = 'rgba(255,255,255,.05)';
     rrect(x, sy, colW - 14, tileH, 20); g.fill();
@@ -6679,18 +6679,18 @@ function shareCard(data, btn){
   /* ---------- footer ---------- */
   g.fillStyle = '#ffffff';
   g.font = '700 68px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('MEOW', px + 56, dividerY + 56);
+  g.fillText('MEOW', px + 56, dividerY + 66);
   g.fillStyle = 'rgba(255,255,255,.55)';
   g.font = '500 18px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('MA Complete Studyhub Questions', px + 56, dividerY + 100);
+  g.fillText('MA Complete Studyhub Questions', px + 56, dividerY + 112);
 
   g.textAlign = 'right';
   g.fillStyle = 'rgba(255,255,255,.7)';
   g.font = '500 16px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('accameow.vercel.app', px + pw - 56, dividerY + 56);
+  g.fillText('accameow.vercel.app', px + pw - 56, dividerY + 66);
   g.fillStyle = 'rgba(255,255,255,.35)';
   g.font = '400 12px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('STUDY REPORT \u00b7 by MEOW', px + pw - 56, dividerY + 96);
+  g.fillText('STUDY REPORT \u00b7 by MEOW', px + pw - 56, dividerY + 108);
   g.textAlign = 'left';
 
   /* ---------- download + clipboard ---------- */
