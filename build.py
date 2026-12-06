@@ -6493,6 +6493,8 @@ function shareCard(data, btn){
   var c = document.createElement('canvas');
   c.width = W; c.height = H;
   var g = c.getContext('2d');
+
+  /* ---------- helpers ---------- */
   function rrect(x, y, w, h, r){
     g.beginPath();
     if (g.roundRect) { g.roundRect(x, y, w, h, r); return; }
@@ -6503,91 +6505,281 @@ function shareCard(data, btn){
     g.arcTo(x, y, x + w, y, r);
     g.closePath();
   }
-  var bg = g.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#0a0a0d'); bg.addColorStop(.5, '#17070b'); bg.addColorStop(1, '#08080a');
-  g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  var glow = g.createRadialGradient(880, 60, 20, 880, 60, 720);
-  glow.addColorStop(0, 'rgba(255,51,71,.32)'); glow.addColorStop(1, 'rgba(255,51,71,0)');
-  g.fillStyle = glow; g.fillRect(0, 0, W, H);
-  var glow2 = g.createRadialGradient(110, 1250, 20, 110, 1250, 540);
-  glow2.addColorStop(0, 'rgba(224,27,46,.16)'); glow2.addColorStop(1, 'rgba(224,27,46,0)');
-  g.fillStyle = glow2; g.fillRect(0, 0, W, H);
+  function blob(cx, cy, w, h, r, color){
+    g.save();
+    g.beginPath();
+    if (g.roundRect) { g.roundRect(cx - w/2, cy - h/2, w, h, r); }
+    else {
+      g.moveTo(cx - w/2 + r, cy - h/2);
+      g.arcTo(cx + w/2, cy - h/2, cx + w/2, cy + h/2, r);
+      g.arcTo(cx + w/2, cy + h/2, cx - w/2, cy + h/2, r);
+      g.arcTo(cx - w/2, cy + h/2, cx - w/2, cy - h/2, r);
+      g.arcTo(cx - w/2, cy - h/2, cx - w/2 + r, cy - h/2, r);
+      g.closePath();
+    }
+    g.fillStyle = color;
+    g.fill();
+    g.restore();
+  }
+  function stack(x, y, lines, fonts, colors){
+    for (var i = 0; i < lines.length; i++){
+      g.fillStyle = colors[i];
+      g.font = fonts[i];
+      g.fillText(lines[i], x, y + (i + 1) * 30);
+    }
+  }
 
-  g.fillStyle = '#ff3347';
-  g.beginPath(); g.arc(86, 92, 8, 0, Math.PI * 2); g.fill();
-  g.fillStyle = 'rgba(255,255,255,.72)';
-  g.font = '600 21px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('ACCA MA · STUDYHUB', 110, 99);
+  /* ---------- playful background ---------- */
+  var bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#2a1456');
+  bg.addColorStop(.42, '#6b2a6b');
+  bg.addColorStop(.72, '#c2476a');
+  bg.addColorStop(1, '#f08a5e');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+
+  /* playful soft blobs behind everything */
+  var bgBlob1 = g.createRadialGradient(150, 1200, 20, 150, 1200, 720);
+  bgBlob1.addColorStop(0, 'rgba(255,150,120,.5)'); bgBlob1.addColorStop(1, 'rgba(255,150,120,0)');
+  g.fillStyle = bgBlob1; g.fillRect(0, 0, W, H);
+  var bgBlob2 = g.createRadialGradient(920, 120, 20, 920, 120, 760);
+  bgBlob2.addColorStop(0, 'rgba(255,220,120,.5)'); bgBlob2.addColorStop(1, 'rgba(255,220,120,0)');
+  g.fillStyle = bgBlob2; g.fillRect(0, 0, W, H);
+  var bgBlob3 = g.createRadialGradient(540, 60, 20, 540, 60, 620);
+  bgBlob3.addColorStop(0, 'rgba(255,120,200,.28)'); bgBlob3.addColorStop(1, 'rgba(255,120,200,0)');
+  g.fillStyle = bgBlob3; g.fillRect(0, 0, W, H);
+
+  /* decorative confetti-ish dots */
+  g.fillStyle = 'rgba(255,255,255,.10)';
+  var seeds = [120, 260, 360, 500, 640, 760, 880, 980, 1080];
+  seeds.forEach(function(s){
+    g.beginPath(); g.arc(s, 1180, 9, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(s + 40, 1120, 6, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(s - 30, 1080, 5, 0, Math.PI * 2); g.fill();
+  });
+  g.fillStyle = 'rgba(255,255,255,.07)';
+  var seeds2 = [200, 420, 660, 860, 1040];
+  seeds2.forEach(function(s){
+    g.beginPath(); g.arc(s, 180, 8, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(s + 50, 140, 5, 0, Math.PI * 2); g.fill();
+  });
+
+  /* ---------- top playful badge bar ---------- */
+  g.fillStyle = 'rgba(255,255,255,.14)';
+  g.fillRect(0, 0, W, 86);
+  g.fillStyle = 'rgba(255,255,255,.06)';
+  g.fillRect(0, 86, W, 6);
+
+  /* playful brand pill, left */
+  g.fillStyle = 'rgba(255,255,255,.95)';
+  g.beginPath();
+  if (g.roundRect) { g.roundRect(40, 26, 24, 34, 17); g.fill(); }
+  else {
+    g.arc(52, 26, 12, Math.PI, Math.PI * 2); g.lineTo(40, 66);
+    g.arc(40, 66, 12, Math.PI * 2, Math.PI * 3, true); g.closePath(); g.fill();
+  }
+  g.fillStyle = '#ff8e9a';
+  g.font = '700 22px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.textAlign = 'center';
+  g.fillText('ME', 48, 50);
+  g.textAlign = 'left';
+  g.fillStyle = 'rgba(255,255,255,.92)';
+  g.font = '600 20px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('ACCA MA · STUDYHUB by MEOW', 84, 52);
+
+  /* playful label, right */
+  g.fillStyle = 'rgba(255,255,255,.85)';
+  g.font = '700 22px system-ui, -apple-system, Segoe UI, sans-serif';
   g.textAlign = 'right';
-  g.fillStyle = 'rgba(255,255,255,.32)';
-  g.font = '600 17px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('STUDY REPORT', 994, 99);
+  g.fillText('STUDY REPORT', W - 40, 52);
+  g.fillStyle = 'rgba(255,255,255,.55)';
+  g.font = '500 14px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('by MEOW', W - 40, 74);
   g.textAlign = 'left';
 
-  var px = 60, py = 150, pw = W - 120, ph = 900;
+  /* ---------- playful card panel ---------- */
+  var px = 60, py = 120, pw = W - 120, ph = 1050;
   var panel = g.createLinearGradient(px, py, px + pw, py + ph);
-  panel.addColorStop(0, 'rgba(255,255,255,.09)'); panel.addColorStop(1, 'rgba(255,255,255,.02)');
-  g.fillStyle = panel; rrect(px, py, pw, ph, 34); g.fill();
-  g.strokeStyle = 'rgba(255,255,255,.13)'; g.lineWidth = 1.5;
-  rrect(px, py, pw, ph, 34); g.stroke();
+  panel.addColorStop(0, 'rgba(255,255,255,.22)');
+  panel.addColorStop(.5, 'rgba(255,255,255,.10)');
+  panel.addColorStop(1, 'rgba(255,255,255,.04)');
+  g.fillStyle = panel; rrect(px, py, pw, ph, 40); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 2;
+  rrect(px, py, pw, ph, 40); g.stroke();
 
+  /* playful inner highlight strip along the top of the panel */
+  g.fillStyle = 'rgba(255,255,255,.35)';
+  g.fillRect(px + 40, py + 6, pw - 80, 4);
+
+  /* playful little stars near the top corners of the panel */
+  g.fillStyle = 'rgba(255,200,120,.9)';
+  g.beginPath();
+  var sx = px + 70, sy = py + 60;
+  var star = function(x, y, r){
+    g.beginPath();
+    for (var i = 0; i < 5; i++){
+      var a = Math.PI * 2 * i / 5 - Math.PI / 2;
+      var px2 = x + Math.cos(a) * r;
+      var py2 = y + Math.sin(a) * r;
+      if (i === 0) g.moveTo(px2, py2); else g.lineTo(px2, py2);
+      var a2 = a + Math.PI / 5;
+      g.lineTo(x + Math.cos(a2) * r * 0.45, y + Math.sin(a2) * r * 0.45);
+    }
+    g.closePath();
+    g.fill();
+  };
+  star(sx, sy, 14);
+  star(sx + 110, sy - 6, 10);
+  star(px + pw - 70, sy, 12);
+  star(px + pw - 190, sy + 8, 9);
+
+  /* ---------- title block ---------- */
   g.fillStyle = '#ffffff';
-  g.font = '700 42px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText(data.title || 'Study progress', px + 52, py + 90);
-  g.fillStyle = 'rgba(255,255,255,.58)';
-  g.font = '500 22px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText(data.sub || '', px + 52, py + 132);
+  g.font = '700 58px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText(data.title || 'Study progress', px + 60, py + 110);
+  g.fillStyle = 'rgba(255,255,255,.78)';
+  g.font = '500 24px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText(data.sub || '', px + 60, py + 148);
 
-  var cx = W / 2, cy = py + 410, r = 150, lw = 26;
+  /* playful subtitle chip after the title */
+  g.fillStyle = 'rgba(255,255,255,.15)';
+  g.beginPath();
+  if (g.roundRect) { g.roundRect(px + 60, py + 168, 240, 30, 15); g.fill(); }
+  else {
+    g.moveTo(px + 60 + 15, py + 168);
+    g.arcTo(px + 60 + 240, py + 168, px + 60 + 240, py + 198, 15);
+    g.arcTo(px + 60 + 240, py + 198, px + 60, py + 198, 15);
+    g.arcTo(px + 60, py + 198, px + 60, py + 168, 15);
+    g.arcTo(px + 60, py + 168, px + 60 + 15, py + 168, 15);
+    g.closePath(); g.fill();
+  }
+  g.fillStyle = 'rgba(255,255,255,.9)';
+  g.font = '500 14px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('MEOW · STUDYHUB PROGRESS', px + 72, py + 189);
+
+  /* ---------- playful accuracy ring (bigger, with a cheeky tick) ---------- */
+  var cx = W / 2, cy = py + 520, r = 180, lw = 30;
   g.lineWidth = lw; g.lineCap = 'round';
-  g.strokeStyle = 'rgba(255,255,255,.09)';
+  g.strokeStyle = 'rgba(255,255,255,.12)';
   g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
-  var arc = g.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-  arc.addColorStop(0, '#ff8e9a'); arc.addColorStop(.55, '#ff3347'); arc.addColorStop(1, '#b90f1c');
-  g.strokeStyle = arc;
   var frac = Math.max(0, Math.min(100, Number(data.pct) || 0)) / 100;
+  var arcC = g.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+  arcC.addColorStop(0, '#ffd17a');
+  arcC.addColorStop(.4, '#ff7a5a');
+  arcC.addColorStop(.75, '#ff3b6b');
+  arcC.addColorStop(1, '#c42a8a');
+  g.strokeStyle = arcC;
   if (frac > 0) {
     g.beginPath();
     g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
     g.stroke();
   }
+
+  /* playful glow behind the ring */
+  var ringGlow = g.createRadialGradient(cx, cy, r * 0.7, cx, cy, r * 1.15);
+  ringGlow.addColorStop(0, 'rgba(255,120,120,.35)');
+  ringGlow.addColorStop(1, 'rgba(255,120,120,0)');
+  g.fillStyle = ringGlow; g.beginPath(); g.arc(cx, cy, r * 1.15, 0, Math.PI * 2); g.fill();
+
+  /* playful percentage text inside ring */
   g.textAlign = 'center';
   g.fillStyle = '#ffffff';
-  g.font = '700 94px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText(data.pct + '%', cx, cy + 20);
-  g.fillStyle = 'rgba(255,255,255,.48)';
-  g.font = '600 16px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('ACCURACY', cx, cy + 62);
+  g.font = '700 112px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText(data.pct + '%', cx, cy + 28);
+  g.fillStyle = 'rgba(255,255,255,.7)';
+  g.font = '500 18px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('ACCURACY', cx, cy + 70);
+
+  /* playful little tick/check under the ring when pct is decent */
+  if (frac >= 0.5) {
+    g.fillStyle = '#bff5c8';
+    g.beginPath();
+    var tx = cx + r * 0.78, ty = cy - r * 0.55;
+    g.moveTo(tx - 16, ty); g.lineTo(tx - 4, ty + 12); g.lineTo(tx + 18, ty - 10);
+    g.lineWidth = 8; g.strokeStyle = '#bff5c8'; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.7)';
+    g.font = '500 14px system-ui, -apple-system, Segoe UI, sans-serif';
+    g.fillText('SO GOOD', cx + r * 0.78, ty + 44);
+  }
   g.textAlign = 'left';
 
+  /* ---------- playful stat tiles ---------- */
   var stats = data.stats || [];
-  var sw = pw - 104;
+  var colors = ['#ff8a5c', '#ffd17a', '#7ad7c7', '#b48aff', '#ff8b9b'];
+  var sw = pw - 120;
   var colW = sw / Math.max(stats.length, 1);
-  var sy = py + 740;
+  var sy = py + 780;
+  var tileH = 130;
   stats.forEach(function(s, i){
-    var x = px + 52 + colW * i;
-    if (i) { g.fillStyle = 'rgba(255,255,255,.1)'; g.fillRect(x - 18, sy - 48, 1, 96); }
+    var x = px + 60 + colW * i;
+    var col = colors[i % colors.length];
+    /* tile card */
+    g.fillStyle = 'rgba(255,255,255,.13)';
+    rrect(x, sy, colW - 16, tileH, 22); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1.5;
+    rrect(x, sy, colW - 16, tileH, 22); g.stroke();
+    /* playful top color cap */
+    g.fillStyle = col;
+    g.fillRect(x + 4, sy + 4, (colW - 16) - 8, 10);
+    /* playful little heart/spark on the cap */
+    g.fillStyle = 'rgba(255,255,255,.85)';
+    g.beginPath(); g.arc(x + (colW - 16) - 16, sy + 9, 5, 0, Math.PI * 2); g.fill();
+    /* value */
     g.fillStyle = '#ffffff';
-    g.font = '700 44px system-ui, -apple-system, Segoe UI, sans-serif';
-    g.fillText(String(s.v), x, sy + 6);
-    g.fillStyle = 'rgba(255,255,255,.46)';
+    g.font = '700 60px system-ui, -apple-system, Segoe UI, sans-serif';
+    g.fillText(String(s.v), x + (colW - 16) / 2, sy + 60);
+    /* label */
+    g.fillStyle = 'rgba(255,255,255,.72)';
     g.font = '500 16px system-ui, -apple-system, Segoe UI, sans-serif';
-    g.fillText(String(s.l).toUpperCase(), x, sy + 40);
+    var label = String(s.l);
+    var labX = x + (colW - 16) / 2;
+    g.textAlign = 'center';
+    /* if label is long, stack it; otherwise single line */
+    if (label.length > 14) {
+      var words = label.split(' ');
+      var line1 = '', line2 = '';
+      for (var wi = 0; wi < words.length; wi++){
+        if ((line1 + words[wi]).length > 12 && line1) { line2 = words[wi]; break; }
+        line1 = (line1 ? line1 + ' ' : '') + words[wi];
+      }
+      g.fillText(line1, labX, sy + 98);
+      if (line2) g.fillText(line2, labX, sy + 118);
+    } else {
+      g.fillText(label.toUpperCase(), labX, sy + 110);
+    }
+    g.textAlign = 'left';
   });
 
-  g.fillStyle = 'rgba(255,255,255,.13)';
-  g.fillRect(px, py + ph + 52, pw, 1);
+  /* ---------- playful divider with tiny stars ---------- */
+  var dividerY = py + ph - 200;
+  g.fillStyle = 'rgba(255,255,255,.15)';
+  g.fillRect(px + 60, dividerY, pw - 120, 1);
+  g.fillStyle = 'rgba(255,210,120,.9)';
+  star(px + 80, dividerY - 8, 7);
+  star(px + pw - 80, dividerY - 8, 7);
+
+  /* ---------- playful footer ---------- */
   g.fillStyle = '#ffffff';
-  g.font = '700 58px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('MEOW', px, py + ph + 146);
-  g.fillStyle = 'rgba(255,255,255,.4)';
-  g.font = '500 18px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('MA Complete Studyhub Questions', px, py + ph + 182);
+  g.font = '700 72px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('MEOW', px + 60, dividerY + 70);
+  g.fillStyle = 'rgba(255,255,255,.65)';
+  g.font = '500 20px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('MA Complete Studyhub Questions', px + 60, dividerY + 104);
   g.textAlign = 'right';
-  g.fillStyle = '#ff8e9a';
-  g.font = '600 21px system-ui, -apple-system, Segoe UI, sans-serif';
-  g.fillText('accameow.vercel.app', px + pw, py + ph + 146);
+  g.fillStyle = '#ffd17a';
+  g.font = '600 22px system-ui, -apple-system, Segoe UI, sans-serif';
+  g.fillText('accameow.vercel.app', px + pw - 60, dividerY + 70);
   g.textAlign = 'left';
+
+  /* playful little credit sparkle row */
+  g.fillStyle = 'rgba(255,210,120,.8)';
+  star(px + 400, dividerY + 132, 6);
+  star(px + 480, dividerY + 126, 4);
+  star(px + 560, dividerY + 134, 5);
+  star(px + 820, dividerY + 128, 4);
+  star(px + 900, dividerY + 134, 6);
+
+  /* ---------- download + clipboard ---------- */
   var a = document.createElement('a');
   a.download = 'acca-ma-' + data.pct + 'pc.png';
   a.href = c.toDataURL('image/png');
