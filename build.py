@@ -5010,7 +5010,7 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
   animation:creditGlow 9s var(--ease) infinite alternate}
 .credits-big::after{content:"";position:absolute;inset:-30% -12%;pointer-events:none;z-index:1;
   background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);
-  transform:translateX(-70%) rotate(5deg);animation:creditSweep 7s var(--ease) infinite}
+  transform:translateX(-70%) rotate(5deg)}
 .credits-big .cb-label{position:relative;z-index:2;padding:7px 16px;border-radius:999px;
   border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);
   font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:#e6d6d8;
@@ -5058,6 +5058,8 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .credits-big .sparkles i:nth-child(10){left:90%;top:72%;width:7px;height:7px;--dx:-16px;--dy:-20px;animation-delay:1.7s,.9s;animation-duration:4.8s,15.5s}
 .credits-big .sparkles i:nth-child(11){left:12%;top:44%;width:6px;height:6px;--dx:12px;--dy:-16px;animation-delay:2.1s,3.6s;animation-duration:3.5s,13.5s}
 .credits-big .sparkles i:nth-child(12){left:87%;top:18%;width:10px;height:10px;--dx:-22px;--dy:-10px;animation-delay:.9s,2.2s;animation-duration:4.1s,11.5s}
+/* only the first four stars animate; the rest stay as still points of light */
+.credits-big .sparkles i:nth-child(n+5){animation:none;opacity:.32;translate:0 0}
 .credits-big .sparkles i:nth-child(3),
 .credits-big .sparkles i:nth-child(7){background:radial-gradient(circle,#ffd7dc 0 26%,rgba(255,51,71,.55) 44%,transparent 72%);
   filter:drop-shadow(0 0 8px rgba(255,51,71,.75))}
@@ -5077,8 +5079,7 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  mask-composite:exclude;animation:ringSpin 7s linear infinite}
-.credits-big:hover .cb-ring{animation-duration:3.4s}
+  mask-composite:exclude}
 @keyframes ringSpin{to{transform:rotate(1turn)}}
 @keyframes auroraSpin{0%{transform:rotate(0deg) scale(.9)}
   50%{transform:rotate(180deg) scale(1.1)}
@@ -5100,6 +5101,8 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .credits-big .cb-dust i:nth-child(9){left:79%;--dx:16px;width:3px;height:3px;animation-delay:2s}
 .credits-big .cb-dust i:nth-child(10){left:88%;--dx:-22px;width:6px;height:6px;animation-delay:4.7s}
 .credits-big .cb-dust i:nth-child(11){left:94%;--dx:10px;animation-delay:1.7s}
+/* rising motes are capped at three so the card stops layering eleven of them */
+.credits-big .cb-dust i:nth-child(n+4){animation:none}
 @keyframes dustRise{0%{opacity:0;transform:translate3d(0,0,0) scale(.5)}
   14%{opacity:1}
   70%{opacity:.85}
@@ -5122,8 +5125,7 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .credits-big .ig-ic::before{content:"";position:absolute;inset:-5px;border-radius:50%;
   background:conic-gradient(from 0deg,transparent 0 58%,rgba(255,51,71,.95) 78%,transparent 92%);
   -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
-  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
-  animation:ringSpin 4.5s linear infinite}
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px))}
 .credits-big .ig-ic svg{width:19px;height:19px;position:relative;z-index:1}
 .credits-big .ig-txt{font-size:11px;letter-spacing:.24em;text-transform:uppercase;
   font-weight:600;color:#f3dfe2;transition:color .35s}
@@ -5241,8 +5243,6 @@ body.is-scrolling .aura span,
 body.is-scrolling .shapes i,
 body.is-scrolling .marquee-track,
 body.is-scrolling .credits-big::before,
-body.is-scrolling .credits-big::after,
-body.is-scrolling .cb-name b,
 body.is-scrolling .sparkles i,
 body.is-scrolling .cb-dust i,
 body.is-scrolling .hero em,
