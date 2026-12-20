@@ -850,6 +850,29 @@ body.paging .view{animation:viewIn .45s var(--ease)}
 .missed a{padding:6px 10px;border-radius:9px;font-size:12px;color:#ffb3bb;
   border:1px solid rgba(255,51,71,.32);background:rgba(224,27,46,.1)}
 .missed a:hover{color:#fff;background:rgba(224,27,46,.2)}
+.mk-qs.paused{filter:blur(7px);opacity:.5;pointer-events:none;user-select:none}
+.mk-bar .mk-pause{margin-left:auto}
+.mk-pause.on{border-color:rgba(255,51,71,.55);color:#fff}
+
+/* ---------- bookmarks + daily goal ---------- */
+.q-flag{margin-left:auto;flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;padding:0;border-radius:9px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:#8a8a93;
+  transition:color .2s,background .2s,border-color .2s}
+.q-flag svg{width:15px;height:15px}
+.q-flag:hover{color:#fff;border-color:rgba(255,51,71,.5);background:rgba(224,27,46,.12)}
+.q-flag:focus-visible{outline:2px solid rgba(255,51,71,.7);outline-offset:2px}
+.q-flag.on{color:#ffb3bb;border-color:rgba(255,51,71,.5);background:rgba(224,27,46,.16)}
+.q-flag.on svg{fill:currentColor}
+.goal{margin:0 0 24px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+.goal-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.goal-top b{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#ff8e9a;font-weight:600}
+.goal-top span{font-size:13px;color:#dcdce3}
+.goal .pbar{margin-top:10px}
+.goal.done{border-color:rgba(34,197,94,.35)}
+.goal.done .goal-top b{color:#7bf1a3}
+.goal-done{margin-top:8px;font-size:12px;color:#7bf1a3}
 
 /* ---------- progress ---------- */
 .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
@@ -945,6 +968,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="cont" id="cont"><a href="#home"><span class="cont-txt"></span><span class="go">Resume →</span></a></div>
+
+    <div class="goal" id="goal"></div>
 
     <div class="marquee" id="chapters"><div class="marquee-track"><span>01 · Management Information</span><span>02 · Materials</span><span>03 · Managing Inventory</span><span>04 · Labour</span><span>05 · Overheads</span><span>06 · Absorption and Marginal Costing</span><span>07 · Process Costing</span><span>08 · Cost Classification</span><span>09 · Job</span><span>10 · Alternative Cost Accounting Method</span><span>11 · Sampling Techniques and Expected V</span><span>12 · Forecasting Costs and Revenues</span><span>13 · Time Series Analysis</span><span>14 · Index Numbers</span><span>15 · Spreadsheets</span><span>16 · Compounding and Discounting</span><span>17 · Investment Appraisal</span><span>18 · Nature and Purpose of Budgeting</span><span>19 · Fixed and Flexible Budgets</span><span>20 · Behavioural Aspects of Budgeting</span><span>21 · Presenting Information</span><span>22 · Summarising and Analysing Data</span><span>23 · Standard Costing and Variance Anal</span><span>24 · Introduction to Performance Manage</span><span>25 · Analysing Performance</span><span>26 · Monitoring Performance</span><span>01 · Management Information</span><span>02 · Materials</span><span>03 · Managing Inventory</span><span>04 · Labour</span><span>05 · Overheads</span><span>06 · Absorption and Marginal Costing</span><span>07 · Process Costing</span><span>08 · Cost Classification</span><span>09 · Job</span><span>10 · Alternative Cost Accounting Method</span><span>11 · Sampling Techniques and Expected V</span><span>12 · Forecasting Costs and Revenues</span><span>13 · Time Series Analysis</span><span>14 · Index Numbers</span><span>15 · Spreadsheets</span><span>16 · Compounding and Discounting</span><span>17 · Investment Appraisal</span><span>18 · Nature and Purpose of Budgeting</span><span>19 · Fixed and Flexible Budgets</span><span>20 · Behavioural Aspects of Budgeting</span><span>21 · Presenting Information</span><span>22 · Summarising and Analysing Data</span><span>23 · Standard Costing and Variance Anal</span><span>24 · Introduction to Performance Manage</span><span>25 · Analysing Performance</span><span>26 · Monitoring Performance</span></div></div>
 
@@ -1344,7 +1369,8 @@ function buildChapter(ch){
         <article class="q fade${q.title?'':' bare'}${q.pick?' pick':''}"
           data-ch="${ch.n}" data-num="${q.num}" data-ans="${q.ans||''}">
           <div class="q-head"><span class="q-no">${q.num}</span>
-            ${q.title?`<h2 class="q-title">${q.title}</h2>`:''}</div>
+            ${q.title?`<h2 class="q-title">${q.title}</h2>`:''}
+            <button class="q-flag" type="button" aria-pressed="false" aria-label="Bookmark this question" title="Bookmark this question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
           <div class="q-body">${q.body}</div>
           <div class="q-meta">PDF page ${q.page}</div>
         </article>`).join('')}
@@ -1365,6 +1391,7 @@ function setupChapter(sec){
   setupNumeric(sec);
   observeAll(sec);
   restoreAnswers(sec);
+  paintFlags(sec);
 }
 
 function chapterEl(n){
@@ -1675,7 +1702,7 @@ function chTitle(n){
 
 /* ---------- saved progress ---------- */
 var store = {
-  d: {answers:{}, cards:{}, mocks:[], last:null},
+  d: {answers:{}, cards:{}, mocks:[], last:null, flags:{}, daily:{}, mockState:null},
   load: function(){
     try {
       var raw = localStorage.getItem(STORE_KEY);
@@ -1686,6 +1713,9 @@ var store = {
           if (!this.d.answers || typeof this.d.answers !== 'object') this.d.answers = {};
           if (!this.d.cards || typeof this.d.cards !== 'object') this.d.cards = {};
           if (!Array.isArray(this.d.mocks)) this.d.mocks = [];
+          if (!this.d.flags || typeof this.d.flags !== 'object') this.d.flags = {};
+          if (!this.d.daily || typeof this.d.daily !== 'object') this.d.daily = {};
+          if (this.d.mockState === undefined) this.d.mockState = null;
         }
       }
     } catch(e) {}
@@ -1725,6 +1755,25 @@ var store = {
   }
 };
 store.load();
+
+/* ---------- daily goal + streak ---------- */
+function dayKey(d){
+  d = d || new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function addDaily(n){
+  var k = dayKey();
+  store.d.daily[k] = (store.d.daily[k] || 0) + n;
+  store.save();
+}
+var DAILY_GOAL = 10;
+function streakDays(){
+  var d = new Date();
+  if ((store.d.daily[dayKey(d)] || 0) < DAILY_GOAL) d.setDate(d.getDate() - 1);
+  var s = 0;
+  while ((store.d.daily[dayKey(d)] || 0) >= DAILY_GOAL) { s++; d.setDate(d.getDate() - 1); }
+  return s;
+}
 
 /* ---------- restore answered state when a chapter is built ---------- */
 function restoreAnswers(sec){
@@ -1781,6 +1830,7 @@ function recordFrom(q){
   });
   if (!picked.length) return;
   store.put(ch, num, {pick: picked.join(''), ok: q.classList.contains('solved')});
+  addDaily(1);
   paintBar(q.closest('.page'));
   paintCards();
   if (q.classList.contains('solved')) showWhy(q);
@@ -1800,6 +1850,7 @@ document.addEventListener('keydown', function(e){
     if (!q) return;
     var ok = inp.classList.contains('is-correct');
     store.put(q.getAttribute('data-ch'), q.getAttribute('data-num'), {pick:'', val: inp.value, ok: ok});
+    addDaily(1);
     paintBar(q.closest('.page'));
     paintCards();
     if (ok) showWhy(q);
@@ -1838,8 +1889,40 @@ function paintCards(){
       (st.answered ? st.answered + '/' + st.total + ' answered' : st.total + ' questions');
   });
 }
+function paintGoal(){
+  var el = document.getElementById('goal');
+  if (!el) return;
+  var today = store.d.daily[dayKey()] || 0;
+  var pct = Math.min(100, Math.round(today / DAILY_GOAL * 100));
+  var st = streakDays();
+  el.classList.toggle('done', today >= DAILY_GOAL);
+  el.innerHTML = '<div class="goal-top"><b>Daily goal</b><span>' + today + ' of ' + DAILY_GOAL + ' questions today'
+    + (st ? ' \u00b7 ' + st + '-day streak' : '') + '</span></div>'
+    + '<div class="pbar"><i style="width:' + pct + '%"></i></div>'
+    + (today >= DAILY_GOAL ? '<div class="goal-done">Goal reached \u2713</div>' : '');
+}
+function paintFlags(scope){
+  (scope || document).querySelectorAll('.q-flag').forEach(function(b){
+    var q = b.closest('.q');
+    if (!q) return;
+    var on = !!store.d.flags[q.getAttribute('data-ch') + ':' + q.getAttribute('data-num')];
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('.q-flag');
+  if (!b) return;
+  var q = b.closest('.q');
+  if (!q) return;
+  var key = q.getAttribute('data-ch') + ':' + q.getAttribute('data-num');
+  if (store.d.flags[key]) delete store.d.flags[key]; else store.d.flags[key] = 1;
+  store.save();
+  paintFlags(q.closest('.page') || document);
+});
 function paintHome(){
   paintCards();
+  paintGoal();
   var cont = document.getElementById('cont');
   if (!cont) return;
   var last = store.d.last;
@@ -1929,9 +2012,11 @@ function toolEl(kind){
 
 /* ---------- practice test ---------- */
 var pendingDrill = null;
+var pendingRetry = null;
 function initMock(sec){
   sec._body = sec.querySelector('.mk-body');
   sec._running = false;
+  sec._paused = false;
 }
 function mockEnter(sec){
   if (pendingDrill) {
@@ -1939,7 +2024,16 @@ function mockEnter(sec){
     startMock(sec, {chapters: d, count: 20, mins: 25});
     return;
   }
-  if (!sec._running) renderMockSetup(sec);
+  if (pendingRetry) {
+    var r = pendingRetry; pendingRetry = null;
+    startMock(sec, {items: r, mins: Math.max(5, Math.ceil(r.length * 1.5)), retry: true});
+    return;
+  }
+  if (!sec._running) {
+    var saved = store.d.mockState;
+    if (saved && saved.items && saved.items.length) startMock(sec, {resume: saved});
+    else renderMockSetup(sec);
+  }
 }
 function renderMockSetup(sec){
   var opts = chapters.map(function(c){
@@ -1984,28 +2078,50 @@ function mqHtml(ch, q, i){
     + '<div class="q-body">' + q.body + '</div>'
     + '<div class="q-meta">Chapter ' + ch + ' · PDF page ' + q.page + '</div></article>';
 }
+function findQ(ch, num){
+  var c = chapters.find(function(x){ return x.n === Number(ch); });
+  if (!c) return null;
+  return c.items.find(function(q){ return Number(q.num) === Number(num); }) || null;
+}
+function mcqOk(q){
+  return !!q && q.body.indexOf('class="opt') !== -1 && q.body.indexOf('tf-table') === -1 && !!q.ans;
+}
 function startMock(sec, conf){
-  var pool = [];
-  chapters.forEach(function(c){
-    if (conf.chapters) {
-      if (conf.chapters.indexOf(c.n) === -1) return;
-    } else if (c.n < conf.from || c.n > conf.to) return;
-    c.items.forEach(function(q){
-      if (q.body.indexOf('class="opt') === -1) return;
-      if (q.body.indexOf('tf-table') !== -1) return;
-      if (!q.ans) return;
-      pool.push({ch: c.n, q: q});
+  var list = [];
+  if (conf.resume) {
+    conf.resume.items.forEach(function(it){
+      var q = findQ(it.ch, it.num);
+      if (mcqOk(q)) list.push({ch: Number(it.ch), q: q});
     });
-  });
-  shuffle(pool);
-  var list = pool.slice(0, Math.min(conf.count, pool.length));
+  } else if (conf.items) {
+    conf.items.forEach(function(x){
+      if (!mcqOk(x.q)) return;
+      if (list.some(function(y){ return y.ch === x.ch && y.q.num === x.q.num; })) return;
+      list.push(x);
+    });
+    shuffle(list);
+  } else {
+    var pool = [];
+    chapters.forEach(function(c){
+      if (conf.chapters) {
+        if (conf.chapters.indexOf(c.n) === -1) return;
+      } else if (c.n < conf.from || c.n > conf.to) return;
+      c.items.forEach(function(q){
+        if (mcqOk(q)) pool.push({ch: c.n, q: q});
+      });
+    });
+    shuffle(pool);
+    list = pool.slice(0, Math.min(conf.count, pool.length));
+  }
   if (!list.length) return;
   sec._running = true;
+  sec._paused = false;
   sec._list = list;
-  sec._left = conf.mins * 60;
+  sec._left = conf.resume ? Math.max(60, Number(conf.resume.left) || 0) : conf.mins * 60;
   sec._body.innerHTML =
     '<div class="mk-bar"><span>Time left <b class="mk-clock">--:--</b></span>'
     + '<span class="mk-count">0 / ' + list.length + ' answered</span>'
+    + '<button class="btn-ghost2 mk-pause" type="button">Pause</button>'
     + '<button class="btn-ghost2 mk-submit" type="button">Submit</button></div>'
     + '<div class="mk-qs">' + list.map(function(x, i){ return mqHtml(x.ch, x.q, i); }).join('') + '</div>';
   var qs = sec._body.querySelector('.mk-qs');
@@ -2023,16 +2139,64 @@ function startMock(sec, conf){
       return qq.querySelector('.opt.sel');
     }).length;
     sec._body.querySelector('.mk-count').textContent = done + ' / ' + list.length + ' answered';
+    saveMockState(sec);
   });
   sec._body.querySelector('.mk-submit').onclick = function(){ submitMock(sec); };
+  sec._body.querySelector('.mk-pause').onclick = function(){ togglePause(sec); };
+  if (conf.resume) {
+    var picks = conf.resume.picks || {};
+    Object.keys(picks).forEach(function(i){
+      var el = sec._body.querySelector('.q[data-mi="' + i + '"]');
+      if (!el) return;
+      String(picks[i] || '').split('').forEach(function(k){
+        var o = el.querySelector('.opt[data-k="' + k + '"]');
+        if (o) o.classList.add('sel');
+      });
+    });
+    var doneN = Array.prototype.filter.call(sec._body.querySelectorAll('.q'), function(qq){
+      return qq.querySelector('.opt.sel');
+    }).length;
+    var cnt = sec._body.querySelector('.mk-count');
+    if (cnt) cnt.textContent = doneN + ' / ' + list.length + ' answered';
+    if (conf.resume.paused) togglePause(sec);
+  }
   clearInterval(sec._clock);
   paintClock(sec);
+  saveMockState(sec);
   sec._clock = setInterval(function(){
     if (!document.body.contains(sec) || !sec._running) { clearInterval(sec._clock); return; }
+    if (sec._paused) return;
     sec._left--;
     if (sec._left <= 0) { clearInterval(sec._clock); submitMock(sec); return; }
     paintClock(sec);
+    saveMockState(sec);
   }, 1000);
+}
+function togglePause(sec){
+  if (!sec._running) return;
+  sec._paused = !sec._paused;
+  var qs = sec._body.querySelector('.mk-qs');
+  if (qs) qs.classList.toggle('paused', sec._paused);
+  var b = sec._body.querySelector('.mk-pause');
+  if (b) { b.textContent = sec._paused ? 'Resume' : 'Pause'; b.classList.toggle('on', sec._paused); }
+  saveMockState(sec);
+}
+function saveMockState(sec){
+  if (!sec || !sec._running || !sec._list) return;
+  var picks = {};
+  sec._list.forEach(function(x, i){
+    var el = sec._body.querySelector('.q[data-mi="' + i + '"]');
+    if (!el) return;
+    var p = Array.prototype.map.call(el.querySelectorAll('.opt.sel'), function(o){ return o.getAttribute('data-k'); }).join('');
+    if (p) picks[i] = p;
+  });
+  store.d.mockState = {
+    items: sec._list.map(function(x){ return {ch: x.ch, num: x.q.num}; }),
+    picks: picks,
+    left: Math.max(0, sec._left),
+    paused: !!sec._paused
+  };
+  store.save();
 }
 function paintClock(sec){
   var el = sec._body.querySelector('.mk-clock');
@@ -2045,7 +2209,9 @@ function paintClock(sec){
 function submitMock(sec){
   if (!sec._running) return;
   sec._running = false;
+  sec._paused = false;
   clearInterval(sec._clock);
+  store.d.mockState = null;
   var by = new Map(), score = 0, missed = [];
   sec._list.forEach(function(x, i){
     var el = sec._body.querySelector('.q[data-mi="' + i + '"]');
@@ -2063,6 +2229,7 @@ function submitMock(sec){
     by: Array.from(by, function(e){ return {ch: e[0], correct: e[1].correct, total: e[1].total}; })});
   if (store.d.mocks.length > 20) store.d.mocks = store.d.mocks.slice(-20);
   store.save();
+  addDaily(total);
   var rows = Array.from(by).sort(function(a, b){ return a[0] - b[0]; }).map(function(e){
     return '<tr><td>' + e[0] + '. ' + escH(chTitle(e[0])) + '</td><td>' + e[1].correct + '/' + e[1].total + '</td></tr>';
   }).join('');
@@ -2091,6 +2258,17 @@ function weakList(){
   return out;
 }
 
+function mistakeList(){
+  var out = [];
+  chapters.forEach(function(c){
+    c.items.forEach(function(q){
+      var r = store.get(c.n, q.num);
+      if (r && r.ok === false) out.push({ch: c.n, q: q});
+    });
+  });
+  return out;
+}
+
 /* ---------- progress panel ---------- */
 function initProgress(sec){ sec._body = sec.querySelector('.mk-body'); }
 function progressEnter(sec){ renderProgress(sec); }
@@ -2105,6 +2283,20 @@ function renderProgress(sec){
   }).join('');
   var mocks = store.d.mocks.slice(-5).reverse().map(function(m){
     return '<tr><td>' + new Date(m.t).toLocaleDateString() + '</td><td>' + m.score + '/' + m.total + '</td><td>' + Math.round(m.score / m.total * 100) + '%</td></tr>';
+  }).join('');
+  var misses = mistakeList();
+  var missChips = misses.slice(0, 40).map(function(m){
+    return '<a href="#ch' + m.ch + 'q' + m.q.num + '">Ch ' + m.ch + ' \u00b7 Q' + m.q.num + '</a>';
+  }).join('')
+    + (misses.length > 40 ? '<span class="mk-sub" style="align-self:center;margin:0">+' + (misses.length - 40) + ' more</span>' : '');
+  var flagKeys = Object.keys(store.d.flags || {});
+  flagKeys.sort(function(a, b){
+    var x = a.split(':').map(Number), y = b.split(':').map(Number);
+    return x[0] - y[0] || x[1] - y[1];
+  });
+  var flagChips = flagKeys.map(function(k){
+    var p = k.split(':');
+    return '<a href="#ch' + p[0] + 'q' + p[1] + '">Ch ' + p[0] + ' \u00b7 Q' + p[1] + '</a>';
   }).join('');
   sec._body.innerHTML =
     '<div class="pm-hero">'
@@ -2123,6 +2315,18 @@ function renderProgress(sec){
         + '<div class="mk-actions"><button class="btn-red drill" type="button">Drill my weakest 3</button></div>'
       : '<p class="mk-sub">Answer a few questions in any chapter and your weakest topics will show up here.</p>')
     + '</div>'
+    + '<div class="mk-result"><div class="mk-score" style="font-size:22px">Mistakes</div>'
+    + (misses.length
+        ? '<p class="mk-sub">' + misses.length + ' question' + (misses.length === 1 ? '' : 's') + ' answered wrong. Review them or retry them as a test.</p>'
+          + '<div class="missed">' + missChips + '</div>'
+          + '<div class="mk-actions"><button class="btn-red retry-missed" type="button">Retry these</button></div>'
+        : '<p class="mk-sub">No mistakes saved yet. Anything you get wrong shows up here.</p>')
+    + '</div>'
+    + '<div class="mk-result"><div class="mk-score" style="font-size:22px">Flagged</div>'
+    + (flagChips
+        ? '<p class="mk-sub">Questions you bookmarked. Click the flag on any question to add or remove it.</p><div class="missed">' + flagChips + '</div>'
+        : '<p class="mk-sub">No flagged questions yet. Tap the flag on any question to save it for later.</p>')
+    + '</div>'
     + '<div class="mk-result"><div class="mk-score" style="font-size:22px">By chapter</div>'
     + '<table class="mk-table"><tr><th>Chapter</th><th></th><th>Done</th><th>Score</th></tr>' + rows + '</table></div>'
     + (mocks ? '<div class="mk-result"><div class="mk-score" style="font-size:22px">Recent tests</div>'
@@ -2133,9 +2337,17 @@ function renderProgress(sec){
     pendingDrill = weak.slice(0, 3).map(function(w){ return w.ch.n; });
     location.hash = '#mock';
   };
+  var retry = sec._body.querySelector('.retry-missed');
+  if (retry) retry.onclick = function(){
+    var items = mistakeList().filter(function(m){ return mcqOk(m.q); });
+    if (!items.length) return;
+    pendingRetry = items;
+    location.hash = '#mock';
+  };
   sec._body.querySelector('.reset').onclick = function(){
     if (!confirm('Clear every saved answer and test result on this device?')) return;
     store.d.answers = {}; store.d.mocks = []; store.d.cards = {}; store.d.last = null;
+    store.d.daily = {}; store.d.mockState = null;
     store.save();
     renderProgress(sec);
     paintCards();
