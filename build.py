@@ -4739,26 +4739,47 @@ a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 
 /* ---------- home ---------- */
-/* warm black-red base with a red wash from the top, so the home reads as colour
-   and not flat black; the scheme stays black and red */
+/* dark charcoal base with a soft lift at the top; no red wash up here */
 .home{position:relative;min-height:100vh;color:#f4f4f5;overflow:hidden;
-  background:radial-gradient(130% 78% at 50% -12%,#3a1219 0%,#20090f 32%,#0e0a0d 62%,#08080a 100%)}
+  background:radial-gradient(120% 80% at 50% 0%,#18181f 0%,#0e0e12 46%,#08080a 100%)}
 /* soft glow drawn as gradients: filter:blur() on these full-width blobs forced
    a full re-rasterise on every scroll frame */
 .aura{position:absolute;inset:-20%;pointer-events:none}
-.aura span{position:absolute;display:block;border-radius:50%;opacity:.85;
+/* the red glow sits low now (bottom corners), not across the top of the page */
+.aura span{position:absolute;display:block;border-radius:50%;opacity:.58;
   animation:drift 26s var(--ease) infinite alternate}
-.aura span:nth-child(1){width:70vw;height:70vw;top:-20%;left:-16%;
-  background:radial-gradient(closest-side,rgba(196,20,42,.95),rgba(150,14,32,.72) 42%,rgba(122,10,23,.3) 64%,transparent 84%)}
-.aura span:nth-child(2){width:54vw;height:54vw;top:24%;right:-16%;animation-delay:-8s;
-  background:radial-gradient(closest-side,rgba(112,12,28,.95),rgba(70,8,18,.7) 46%,rgba(48,4,10,.28) 66%,transparent 86%)}
-.aura span:nth-child(3){width:44vw;height:44vw;bottom:-24%;left:22%;opacity:.62;animation-delay:-15s;
-  background:radial-gradient(closest-side,rgba(224,27,46,.95),rgba(190,18,44,.62) 46%,rgba(179,16,42,.25) 66%,transparent 86%)}
+.aura span:nth-child(1){width:58vw;height:58vw;bottom:-30%;left:-20%;
+  background:radial-gradient(closest-side,rgba(168,16,36,.85),rgba(122,10,23,.5) 44%,transparent 80%)}
+.aura span:nth-child(2){width:46vw;height:46vw;bottom:-24%;right:-18%;animation-delay:-8s;
+  background:radial-gradient(closest-side,rgba(96,12,26,.8),rgba(56,6,14,.42) 46%,transparent 82%)}
+.aura span:nth-child(3){width:34vw;height:34vw;bottom:-18%;left:32%;opacity:.42;animation-delay:-15s;
+  background:radial-gradient(closest-side,rgba(200,22,48,.8),rgba(179,16,42,.4) 46%,transparent 82%)}
 @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}
   to{transform:translate3d(4%,6%,0) scale(1.12)}}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.16;
   background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);
   background-size:3px 3px}
+/* slow rising embers: a quiet bit of life behind the content, no glow layer */
+.embers{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.embers i{position:absolute;bottom:-12px;width:4px;height:4px;border-radius:50%;
+  background:radial-gradient(circle,#ff7a86 0%,rgba(224,27,46,.9) 40%,rgba(224,27,46,0) 72%);
+  box-shadow:0 0 8px 1px rgba(255,51,71,.4);
+  opacity:0;animation:emberRise 20s linear infinite}
+.embers i:nth-child(1){left:5%;animation-duration:21s;animation-delay:-3s;--dx:26px}
+.embers i:nth-child(2){left:12%;width:3px;height:3px;animation-duration:26s;animation-delay:-11s;--dx:-18px}
+.embers i:nth-child(3){left:21%;animation-duration:18s;animation-delay:-7s;--dx:32px}
+.embers i:nth-child(4){left:30%;width:5px;height:5px;animation-duration:28s;animation-delay:-19s;--dx:-24px}
+.embers i:nth-child(5){left:38%;width:3px;height:3px;animation-duration:23s;animation-delay:-14s;--dx:20px}
+.embers i:nth-child(6){left:47%;animation-duration:19s;animation-delay:-5s;--dx:-28px}
+.embers i:nth-child(7){left:56%;width:3px;height:3px;animation-duration:25s;animation-delay:-22s;--dx:16px}
+.embers i:nth-child(8){left:65%;animation-duration:20s;animation-delay:-9s;--dx:30px}
+.embers i:nth-child(9){left:73%;width:5px;height:5px;animation-duration:27s;animation-delay:-16s;--dx:-22px}
+.embers i:nth-child(10){left:81%;width:3px;height:3px;animation-duration:22s;animation-delay:-1s;--dx:18px}
+.embers i:nth-child(11){left:89%;animation-duration:24s;animation-delay:-12s;--dx:-26px}
+.embers i:nth-child(12){left:96%;width:3px;height:3px;animation-duration:29s;animation-delay:-6s;--dx:-20px}
+@keyframes emberRise{0%{transform:translate3d(0,0,0) scale(.7);opacity:0}
+  12%{opacity:.5}70%{opacity:.3}
+  100%{transform:translate3d(var(--dx,18px),-88vh,0) scale(1);opacity:0}}
 
 .wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 24px}
 
@@ -4960,7 +4981,7 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
 
 /* ---------- fancy layers ---------- */
 .home::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:radial-gradient(680px circle at var(--mx,50%) var(--my,0%),rgba(255,51,71,.26),transparent 66%)}
+  background:radial-gradient(640px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.055),transparent 66%)}
 
 .topbar{position:relative;z-index:3;padding:22px 0 0}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -5257,8 +5278,8 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .hero{position:relative}
 .hero::before{content:"";position:absolute;left:-6%;top:-30%;width:64%;height:150%;
   pointer-events:none;z-index:0;
-  background:radial-gradient(closest-side,rgba(255,51,71,.38),rgba(224,27,46,.11) 56%,transparent 76%);
-  filter:blur(14px);animation:heroGlow 13s var(--ease) infinite alternate}
+  background:radial-gradient(closest-side,rgba(255,255,255,.055),rgba(255,255,255,.015) 56%,transparent 76%);
+  animation:heroGlow 13s var(--ease) infinite alternate}
 .hero > *{position:relative;z-index:1}
 @keyframes heroGlow{from{opacity:.65;transform:translate3d(0,0,0) scale(.96)}
   to{opacity:1;transform:translate3d(2%,3%,0) scale(1.05)}}
@@ -5285,6 +5306,7 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 /* continuous decorative animations are paused while the page is scrolling so
    they stop competing with scroll painting, then resume when it settles */
 body.is-scrolling .aura span,
+body.is-scrolling .embers i,
 body.is-scrolling .shapes i,
 body.is-scrolling .marquee-track,
 body.is-scrolling .credits-big::before,
@@ -6831,6 +6853,7 @@ html_doc = f'''<!DOCTYPE html>
 <div id="home" class="home">
   <div class="aura"><span></span><span></span><span></span></div>
   <div class="grain"></div>
+  <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="topbar">
       <div class="topbar-in">
