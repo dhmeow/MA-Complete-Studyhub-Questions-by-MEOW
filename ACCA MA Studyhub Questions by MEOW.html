@@ -52,20 +52,21 @@ a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 
 /* ---------- home ---------- */
-/* a slightly lighter base instead of flat black, so the red glow reads as colour */
+/* warm black-red base with a red wash from the top, so the home reads as colour
+   and not flat black; the scheme stays black and red */
 .home{position:relative;min-height:100vh;color:#f4f4f5;overflow:hidden;
-  background:radial-gradient(120% 70% at 50% -10%,#1b1b23 0%,#101015 45%,#0a0a0c 100%)}
+  background:radial-gradient(130% 78% at 50% -12%,#3a1219 0%,#20090f 32%,#0e0a0d 62%,#08080a 100%)}
 /* soft glow drawn as gradients: filter:blur() on these full-width blobs forced
    a full re-rasterise on every scroll frame */
 .aura{position:absolute;inset:-20%;pointer-events:none}
-.aura span{position:absolute;display:block;border-radius:50%;opacity:.68;
+.aura span{position:absolute;display:block;border-radius:50%;opacity:.85;
   animation:drift 26s var(--ease) infinite alternate}
-.aura span:nth-child(1){width:64vw;height:64vw;top:-18%;left:-14%;
-  background:radial-gradient(closest-side,rgba(166,16,36,.92),rgba(122,10,23,.55) 45%,transparent 78%)}
-.aura span:nth-child(2){width:48vw;height:48vw;top:26%;right:-14%;animation-delay:-8s;
-  background:radial-gradient(closest-side,rgba(86,10,24,.92),rgba(48,4,10,.58) 48%,transparent 80%)}
-.aura span:nth-child(3){width:38vw;height:38vw;bottom:-22%;left:24%;opacity:.42;animation-delay:-15s;
-  background:radial-gradient(closest-side,rgba(196,20,46,.92),rgba(179,16,42,.5) 48%,transparent 80%)}
+.aura span:nth-child(1){width:70vw;height:70vw;top:-20%;left:-16%;
+  background:radial-gradient(closest-side,rgba(196,20,42,.95),rgba(150,14,32,.72) 42%,rgba(122,10,23,.3) 64%,transparent 84%)}
+.aura span:nth-child(2){width:54vw;height:54vw;top:24%;right:-16%;animation-delay:-8s;
+  background:radial-gradient(closest-side,rgba(112,12,28,.95),rgba(70,8,18,.7) 46%,rgba(48,4,10,.28) 66%,transparent 86%)}
+.aura span:nth-child(3){width:44vw;height:44vw;bottom:-24%;left:22%;opacity:.62;animation-delay:-15s;
+  background:radial-gradient(closest-side,rgba(224,27,46,.95),rgba(190,18,44,.62) 46%,rgba(179,16,42,.25) 66%,transparent 86%)}
 @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}
   to{transform:translate3d(4%,6%,0) scale(1.12)}}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.16;
@@ -86,11 +87,11 @@ img{max-width:100%;display:block}
 @keyframes kdotPulse{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
 .hero h1{margin:0;font-weight:700;letter-spacing:-.03em;line-height:.98;
   font-size:clamp(46px,8.4vw,104px)}
-.hero h1 .out{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.45)}
+.hero h1 .out{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.7)}
 .hero h1 em{font-style:normal;color:var(--red-2)}
-.hero .sub{max-width:560px;color:#b9b9c0;font-size:15.5px;line-height:1.6;margin:0}
+.hero .sub{max-width:560px;color:#e4e4ea;font-size:15.5px;line-height:1.6;margin:0}
 .credit{display:flex;align-items:center;gap:14px;margin-top:4px;flex-wrap:wrap}
-.credit .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8b8b93}
+.credit .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#f0b3ba}
 .credit .name{font-size:clamp(22px,3.4vw,34px);font-weight:700;letter-spacing:.06em;
   color:#fff}
 .credit .name b{color:var(--red-2);font-weight:700}
@@ -107,10 +108,10 @@ img{max-width:100%;display:block}
 
 .chapters{padding:24px 0 56px}
 .chapters-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;
-  border-top:1px solid rgba(255,255,255,.12);padding-top:28px;margin-bottom:22px}
+  border-top:1px solid rgba(255,110,125,.24);padding-top:28px;margin-bottom:22px}
 .chapters-head h2{margin:0;font-size:13px;letter-spacing:.22em;text-transform:uppercase;
-  color:#9a9aa2;font-weight:500}
-.chapters-head .count{font-size:13px;color:#6f6f78}
+  color:#ffd0d5;font-weight:500}
+.chapters-head .count{font-size:13px;color:#c4c4cd}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .card{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;
   min-height:150px;
@@ -124,11 +125,11 @@ img{max-width:100%;display:block}
 .card:hover::after{opacity:1}
 .card .top{display:flex;align-items:center;justify-content:space-between}
 .card .no{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--red-2)}
-.card .qn{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#77777f}
+.card .qn{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#c2c2cc}
 .card h3{margin:0;font-size:16px;font-weight:500;line-height:1.4;letter-spacing:-.01em;
   color:#f0f0f2}
 .card .arrow{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:11px;
-  letter-spacing:.12em;text-transform:uppercase;color:#8a8a92;
+  letter-spacing:.12em;text-transform:uppercase;color:#d6d6de;
   transition:color .35s var(--ease),gap .35s var(--ease)}
 .card .arrow svg{width:13px;height:13px;flex:none}
 .card:hover .arrow{color:#fff;gap:12px}
@@ -272,7 +273,7 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
 
 /* ---------- fancy layers ---------- */
 .home::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:radial-gradient(620px circle at var(--mx,50%) var(--my,0%),rgba(224,27,46,.16),transparent 65%)}
+  background:radial-gradient(680px circle at var(--mx,50%) var(--my,0%),rgba(255,51,71,.26),transparent 66%)}
 
 .topbar{position:relative;z-index:3;padding:22px 0 0}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -282,8 +283,8 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
   box-shadow:0 0 0 4px rgba(224,27,46,.18),0 0 18px 2px rgba(255,51,71,.55);
   animation:pulse 2.6s var(--ease) infinite}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.28);opacity:1}}
-.brand-sub{color:#6f6f78;font-weight:400;letter-spacing:.2em}
-.brand-txt{font-size:10px;letter-spacing:.28em;color:#9a9aa2;font-weight:500}
+.brand-sub{color:#c6c6ce;font-weight:400;letter-spacing:.2em}
+.brand-txt{font-size:10px;letter-spacing:.28em;color:#f2f2f6;font-weight:600}
 .brand-name{font-size:clamp(15px,1.8vw,19px);letter-spacing:.32em;font-weight:700;
   background:linear-gradient(100deg,#fff,#ff9aa5 38%,#e01b2e 58%,#fff 82%);
   background-size:250% 100%;-webkit-background-clip:text;background-clip:text;
@@ -291,8 +292,8 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
   animation:sheen 9s linear infinite;
   filter:drop-shadow(0 6px 18px rgba(224,27,46,.45))}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);
-  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#9a9aa2;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
+  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#e2e2ea;
   white-space:nowrap;
   transition:border-color .35s var(--ease),color .35s var(--ease)}
 .pill b{color:#fff;letter-spacing:.2em}
@@ -318,17 +319,17 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
   box-shadow:0 18px 38px -28px rgba(224,27,46,.9)}
 .stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;color:#fff;line-height:1.15}
 .stat span{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.18em;
-  text-transform:uppercase;color:#85858d}
+  text-transform:uppercase;color:#d0d0d9}
 
 .marquee{position:relative;z-index:2;margin:34px -24px 0;overflow:hidden;
-  border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);
-  background:rgba(255,255,255,.02);
+  border-top:1px solid rgba(255,110,125,.2);border-bottom:1px solid rgba(255,110,125,.2);
+  background:rgba(224,27,46,.07);
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marquee-track{display:flex;width:max-content;animation:slide 52s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
 .marquee span{display:inline-flex;align-items:center;gap:12px;padding:12px 20px;
-  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8d8d95;white-space:nowrap}
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#dcdce4;white-space:nowrap}
 .marquee span::after{content:"";width:4px;height:4px;border-radius:50%;background:rgba(224,27,46,.85)}
 @keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
@@ -336,7 +337,7 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
   animation-delay:calc(var(--i,0) * 28ms)}
 @keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .card .wm{position:absolute;right:8px;bottom:2px;font-size:82px;font-weight:700;line-height:1;
-  letter-spacing:-.07em;color:rgba(255,255,255,.045);pointer-events:none}
+  letter-spacing:-.07em;color:rgba(255,110,125,.07);pointer-events:none}
 .card .shade{position:absolute;inset:0;border-radius:16px;pointer-events:none;
   background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.09) 48%,transparent 64%);
   transform:translateX(-120%);transition:transform .95s var(--ease)}
@@ -382,7 +383,7 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
   30%{transform:translateY(-11px)}
   62%{transform:translateY(4px)}}
 .credits-big .cb-note{position:relative;z-index:2;font-size:10.5px;letter-spacing:.24em;
-  text-transform:uppercase;color:#a9a3aa}
+  text-transform:uppercase;color:#f0e0e4}
 @keyframes creditGlow{from{transform:translateX(-50%) scale(.92);opacity:.65}
   to{transform:translateX(-50%) scale(1.12);opacity:1}}
 @keyframes creditSweep{0%,62%{transform:translateX(-70%) rotate(5deg)}
@@ -485,7 +486,7 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 @keyframes igPulse{0%,100%{box-shadow:0 0 14px rgba(224,27,46,.45),0 0 0 3px rgba(255,51,71,.08) inset}
   50%{box-shadow:0 0 27px rgba(255,51,71,.85),0 0 0 3px rgba(255,51,71,.2) inset}}
 .foot-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
-  margin-top:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6a6a72}
+  margin-top:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b8b8c2}
 
 .progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:60;
   transform:scaleX(0);transform-origin:0 50%;will-change:transform;
@@ -558,7 +559,7 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 
 /* ---------- home flourish ---------- */
 .home::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-  background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);
+  background-image:radial-gradient(rgba(255,150,160,.16) 1px,transparent 1px);
   background-size:34px 34px;
   -webkit-mask-image:radial-gradient(130% 85% at 50% 0,#000 6%,transparent 68%);
   mask-image:radial-gradient(130% 85% at 50% 0,#000 6%,transparent 68%)}
@@ -569,8 +570,8 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .hero{position:relative}
 .hero::before{content:"";position:absolute;left:-6%;top:-30%;width:64%;height:150%;
   pointer-events:none;z-index:0;
-  background:radial-gradient(closest-side,rgba(224,27,46,.22),rgba(224,27,46,.05) 58%,transparent 76%);
-  animation:heroGlow 13s var(--ease) infinite alternate}
+  background:radial-gradient(closest-side,rgba(255,51,71,.38),rgba(224,27,46,.11) 56%,transparent 76%);
+  filter:blur(14px);animation:heroGlow 13s var(--ease) infinite alternate}
 .hero > *{position:relative;z-index:1}
 @keyframes heroGlow{from{opacity:.65;transform:translate3d(0,0,0) scale(.96)}
   to{opacity:1;transform:translate3d(2%,3%,0) scale(1.05)}}
@@ -582,15 +583,16 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 /* home cards and chips get their frosted look back: blur the glow behind them
    and lift the saturation, the way the earlier home looked */
 .home .card{
-  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
-  border-color:rgba(255,255,255,.2);
-  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
-  box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 24px 52px -34px rgba(0,0,0,.95)}
-.home .card:hover{background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.05))}
-.stat,.pill,.btn-ghost{
+  background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,51,71,.065));
   border-color:rgba(255,255,255,.22);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
-  box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 20px 44px -32px rgba(0,0,0,.9)}
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 24px 52px -34px rgba(0,0,0,.95)}
+.home .card:hover{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,51,71,.11))}
+.stat,.pill,.btn-ghost{
+  border-color:rgba(255,255,255,.24);
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,51,71,.055));
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:0 1px 0 rgba(255,255,255,.24) inset,0 20px 44px -32px rgba(0,0,0,.9)}
 .opt{transition:background .3s var(--ease),border-radius .3s var(--ease)}
 
 /* continuous decorative animations are paused while the page is scrolling so
@@ -782,16 +784,17 @@ body.paging .view{animation:viewIn .45s var(--ease)}
   margin-bottom:12px;flex-wrap:wrap}
 .tools-head h2{margin:0;font-size:13px;letter-spacing:.22em;text-transform:uppercase;
   color:#f0a7ad;font-weight:500}
-.tools-head .count{font-size:12px;color:#6f6f78}
+.tools-head .count{font-size:12px;color:#c4c4cd}
 .tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .tool{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:16px;
-  border:1px solid rgba(255,255,255,.14);
-  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
-  box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 18px 44px -34px #000;
+  border:1px solid rgba(255,255,255,.2);
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,51,71,.07));
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 18px 44px -34px #000;
   transition:border-color .3s var(--ease),transform .3s var(--ease)}
 .tool:hover{border-color:rgba(255,51,71,.5);transform:translateY(-2px)}
 .tool b{font-size:14px;color:#fff;font-weight:600}
-.tool span{font-size:12px;color:#8a8a93;line-height:1.5}
+.tool span{font-size:12px;color:#d0d0d9;line-height:1.5}
 
 .cont{display:none;margin:0 0 24px}
 .cont.on{display:block}
@@ -803,7 +806,7 @@ body.paging .view{animation:viewIn .45s var(--ease)}
 .cont .go{margin-left:auto;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#ff8e9a}
 
 .card-prog{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:10px;
-  letter-spacing:.1em;text-transform:uppercase;color:#8a8a93}
+  letter-spacing:.1em;text-transform:uppercase;color:#cdcdd6}
 .card-prog .ring{width:20px;height:20px;border-radius:50%;flex:none;
   background:conic-gradient(var(--red-2) calc(var(--p,0) * 1%),rgba(255,255,255,.15) 0);
   -webkit-mask:radial-gradient(farthest-side,transparent 60%,#000 61%);
@@ -870,8 +873,8 @@ body.paging .view{animation:viewIn .45s var(--ease)}
 .q-flag:focus-visible{outline:2px solid rgba(255,51,71,.7);outline-offset:2px}
 .q-flag.on{color:#ffb3bb;border-color:rgba(255,51,71,.5);background:rgba(224,27,46,.16)}
 .q-flag.on svg{fill:currentColor}
-.goal{margin:0 0 24px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.1);
-  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+.goal{margin:0 0 24px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,110,125,.22);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,51,71,.045))}
 .goal-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .goal-top b{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#ff8e9a;font-weight:600}
 .goal-top span{font-size:13px;color:#dcdce3}
