@@ -4739,48 +4739,23 @@ a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 
 /* ---------- home ---------- */
-/* dark charcoal base with a soft lift at the top; no red wash up here */
+/* near-black warm base; no grey lift and no white spotlight */
 .home{position:relative;min-height:100vh;color:#f4f4f5;overflow:hidden;
-  background:radial-gradient(120% 80% at 50% 0%,#18181f 0%,#0e0e12 46%,#08080a 100%)}
-/* soft glow drawn as gradients: filter:blur() on these full-width blobs forced
-   a full re-rasterise on every scroll frame */
-.aura{position:absolute;inset:-20%;pointer-events:none}
-/* the red glow sits low now (bottom corners), not across the top of the page */
-.aura span{position:absolute;display:block;border-radius:50%;opacity:.58;
-  animation:drift 26s var(--ease) infinite alternate}
-.aura span:nth-child(1){width:58vw;height:58vw;bottom:-30%;left:-20%;
-  background:radial-gradient(closest-side,rgba(168,16,36,.85),rgba(122,10,23,.5) 44%,transparent 80%)}
-.aura span:nth-child(2){width:46vw;height:46vw;bottom:-24%;right:-18%;animation-delay:-8s;
-  background:radial-gradient(closest-side,rgba(96,12,26,.8),rgba(56,6,14,.42) 46%,transparent 82%)}
-.aura span:nth-child(3){width:34vw;height:34vw;bottom:-18%;left:32%;opacity:.42;animation-delay:-15s;
-  background:radial-gradient(closest-side,rgba(200,22,48,.8),rgba(179,16,42,.4) 46%,transparent 82%)}
-@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}
-  to{transform:translate3d(4%,6%,0) scale(1.12)}}
+  background:radial-gradient(120% 90% at 50% 0%,#110a0c 0%,#090708 50%,#050506 100%)}
+/* two slow red aurora bands drawn as gradients: filter:blur() on these full-width
+   blobs forced a full re-rasterise on every scroll frame */
+.aura{position:absolute;inset:-12%;pointer-events:none;overflow:hidden}
+.aura span{position:absolute;display:block;border-radius:50%;opacity:.46;
+  animation:drift 42s ease-in-out infinite alternate}
+.aura span:nth-child(1){width:86vw;height:36vw;top:2%;left:-24%;
+  background:radial-gradient(ellipse closest-side,rgba(186,20,44,.55),rgba(110,10,24,.26) 48%,transparent 80%)}
+.aura span:nth-child(2){width:70vw;height:32vw;top:40%;right:-22%;opacity:.36;animation-delay:-21s;
+  background:radial-gradient(ellipse closest-side,rgba(132,12,30,.5),rgba(64,6,14,.22) 50%,transparent 80%)}
+@keyframes drift{from{transform:translate3d(-4%,0,0) rotate(-7deg) scale(1)}
+  to{transform:translate3d(8%,5%,0) rotate(5deg) scale(1.14)}}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.16;
   background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);
   background-size:3px 3px}
-/* slow rising embers: a quiet bit of life behind the content, no glow layer */
-.embers{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
-.embers i{position:absolute;bottom:-12px;width:4px;height:4px;border-radius:50%;
-  background:radial-gradient(circle,#ff7a86 0%,rgba(224,27,46,.9) 40%,rgba(224,27,46,0) 72%);
-  box-shadow:0 0 8px 1px rgba(255,51,71,.4);
-  opacity:0;animation:emberRise 20s linear infinite}
-.embers i:nth-child(1){left:5%;animation-duration:21s;animation-delay:-3s;--dx:26px}
-.embers i:nth-child(2){left:12%;width:3px;height:3px;animation-duration:26s;animation-delay:-11s;--dx:-18px}
-.embers i:nth-child(3){left:21%;animation-duration:18s;animation-delay:-7s;--dx:32px}
-.embers i:nth-child(4){left:30%;width:5px;height:5px;animation-duration:28s;animation-delay:-19s;--dx:-24px}
-.embers i:nth-child(5){left:38%;width:3px;height:3px;animation-duration:23s;animation-delay:-14s;--dx:20px}
-.embers i:nth-child(6){left:47%;animation-duration:19s;animation-delay:-5s;--dx:-28px}
-.embers i:nth-child(7){left:56%;width:3px;height:3px;animation-duration:25s;animation-delay:-22s;--dx:16px}
-.embers i:nth-child(8){left:65%;animation-duration:20s;animation-delay:-9s;--dx:30px}
-.embers i:nth-child(9){left:73%;width:5px;height:5px;animation-duration:27s;animation-delay:-16s;--dx:-22px}
-.embers i:nth-child(10){left:81%;width:3px;height:3px;animation-duration:22s;animation-delay:-1s;--dx:18px}
-.embers i:nth-child(11){left:89%;animation-duration:24s;animation-delay:-12s;--dx:-26px}
-.embers i:nth-child(12){left:96%;width:3px;height:3px;animation-duration:29s;animation-delay:-6s;--dx:-20px}
-@keyframes emberRise{0%{transform:translate3d(0,0,0) scale(.7);opacity:0}
-  12%{opacity:.5}70%{opacity:.3}
-  100%{transform:translate3d(var(--dx,18px),-88vh,0) scale(1);opacity:0}}
-
 .wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 24px}
 
 .hero{padding:44px 0 24px;display:flex;flex-direction:column;gap:15px}
@@ -4980,9 +4955,6 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
 .q.bare .q-meta{padding-left:0}
 
 /* ---------- fancy layers ---------- */
-.home::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:radial-gradient(640px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.055),transparent 66%)}
-
 .topbar{position:relative;z-index:3;padding:22px 0 0}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;
@@ -5276,13 +5248,7 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
   color:transparent;-webkit-text-fill-color:transparent}
 @keyframes sheen{from{background-position:0% 50%}to{background-position:300% 50%}}
 .hero{position:relative}
-.hero::before{content:"";position:absolute;left:-6%;top:-30%;width:64%;height:150%;
-  pointer-events:none;z-index:0;
-  background:radial-gradient(closest-side,rgba(255,255,255,.055),rgba(255,255,255,.015) 56%,transparent 76%);
-  animation:heroGlow 13s var(--ease) infinite alternate}
 .hero > *{position:relative;z-index:1}
-@keyframes heroGlow{from{opacity:.65;transform:translate3d(0,0,0) scale(.96)}
-  to{opacity:1;transform:translate3d(2%,3%,0) scale(1.05)}}
 .hero:hover .kicker{color:#e6e6ea;border-color:rgba(255,51,71,.4)}
 .cta .btn-ghost{border-color:rgba(255,255,255,.24)}
 .cta .btn-ghost:hover{border-color:rgba(255,51,71,.55);color:#fff}
@@ -5306,14 +5272,12 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 /* continuous decorative animations are paused while the page is scrolling so
    they stop competing with scroll painting, then resume when it settles */
 body.is-scrolling .aura span,
-body.is-scrolling .embers i,
 body.is-scrolling .shapes i,
 body.is-scrolling .marquee-track,
 body.is-scrolling .credits-big::before,
 body.is-scrolling .sparkles i,
 body.is-scrolling .cb-dust i,
 body.is-scrolling .hero em,
-body.is-scrolling .hero::before,
 body.is-scrolling .kdot,
 body.is-scrolling .ig-ic{animation-play-state:paused}
 
@@ -6851,9 +6815,8 @@ html_doc = f'''<!DOCTYPE html>
 <div class="shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <div id="home" class="home">
-  <div class="aura"><span></span><span></span><span></span></div>
+  <div class="aura"><span></span><span></span></div>
   <div class="grain"></div>
-  <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="topbar">
       <div class="topbar-in">
