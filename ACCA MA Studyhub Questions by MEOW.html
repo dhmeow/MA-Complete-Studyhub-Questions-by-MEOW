@@ -71,9 +71,9 @@ img{max-width:100%;display:block}
   background-size:3px 3px}
 .wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 24px}
 
-.hero{padding:44px 0 24px;display:flex;flex-direction:column;gap:15px}
+.hero{padding:30px 0 18px;display:flex;flex-direction:column;gap:12px}
 .kicker{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;
-  padding:7px 15px;border-radius:999px;font-size:11px;letter-spacing:.22em;
+  padding:6px 13px;border-radius:999px;font-size:10.5px;letter-spacing:.2em;
   text-transform:uppercase;color:#f0a7ad;font-weight:500;
   border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.035);
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
@@ -81,17 +81,17 @@ img{max-width:100%;display:block}
 .kicker .kdot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--red-2);
   box-shadow:0 0 10px rgba(255,51,71,.9);animation:kdotPulse 2.6s var(--ease) infinite}
 @keyframes kdotPulse{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
-.hero h1{margin:0;font-weight:700;letter-spacing:-.03em;line-height:.98;
-  font-size:clamp(46px,8.4vw,104px)}
+.hero h1{margin:0;font-weight:700;letter-spacing:-.045em;line-height:.94;
+  font-size:clamp(40px,6.2vw,76px)}
 .hero h1 .out{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.7)}
 .hero h1 em{font-style:normal;color:var(--red-2)}
-.hero .sub{max-width:560px;color:#e4e4ea;font-size:15.5px;line-height:1.6;margin:0}
-.credit{display:flex;align-items:center;gap:14px;margin-top:4px;flex-wrap:wrap}
+.hero .sub{max-width:560px;color:#dcdce4;font-size:15px;line-height:1.55;margin:0}
+.credit{display:flex;align-items:center;gap:14px;margin-top:1px;flex-wrap:wrap}
 .credit .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#f0b3ba}
 .credit .name{font-size:clamp(22px,3.4vw,34px);font-weight:700;letter-spacing:.06em;
   color:#fff}
 .credit .name b{color:var(--red-2);font-weight:700}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;
   font-size:14px;font-weight:500;letter-spacing:.01em;border:1px solid transparent;
   transition:transform .35s var(--ease),background .35s var(--ease),border-color .35s var(--ease),
@@ -102,33 +102,48 @@ img{max-width:100%;display:block}
 .btn-ghost{border-color:rgba(255,255,255,.18);color:#ececf0;background:rgba(255,255,255,.02)}
 .btn-ghost:hover{border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
 
-.chapters{padding:24px 0 56px}
-.chapters-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;
-  border-top:1px solid rgba(255,110,125,.24);padding-top:28px;margin-bottom:22px}
-.chapters-head h2{margin:0;font-size:13px;letter-spacing:.22em;text-transform:uppercase;
-  color:#ffd0d5;font-weight:500}
-.chapters-head .count{font-size:13px;color:#c4c4cd}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;
-  min-height:150px;
-  border:1px solid rgba(255,255,255,.1);border-radius:16px;background:
+.chapters{padding:26px 0 54px}
+.chapters-head{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  border-top:1px solid rgba(255,110,125,.24);padding-top:24px;margin-bottom:22px;flex-wrap:wrap}
+.chapters-head h2{margin:0;display:inline-flex;align-items:center;gap:10px;font-size:12px;
+  letter-spacing:.22em;text-transform:uppercase;color:#ffd0d5;font-weight:600}
+.sec-no{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:21px;
+  padding:0 8px;border-radius:999px;font-size:10px;letter-spacing:.06em;font-weight:700;
+  color:#fff;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#ff3347,#c8121f);box-shadow:0 8px 20px -12px rgba(224,27,46,.9)}
+.chapters-head .count{font-size:11.5px;letter-spacing:.04em;color:#b9b9c2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;
+  min-height:172px;
+  border:1px solid rgba(255,255,255,.12);border-radius:22px;background:
     linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
   transition:transform .4s var(--ease),border-color .4s var(--ease),background .4s var(--ease)}
-.card::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;
-  background:radial-gradient(120px 80px at 100% 0,rgba(224,27,46,.35),transparent 70%);
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#ff3347 28%,#ff8e9a 50%,#ff3347 72%,transparent);
+  transform:scaleX(0);transition:transform .45s var(--ease)}
+.card::after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
+  background:radial-gradient(150px 100px at 100% 0,rgba(224,27,46,.32),transparent 70%);
   opacity:0;transition:opacity .4s var(--ease)}
-.card:hover{transform:translateY(-4px);border-color:rgba(224,27,46,.55)}
+.card:hover{transform:translateY(-4px);border-color:rgba(224,27,46,.5)}
+.card:hover::before{transform:scaleX(1)}
 .card:hover::after{opacity:1}
-.card .top{display:flex;align-items:center;justify-content:space-between}
-.card .no{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--red-2)}
-.card .qn{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#c2c2cc}
-.card h3{margin:0;font-size:16px;font-weight:500;line-height:1.4;letter-spacing:-.01em;
-  color:#f0f0f2}
-.card .arrow{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:11px;
-  letter-spacing:.12em;text-transform:uppercase;color:#d6d6de;
+.card .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card .no{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;
+  border:1px solid rgba(255,110,125,.28);background:rgba(224,27,46,.10);
+  font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#ffb3bb;font-variant-numeric:tabular-nums}
+.card .qn{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#b9b9c2}
+.card h3{margin:0;font-size:17px;font-weight:600;line-height:1.34;letter-spacing:-.015em;
+  color:#f6f6f8}
+.card .arrow{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:#cfcfd8;
   transition:color .35s var(--ease),gap .35s var(--ease)}
 .card .arrow svg{width:13px;height:13px;flex:none}
 .card:hover .arrow{color:#fff;gap:12px}
+.card-line{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:2;
+  background:rgba(255,255,255,.05);pointer-events:none;overflow:hidden}
+.card-line i{display:block;height:100%;width:calc(var(--p,0) * 1%);
+  background:linear-gradient(90deg,#ff3347,#ff8e9a);box-shadow:0 0 10px rgba(255,51,71,.55);
+  transition:width .5s var(--ease)}
 
 footer.site{padding:30px 0 42px;border-top:1px solid rgba(255,255,255,.1);
   display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
@@ -268,7 +283,7 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
 .q.bare .q-meta{padding-left:0}
 
 /* ---------- fancy layers ---------- */
-.topbar{position:relative;z-index:3;padding:22px 0 0}
+.topbar{position:relative;z-index:3;padding:18px 0 0}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;
   letter-spacing:.26em;text-transform:uppercase;color:#f2f2f4;white-space:nowrap}
@@ -284,7 +299,8 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
   color:transparent;-webkit-text-fill-color:transparent;
   animation:sheen 9s linear infinite;
   filter:drop-shadow(0 6px 18px rgba(224,27,46,.45))}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+.hud{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
   border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
   font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#e2e2ea;
   white-space:nowrap;
@@ -292,7 +308,7 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
 .pill b{color:#fff;letter-spacing:.2em}
 .pill:hover{border-color:rgba(224,27,46,.5);color:#dcdce0}
 
-.hero{padding:34px 0 22px}
+.hero{padding:28px 0 16px}
 .credit .name{display:inline-flex;gap:.02em;letter-spacing:.02em}
 .credit .name b{display:inline-block;color:#fff;font-weight:700;
   animation:float 5s var(--ease) infinite}
@@ -302,19 +318,16 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
 .credit .name b:nth-child(4){color:var(--red-2);animation-delay:.42s}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 
-.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:0}
-.stat{flex:1 1 120px;min-width:118px;padding:14px 16px;border-radius:14px;
-  border:1px solid rgba(255,255,255,.1);
-  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012))}
-.stat{transition:transform .4s var(--ease),border-color .4s var(--ease),
-  background .4s var(--ease),box-shadow .4s var(--ease)}
-.stat:hover{transform:translateY(-3px);border-color:rgba(224,27,46,.42);
-  box-shadow:0 18px 38px -28px rgba(224,27,46,.9)}
-.stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;color:#fff;line-height:1.15}
-.stat span{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.18em;
-  text-transform:uppercase;color:#d0d0d9}
+.stat{display:inline-flex;align-items:baseline;gap:7px;flex:none;min-width:0;padding:0;
+  border:0;border-radius:0;background:none;box-shadow:none}
+.stat + .stat{padding-left:14px;border-left:1px solid rgba(255,255,255,.12)}
+.stat b{display:inline;font-size:24px;font-weight:700;letter-spacing:-.04em;color:#fff;
+  line-height:1;font-variant-numeric:tabular-nums;transition:color .3s var(--ease)}
+.stat span{display:inline;margin:0;font-size:9.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:#b9b9c2}
+.stat:hover b{color:#ff8e9a}
 
-.marquee{position:relative;z-index:2;margin:34px -24px 0;overflow:hidden;
+.marquee{position:relative;z-index:2;margin:6px -24px 0;overflow:hidden;
   border-top:1px solid rgba(255,110,125,.2);border-bottom:1px solid rgba(255,110,125,.2);
   background:rgba(224,27,46,.07);
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
@@ -331,7 +344,7 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
 @keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .card .wm{position:absolute;right:8px;bottom:2px;font-size:82px;font-weight:700;line-height:1;
   letter-spacing:-.07em;color:rgba(255,110,125,.07);pointer-events:none}
-.card .shade{position:absolute;inset:0;border-radius:16px;pointer-events:none;
+.card .shade{position:absolute;inset:0;border-radius:22px;pointer-events:none;
   background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.09) 48%,transparent 64%);
   transform:translateX(-120%);transition:transform .95s var(--ease)}
 .card:hover .shade{transform:translateX(120%)}
@@ -481,6 +494,25 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .foot-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
   margin-top:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b8b8c2}
 
+.minibar{position:fixed;top:0;left:0;right:0;z-index:55;pointer-events:none;
+  background:rgba(9,7,8,.9);border-bottom:1px solid rgba(255,110,125,.18);
+  transform:translate3d(0,-102%,0);opacity:0;
+  transition:transform .4s var(--ease),opacity .3s var(--ease)}
+.minibar.on{transform:none;opacity:1}
+.minibar-in{max-width:1080px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;
+  justify-content:space-between;gap:16px}
+.minibar-brand{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:#f2f2f6;white-space:nowrap}
+.minibar-brand em{font-style:normal;color:#ff3347;font-weight:700}
+.mb-dot{width:7px;height:7px;border-radius:50%;background:var(--red-2);flex:none;
+  box-shadow:0 0 10px rgba(255,51,71,.8)}
+.minibar-stat{display:inline-flex;align-items:baseline;gap:8px;font-size:10.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:#a9a9b4;white-space:nowrap}
+.minibar-stat b{color:#fff;font-size:12.5px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.minibar-bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:rgba(255,255,255,.05);overflow:hidden}
+.minibar-bar i{display:block;height:100%;width:calc(var(--p,0) * 1%);
+  background:linear-gradient(90deg,var(--red),var(--red-2));transition:width .5s var(--ease)}
 .progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:60;
   transform:scaleX(0);transform-origin:0 50%;will-change:transform;
   background:linear-gradient(90deg,var(--red),var(--red-2));
@@ -567,15 +599,15 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .cta .btn-ghost:hover{border-color:rgba(255,51,71,.55);color:#fff}
 
 /* ---------- iOS glass pass ---------- */
-/* home cards and chips get their frosted look back: blur the glow behind them
-   and lift the saturation, the way the earlier home looked */
+/* chips keep a soft frosted look; the 26 chapter cards use a much lighter blur
+   so they stay cheap to paint on phones */
 .home .card{
   background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,51,71,.065));
   border-color:rgba(255,255,255,.22);
-  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
   box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 24px 52px -34px rgba(0,0,0,.95)}
 .home .card:hover{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,51,71,.11))}
-.stat,.pill,.btn-ghost{
+.pill,.btn-ghost{
   border-color:rgba(255,255,255,.24);
   background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,51,71,.055));
   -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
@@ -704,6 +736,7 @@ body.is-scrolling .credits-big::before,body.is-scrolling .credits-big::after{ani
 .home.enter .hero > *:nth-child(7){animation-delay:.44s}
 .home.enter .chapters-head{animation-delay:.12s}
 .home.enter .marquee{animation-delay:.18s}
+.home.enter .cont.on,.home.enter .goal{animation:riseIn .85s var(--ease) backwards;animation-delay:.2s}
 .home.enter footer.site{animation-delay:.1s}
 .home.enter .card{animation:cardIn .75s var(--ease) backwards;
   animation-delay:calc(var(--i,0) * 38ms + 120ms)}
@@ -719,12 +752,22 @@ body.paging .view{animation:viewIn .45s var(--ease)}
   .fade{opacity:1;transform:none}
 }
 @media (max-width:640px){
-  .hero{padding:52px 0 28px}
-  .topbar{padding:16px 0 0}
+  .hero{padding:26px 0 16px}
+  .topbar{padding:14px 0 0}
+  .topbar-in{gap:8px 10px}
   .brand{font-size:11px;letter-spacing:.2em}
   .brand-sub,.brand-txt{display:none}
   .brand-name{font-size:15px;letter-spacing:.28em}
-  .pill{font-size:9.5px;letter-spacing:.14em;padding:7px 11px}
+  .hud{gap:10px 14px}
+  .stat{gap:5px}
+  .stat + .stat{padding-left:10px}
+  .stat b{font-size:18px}
+  .stat span{font-size:8px;letter-spacing:.12em}
+  .pill{display:none}
+  .home .card{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .cont a{padding:14px 16px;gap:12px}
+  .cont-ic{width:36px;height:36px;border-radius:12px}
+  .minibar-in{padding:10px 16px}
   .q-body{padding-left:0}
   .q-meta{padding-left:0}
   .opt{padding:8px 0}
@@ -740,7 +783,7 @@ body.paging .view{animation:viewIn .45s var(--ease)}
 @media print{
   @page{margin:14mm}
   html,body{background:#fff!important;color:#111!important}
-  .shapes,.progress,.totop,.marquee,.bar,.aura,.grain,.q-toast,
+  .shapes,.progress,.totop,.marquee,.bar,.aura,.grain,.q-toast,.minibar,
   footer.site,.chapters-head,.home::before,.home::after{display:none!important}
   .wrap{max-width:100%;padding:0}
   .chapter{padding:0;max-width:100%}
@@ -765,33 +808,67 @@ body.paging .view{animation:viewIn .45s var(--ease)}
 }
 
 /* ---------- study tools ---------- */
-.tools{padding:0 0 38px}
-.tools-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
-  margin-bottom:12px;flex-wrap:wrap}
-.tools-head h2{margin:0;font-size:13px;letter-spacing:.22em;text-transform:uppercase;
-  color:#f0a7ad;font-weight:500}
-.tools-head .count{font-size:12px;color:#c4c4cd}
-.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.tool{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:16px;
+.tools{padding:0 0 44px}
+.tools-head{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  border-top:1px solid rgba(255,110,125,.24);padding-top:24px;margin-bottom:22px;flex-wrap:wrap}
+.tools-head h2{margin:0;display:inline-flex;align-items:center;gap:10px;font-size:12px;
+  letter-spacing:.22em;text-transform:uppercase;color:#ffd0d5;font-weight:600}
+.tools-head .count{font-size:11.5px;letter-spacing:.04em;color:#b9b9c2}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tool{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;
+  padding:24px 26px 22px;min-height:136px;border-radius:22px;
   border:1px solid rgba(255,255,255,.2);
   background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,51,71,.07));
-  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);
   box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 18px 44px -34px #000;
   transition:border-color .3s var(--ease),transform .3s var(--ease)}
-.tool:hover{border-color:rgba(255,51,71,.5);transform:translateY(-2px)}
-.tool b{font-size:14px;color:#fff;font-weight:600}
-.tool span{font-size:12px;color:#d0d0d9;line-height:1.5}
+.tool::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#ff3347 28%,#ff8e9a 50%,#ff3347 72%,transparent);
+  transform:scaleX(0);transition:transform .45s var(--ease)}
+.tool:hover{border-color:rgba(255,51,71,.5);transform:translateY(-3px)}
+.tool:hover::before{transform:scaleX(1)}
+.tool-no{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#ff8e9a;
+  font-variant-numeric:tabular-nums}
+.tool b{font-size:17px;color:#fff;font-weight:600;letter-spacing:-.015em}
+.tool .tdesc{font-size:12.5px;color:#d0d0d9;line-height:1.55;max-width:300px}
+.tool-arrow{margin-top:auto;align-self:flex-end;display:grid;place-items:center;width:28px;height:28px;
+  border-radius:50%;border:1px solid rgba(255,255,255,.16);color:#dcdce3;
+  transition:transform .35s var(--ease),border-color .35s var(--ease),color .35s var(--ease)}
+.tool-arrow svg{width:12px;height:12px}
+.tool:hover .tool-arrow{transform:translateX(3px);border-color:rgba(255,51,71,.55);color:#fff}
 
-.cont{display:none;margin:0 0 24px}
+/* continue card: last chapter + a small red progress line */
+.cont{display:none;margin:0 0 14px}
 .cont.on{display:block}
-.cont a{display:flex;align-items:center;gap:12px;padding:13px 18px;border-radius:14px;
-  border:1px solid rgba(255,51,71,.34);background:rgba(224,27,46,.10);
-  font-size:13px;color:#ffd4d8;transition:background .3s var(--ease)}
-.cont a:hover{background:rgba(224,27,46,.18);color:#fff}
+.cont a{position:relative;display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:22px;
+  border:1px solid rgba(255,110,125,.3);
+  background:linear-gradient(120deg,rgba(224,27,46,.16),rgba(255,255,255,.05) 58%);
+  box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 22px 46px -34px rgba(0,0,0,.9);
+  transition:transform .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease)}
+.cont a:hover{transform:translateY(-2px);border-color:rgba(255,51,71,.55);
+  background:linear-gradient(120deg,rgba(224,27,46,.22),rgba(255,255,255,.07) 58%)}
+.cont-ic{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+  color:#fff;background:linear-gradient(180deg,#ff3347,#c8121f);
+  box-shadow:0 10px 24px -12px rgba(224,27,46,.9)}
+.cont-ic svg{width:15px;height:15px}
+.cont-body{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.cont-k{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#f0a7ad;font-weight:600}
+.cont-txt{font-size:13.5px;color:#e4e4ea;line-height:1.4;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
 .cont b{color:#fff;font-weight:600}
-.cont .go{margin-left:auto;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#ff8e9a}
+.cont-txt em{font-style:normal;color:#b9b9c2}
+.cont-txt b + em::before{content:" · "}
+.cont-bar{display:block;height:4px;max-width:340px;margin-top:2px;border-radius:99px;
+  background:rgba(255,255,255,.1);overflow:hidden}
+.cont-bar i{display:block;height:100%;width:calc(var(--p,0) * 1%);border-radius:99px;
+  background:linear-gradient(90deg,#ff3347,#ff8e9a);transition:width .5s var(--ease)}
+.cont .go{margin-left:auto;flex:none;padding:8px 14px;border-radius:999px;
+  border:1px solid rgba(255,51,71,.45);background:rgba(224,27,46,.18);
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+  transition:background .3s var(--ease),border-color .3s var(--ease)}
+.cont a:hover .go{background:rgba(224,27,46,.3);border-color:rgba(255,51,71,.7)}
 
-.card-prog{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:10px;
+.card-prog{margin-top:2px;display:flex;align-items:center;gap:8px;font-size:10px;
   letter-spacing:.1em;text-transform:uppercase;color:#cdcdd6}
 .card-prog .ring{width:20px;height:20px;border-radius:50%;flex:none;
   background:conic-gradient(var(--red-2) calc(var(--p,0) * 1%),rgba(255,255,255,.15) 0);
@@ -859,12 +936,13 @@ body.paging .view{animation:viewIn .45s var(--ease)}
 .q-flag:focus-visible{outline:2px solid rgba(255,51,71,.7);outline-offset:2px}
 .q-flag.on{color:#ffb3bb;border-color:rgba(255,51,71,.5);background:rgba(224,27,46,.16)}
 .q-flag.on svg{fill:currentColor}
-.goal{margin:0 0 24px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,110,125,.22);
-  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,51,71,.045))}
+.goal{margin:0 0 24px;padding:16px 20px;border-radius:22px;border:1px solid rgba(255,110,125,.22);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,51,71,.045));
+  box-shadow:0 1px 0 rgba(255,255,255,.1) inset}
 .goal-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.goal-top b{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#ff8e9a;font-weight:600}
-.goal-top span{font-size:13px;color:#dcdce3}
-.goal .pbar{margin-top:10px}
+.goal-top b{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#ff8e9a;font-weight:600}
+.goal-top span{font-size:13px;color:#e4e4ea}
+.goal .pbar{margin-top:12px}
 .goal.done{border-color:rgba(34,197,94,.35)}
 .goal.done .goal-top b{color:#7bf1a3}
 .goal-done{margin-top:8px;font-size:12px;color:#7bf1a3}
@@ -935,7 +1013,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span class="brand-txt">All credits to</span>
           <span class="brand-name">MEOW</span></a>
-        <span class="pill"><b>26</b>&nbsp;chapters&nbsp;·&nbsp;<b>371</b>&nbsp;questions</span>
+        <div class="hud">
+          <span class="stat"><b>26</b><span>Chapters</span></span>
+          <span class="stat"><b>371</b><span>Questions</span></span>
+          <span class="stat"><b>26</b><span>Answer keys</span></span>
+          <span class="pill"><b>Free</b>&nbsp;·&nbsp;No sign-in</span>
+        </div>
       </div>
     </div>
     <div class="hero">
@@ -945,11 +1028,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="credit">
         <span class="label">All credits to</span>
         <span class="name"><b>M</b><b>E</b><b>O</b><b>W</b></span>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>26</b><span>Chapters</span></div>
-        <div class="stat"><b>371</b><span>Questions</span></div>
-        <div class="stat"><b>26</b><span>Answer keys</span></div>
       </div>
       <div class="cta">
         <a class="btn btn-ghost" href="https://drive.google.com/file/d/1TzUup2zFMrTLTt87kQVqq6yKfIyuokWG/view?usp=sharing"
@@ -962,7 +1040,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
 
-    <div class="cont" id="cont"><a href="#home"><span class="cont-txt"></span><span class="go">Resume →</span></a></div>
+    <div class="cont" id="cont"><a href="#home">
+      <span class="cont-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="cont-body">
+        <span class="cont-k">Continue where you left off</span>
+        <span class="cont-txt"></span>
+        <span class="cont-bar"><i></i></span>
+      </span>
+      <span class="go">Resume →</span>
+    </a></div>
 
     <div class="goal" id="goal"></div>
 
@@ -970,7 +1056,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="chapters">
       <div class="chapters-head">
-        <h2>Chapters</h2>
+        <h2><span class="sec-no">01</span>Chapters</h2>
         <span class="count">26 chapters · 371 questions</span>
       </div>
       <div class="grid">
@@ -982,6 +1068,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Management Information</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch2" style="--i:1">
       <span class="shade"></span>
@@ -991,6 +1078,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Materials</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch3" style="--i:2">
       <span class="shade"></span>
@@ -1000,6 +1088,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Managing Inventory</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch4" style="--i:3">
       <span class="shade"></span>
@@ -1009,6 +1098,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Labour</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch5" style="--i:4">
       <span class="shade"></span>
@@ -1018,6 +1108,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Overheads</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch6" style="--i:5">
       <span class="shade"></span>
@@ -1027,6 +1118,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Absorption and Marginal Costing</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch7" style="--i:6">
       <span class="shade"></span>
@@ -1036,6 +1128,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Process Costing, Joint Products and Further Processing</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch8" style="--i:7">
       <span class="shade"></span>
@@ -1045,6 +1138,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Cost Classification</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch9" style="--i:8">
       <span class="shade"></span>
@@ -1054,6 +1148,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Job, Batch and Service Costing</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch10" style="--i:9">
       <span class="shade"></span>
@@ -1063,6 +1158,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Alternative Cost Accounting Methods</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch11" style="--i:10">
       <span class="shade"></span>
@@ -1072,6 +1168,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Sampling Techniques and Expected Values</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch12" style="--i:11">
       <span class="shade"></span>
@@ -1081,6 +1178,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Forecasting Costs and Revenues</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch13" style="--i:12">
       <span class="shade"></span>
@@ -1090,6 +1188,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Time Series Analysis</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch14" style="--i:13">
       <span class="shade"></span>
@@ -1099,6 +1198,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Index Numbers</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch15" style="--i:14">
       <span class="shade"></span>
@@ -1108,6 +1208,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Spreadsheets</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch16" style="--i:15">
       <span class="shade"></span>
@@ -1117,6 +1218,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Compounding and Discounting</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch17" style="--i:16">
       <span class="shade"></span>
@@ -1126,6 +1228,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Investment Appraisal</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch18" style="--i:17">
       <span class="shade"></span>
@@ -1135,6 +1238,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Nature and Purpose of Budgeting</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch19" style="--i:18">
       <span class="shade"></span>
@@ -1144,6 +1248,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Fixed and Flexible Budgets, Budgetary Control, and Reporting</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch20" style="--i:19">
       <span class="shade"></span>
@@ -1153,6 +1258,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Behavioural Aspects of Budgeting</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch21" style="--i:20">
       <span class="shade"></span>
@@ -1162,6 +1268,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Presenting Information</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch22" style="--i:21">
       <span class="shade"></span>
@@ -1171,6 +1278,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Summarising and Analysing Data</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch23" style="--i:22">
       <span class="shade"></span>
@@ -1180,6 +1288,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Standard Costing and Variance Analysis</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch24" style="--i:23">
       <span class="shade"></span>
@@ -1189,6 +1298,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Introduction to Performance Management</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch25" style="--i:24">
       <span class="shade"></span>
@@ -1198,6 +1308,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Analysing Performance</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
 <a class="card" href="#ch26" style="--i:25">
       <span class="shade"></span>
@@ -1207,21 +1318,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Monitoring Performance, Cost Reductions, and Value Enhancement</h3>
       <div class="arrow">Open chapter <svg viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <span class="card-line"><i></i></span>
     </a>
       </div>
     </div>
 
     <div class="tools" id="tools">
       <div class="tools-head">
-        <h2>Study tools</h2>
+        <h2><span class="sec-no">02</span>Study tools</h2>
         <span class="count">Practice, drill, revise</span>
       </div>
       <div class="tools-grid">
-        <a class="tool" href="#mock"><b>Practice test</b>
-          <span>Timed mock over any chapters, scored when you submit.</span></a>
-        <a class="tool" href="#progress"><b>My progress</b>
-          <span>What you have answered, accuracy by chapter, weak topics.</span></a>
-
+        <a class="tool" href="#mock">
+          <span class="tool-no">01</span>
+          <b>Practice test</b>
+          <span class="tdesc">Timed mock over any chapters, scored when you submit.</span>
+          <span class="tool-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="tool" href="#progress">
+          <span class="tool-no">02</span>
+          <b>My progress</b>
+          <span class="tdesc">What you have answered, accuracy by chapter, weak topics.</span>
+          <span class="tool-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
       </div>
     </div>
 
@@ -1253,6 +1374,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </footer>
   </div>
+</div>
+
+<div class="minibar" aria-hidden="true">
+  <div class="minibar-in">
+    <span class="minibar-brand"><span class="mb-dot"></span>ACCA MA <em>Studyhub</em></span>
+    <span class="minibar-stat"><b class="mb-count">0 / 371</b><span class="mb-pct">0% done</span></span>
+  </div>
+  <span class="minibar-bar"><i></i></span>
 </div>
 
 <div class="progress"></div>
@@ -1618,14 +1747,6 @@ function trackView(){
 }
 window.addEventListener('hashchange', function(){ show(); trackView(); });
 
-/* cursor glow on the home screen */
-const homeEl = document.getElementById('home');
-window.addEventListener('pointermove', e=>{
-  if (homeEl.style.display === 'none' || !homeEl.offsetParent) return;
-  homeEl.style.setProperty('--mx', e.clientX + 'px');
-  homeEl.style.setProperty('--my', e.clientY + 'px');
-}, {passive:true});
-
 /* only animate the footer credit card while it is on screen */
 const credits = document.querySelector('.credits-big');
 if (credits && 'IntersectionObserver' in window){
@@ -1640,6 +1761,7 @@ if (credits && 'IntersectionObserver' in window){
 /* reading progress + back to top */
 const bar = document.querySelector('.progress');
 const toTop = document.querySelector('.totop');
+const minibar = document.querySelector('.minibar');
 let scrollMax = 1, scrollRaf = 0, scrollIdle = 0;
 function measureDoc(){
   const el = document.documentElement;
@@ -1652,6 +1774,7 @@ function paintScroll(){
   const onHome = home.style.display !== 'none';
   if (bar) bar.style.transform = onHome ? 'scaleX(0)' : 'scaleX(' + Math.min(1, top / scrollMax) + ')';
   if (toTop) toTop.classList.toggle('on', !onHome && top > 420);
+  if (minibar) minibar.classList.toggle('on', onHome && top > 380);
 }
 function onScroll(){
   if (!scrollRaf) scrollRaf = requestAnimationFrame(paintScroll);
@@ -1878,7 +2001,9 @@ function paintCards(){
     var st = store.chapter(n);
     var p = a.querySelector('.card-prog');
     if (!p) { p = document.createElement('div'); p.className = 'card-prog'; a.appendChild(p); }
-    p.style.setProperty('--p', st.total ? Math.round(st.answered / st.total * 100) : 0);
+    var pct = st.total ? Math.round(st.answered / st.total * 100) : 0;
+    a.style.setProperty('--p', pct);
+    p.style.setProperty('--p', pct);
     p.classList.toggle('full', st.answered >= st.total && st.total > 0);
     p.innerHTML = '<span class="ring"></span>' +
       (st.answered ? st.answered + '/' + st.total + ' answered' : st.total + ' questions');
@@ -1918,6 +2043,15 @@ document.addEventListener('click', function(e){
 function paintHome(){
   paintCards();
   paintGoal();
+  var tot = store.totals();
+  var allPct = tot.total ? Math.round(tot.answered / tot.total * 100) : 0;
+  if (minibar){
+    minibar.style.setProperty('--p', allPct);
+    var mc = minibar.querySelector('.mb-count');
+    var mp = minibar.querySelector('.mb-pct');
+    if (mc) mc.textContent = tot.answered + ' / ' + tot.total;
+    if (mp) mp.textContent = allPct + '% done';
+  }
   var cont = document.getElementById('cont');
   if (!cont) return;
   var last = store.d.last;
@@ -1926,9 +2060,11 @@ function paintHome(){
   var txt = cont.querySelector('.cont-txt');
   var rec = store.get(last.ch, last.num);
   if (!rec) { cont.classList.remove('on'); return; }
+  var st = store.chapter(last.ch);
+  cont.style.setProperty('--p', st.total ? Math.round(st.answered / st.total * 100) : 0);
   cont.classList.add('on');
   link.setAttribute('href', '#ch' + last.ch + 'q' + last.num);
-  txt.innerHTML = 'Continue <b>Chapter ' + last.ch + ' · Q' + last.num + '</b> · ' + escH(chTitle(last.ch));
+  txt.innerHTML = '<b>Chapter ' + last.ch + ' · Q' + last.num + '</b><em>' + escH(chTitle(last.ch)) + '</em>';
 }
 
 /* ---------- keyboard flow ---------- */
