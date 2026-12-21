@@ -110,6 +110,18 @@ img{max-width:100%;display:block}
   color:#fff;font-variant-numeric:tabular-nums;
   background:linear-gradient(180deg,#ff3347,#c8121f);box-shadow:0 8px 20px -12px rgba(224,27,46,.9)}
 .chapters-head .count{font-size:11.5px;letter-spacing:.04em;color:#b9b9c2}
+.ch-filters{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 18px}
+.ch-filter{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#d6d6de;
+  font:inherit;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
+  transition:border-color .3s var(--ease),background .3s var(--ease),color .3s var(--ease)}
+.ch-filter:hover{border-color:rgba(255,51,71,.5);color:#fff}
+.ch-filter.on{border-color:rgba(255,51,71,.65);background:rgba(224,27,46,.2);color:#fff}
+.ch-filter b{font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#fff;font-variant-numeric:tabular-nums}
+.ch-filter.on b{color:#ffd4d8}
+.card.is-hidden{display:none}
+.filter-empty{margin:0;padding:22px;border:1px dashed rgba(255,255,255,.14);border-radius:18px;
+  text-align:center;font-size:13px;color:#b9b9c2}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(226px,1fr));gap:14px}
 .card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;
   min-height:172px;
@@ -529,6 +541,16 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .totop.on{opacity:1;pointer-events:auto;transform:none}
 .totop:hover{border-color:var(--red);color:var(--red)}
 .totop svg{width:16px;height:16px}
+.bar-right{display:flex;align-items:center;gap:12px;min-width:0}
+.txt-ctl{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;flex:none;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.ts-dec,.ts-inc{appearance:none;-webkit-appearance:none;border:0;background:none;color:#e4e4ea;
+  font:inherit;font-size:12px;font-weight:600;line-height:1;min-width:32px;height:32px;border-radius:999px;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  transition:background .25s var(--ease),color .25s var(--ease),opacity .25s var(--ease)}
+.ts-dec:hover:not(:disabled),.ts-inc:hover:not(:disabled){background:rgba(224,27,46,.22);color:#fff}
+.ts-dec:focus-visible,.ts-inc:focus-visible{outline:2px solid rgba(255,51,71,.7);outline-offset:2px}
+.ts-dec:disabled,.ts-inc:disabled{opacity:.32;cursor:default}
 
 .q{position:relative;scroll-margin-top:78px}
 .q::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:3px;
@@ -654,6 +676,24 @@ body.is-scrolling .credits-big::before,body.is-scrolling .credits-big::after{ani
   border-color:rgba(34,197,94,.45)}
 .q-reveal[disabled]{cursor:default;opacity:.62}
 .q-reveal.done[disabled]{opacity:.92}
+
+/* question text size: three steps set by the floating A- / A+ pill */
+body.ts-1 .q-title{font-size:19px}
+body.ts-1 .q-body{font-size:17.5px}
+body.ts-1 .opt-k{width:24px;height:24px;font-size:12px}
+body.ts-1 .fixed-table,body.ts-1 .tf-table{font-size:15px}
+body.ts-1 .abac-table td{font-size:15px}
+body.ts-1 .num-input{font-size:16.5px}
+body.ts-1 .q-reveal{font-size:13.5px;padding:9px 17px}
+body.ts-1 .key-body{font-size:15px}
+body.ts-2 .q-title{font-size:21px}
+body.ts-2 .q-body{font-size:19.5px}
+body.ts-2 .opt-k{width:27px;height:27px;font-size:13px}
+body.ts-2 .fixed-table,body.ts-2 .tf-table{font-size:16.5px}
+body.ts-2 .abac-table td{font-size:16.5px}
+body.ts-2 .num-input{font-size:18px}
+body.ts-2 .q-reveal{font-size:14.5px;padding:10px 19px}
+body.ts-2 .key-body{font-size:16.5px}
 
 /* ---------- option picking ---------- */
 .q.pick .opt{cursor:pointer;border-radius:12px;padding:9px 10px;margin:2px -6px;
@@ -827,6 +867,21 @@ body.paging .view{animation:viewIn .45s var(--ease)}
   .chapter{padding:22px 16px 70px}
   .chapter header{padding:20px;border-radius:20px}
   .q{padding:20px 16px;border-radius:18px}
+  .q.pick .opt{padding:12px 10px;min-height:46px}
+  .opt{padding:10px 0}
+  .opt-k{width:26px;height:26px;font-size:12px;margin-top:0}
+  .q-flag{width:40px;height:40px}
+  .q-flag svg{width:17px;height:17px}
+  .q-reveal{padding:11px 18px;min-height:44px;font-size:13px}
+  .kchip{padding:11px 12px;min-height:44px}
+  .back{padding:6px 0}
+  .btn-red,.btn-ghost2{min-height:44px}
+  .mk-setup select{min-height:44px}
+  .mk-opts label{font-size:13px}
+  .mk-opts input{width:20px;height:20px}
+  .mk-rev{padding:14px}
+  .mk-rv-item{padding:11px 12px}
+  .txt-ctl{right:16px;bottom:82px}
   figure.fig{max-width:100%!important;padding:7px;border-radius:14px}
   .table-scroll>table.fixed-table{min-width:440px}
   .table-scroll>table.sheet-table{min-width:0;width:100%}
@@ -836,7 +891,7 @@ body.paging .view{animation:viewIn .45s var(--ease)}
 @media print{
   @page{margin:14mm}
   html,body{background:#fff!important;color:#111!important}
-  .shapes,.progress,.totop,.marquee,.bar,.aura,.grain,.q-toast,.minibar,
+  .shapes,.progress,.totop,.marquee,.bar,.aura,.grain,.q-toast,.minibar,.txt-ctl,
   footer.site,.chapters-head,.home::before,.home::after{display:none!important}
   .wrap{max-width:100%;padding:0}
   .chapter{padding:0;max-width:100%}
@@ -975,6 +1030,42 @@ body.paging .view{animation:viewIn .45s var(--ease)}
 .missed a{padding:6px 10px;border-radius:9px;font-size:12px;color:#ffb3bb;
   border:1px solid rgba(255,51,71,.32);background:rgba(224,27,46,.1)}
 .missed a:hover{color:#fff;background:rgba(224,27,46,.2)}
+.mk-opts{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px}
+.mk-opts label{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#d0d0d9;cursor:pointer}
+.mk-opts input{width:16px;height:16px;margin:0;accent-color:#ff3347;cursor:pointer}
+.mk-msg{margin:12px 0 0;color:#ff8e9a;font-size:12.5px}
+.mk-rev{padding:18px 20px;border-radius:18px;border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.018));margin-bottom:18px}
+.mk-rev>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ffd0d5;font-weight:600}
+.mk-rev>summary::-webkit-details-marker{display:none}
+.mk-rev>summary::after{content:"\25be";margin-left:auto;color:#9a9aa2;transition:transform .3s var(--ease)}
+.mk-rev[open]>summary::after{transform:rotate(180deg)}
+.mk-rev>summary span{font-size:10.5px;letter-spacing:.08em;color:#8a8a93;font-weight:500}
+.mk-rv-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.mk-rv-item{padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.025)}
+.mk-rv-item.ok{border-color:rgba(34,197,94,.28)}
+.mk-rv-item.bad{border-color:rgba(255,51,71,.3)}
+.mk-rv-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.mk-rv-n{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:21px;padding:0 7px;
+  border-radius:999px;font-size:10px;font-weight:700;color:#fff;background:rgba(255,255,255,.1);
+  font-variant-numeric:tabular-nums}
+.mk-rv-item.ok .mk-rv-n{background:rgba(34,197,94,.2);color:#7bf1a3}
+.mk-rv-item.bad .mk-rv-n{background:rgba(224,27,46,.22);color:#ff9aa5}
+.mk-rv-ref{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#9a9aa2}
+.mk-rv-tag{margin-left:auto;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#9a9aa2}
+.mk-rv-item.ok .mk-rv-tag{color:#7bf1a3}
+.mk-rv-item.bad .mk-rv-tag{color:#ff8e9a}
+.mk-rv-q{margin:0 0 8px;font-size:13.5px;line-height:1.5;color:#e4e4ea;overflow-wrap:anywhere}
+.mk-rv-ans{display:flex;flex-direction:column;gap:4px;font-size:12.5px;line-height:1.5;color:#b9b9c2}
+.mk-rv-ans b{color:#fff;font-weight:600}
+.mk-rv-yours.bad b{color:#ff9aa5}
+.mk-rv-yours.good b{color:#7bf1a3}
+.mk-rv-correct b{color:#7bf1a3}
+.mk-rv-link{align-self:flex-start;margin-top:4px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:#ffb3bb;border-bottom:1px solid rgba(255,51,71,.35);padding-bottom:1px}
+.mk-rv-link:hover{color:#fff;border-color:#ff3347}
 .mk-qs.paused{filter:blur(7px);opacity:.5;pointer-events:none;user-select:none}
 .mk-bar .mk-pause{margin-left:auto}
 .mk-pause.on{border-color:rgba(255,51,71,.55);color:#fff}
@@ -1054,6 +1145,28 @@ body.paging .view{animation:viewIn .45s var(--ease)}
   font-size:13px;line-height:1.62;color:#b9b9c2;animation:keyIn .4s var(--ease)}
 .q-why b{color:#fff;font-weight:600}
 .q-why a{color:#ffb3bb;text-decoration:underline;text-underline-offset:3px}
+
+/* phone tap targets + mock review sizing: last in the sheet so they win over
+   the base question and practice-test rules above */
+@media (max-width:640px){
+  .bar-in .back{padding:12px 0}
+  .q-flag{width:40px;height:40px}
+  .q-flag svg{width:17px;height:17px}
+  .btn-red,.btn-ghost2{min-height:44px}
+  .mk-setup select{min-height:44px}
+  .mk-opts{gap:12px 16px}
+  .mk-opts label{font-size:13px;min-height:44px}
+  .mk-opts input{width:20px;height:20px}
+  .mk-msg{font-size:13px}
+  .mk-rev{padding:14px}
+  .mk-rv-item{padding:11px 12px}
+  .mk-rv-q{font-size:14px}
+  .mk-rv-ans{font-size:13px}
+  .mk-rv-link{font-size:11px;padding:6px 0}
+  .bar-right{gap:8px}
+  .bar .meta{display:none}
+  .ts-dec,.ts-inc{min-width:38px;height:38px;font-size:13px}
+}
 
 </style>
 <!-- Google Tag Manager -->
@@ -1137,6 +1250,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2><span class="sec-no">01</span>Chapters</h2>
         <span class="count">26 chapters · 371 questions</span>
       </div>
+      <div class="ch-filters" role="group" aria-label="Filter chapters">
+        <button class="ch-filter on" type="button" data-f="all" aria-pressed="true">All <b>0</b></button>
+        <button class="ch-filter" type="button" data-f="progress" aria-pressed="false">In progress <b>0</b></button>
+        <button class="ch-filter" type="button" data-f="new" aria-pressed="false">Not started <b>0</b></button>
+        <button class="ch-filter" type="button" data-f="done" aria-pressed="false">Done <b>0</b></button>
+        <button class="ch-filter" type="button" data-f="weak" aria-pressed="false" title="Under 60% correct in a chapter with 3 or more answers">Weak <b>0</b></button>
+      </div>
+      <p class="filter-empty" id="filterEmpty" hidden>No chapters in this filter yet. Answer a few questions and check again.</p>
       <div class="grid">
 <a class="card" href="#ch1" style="--i:0">
       <span class="shade"></span>
@@ -1559,7 +1680,13 @@ function buildChapter(ch){
     <div class="bar"><div class="bar-in">
       <a class="back" href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>All chapters</a>
-      <span class="meta">Chapter ${ch.n} of ${chapters.length}</span>
+      <div class="bar-right">
+        <span class="meta">Chapter ${ch.n} of ${chapters.length}</span>
+        <span class="txt-ctl" role="group" aria-label="Question text size">
+          <button class="ts-dec" type="button" aria-label="Smaller question text" title="Smaller question text" disabled>A−</button>
+          <button class="ts-inc" type="button" aria-label="Larger question text" title="Larger question text">A+</button>
+        </span>
+      </div>
     </div></div>
     <div class="chapter">
       <header>
@@ -1781,6 +1908,7 @@ function show(){
   const m = /^ch(\d+)(?:q(\d+))?$/.exec(h);
   const tool = (h === 'mock' || h === 'progress') ? h : null;
   const page = m ? chapterEl(Number(m[1])) : (tool ? toolEl(tool) : null);
+  if (m) applyTextSize(getTextSize());
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   if (page) {
     home.style.display='none';
@@ -1952,6 +2080,33 @@ var store = {
 };
 store.load();
 
+/* ---------- question text size (separate small preference) ---------- */
+var TS_KEY = 'ma:textsize';
+function getTextSize(){
+  var n = 0;
+  try { n = parseInt(localStorage.getItem(TS_KEY) || '0', 10); } catch(e){}
+  return (n >= 0 && n <= 2) ? n : 0;
+}
+function applyTextSize(n){
+  document.body.classList.toggle('ts-1', n === 1);
+  document.body.classList.toggle('ts-2', n === 2);
+  document.body.setAttribute('data-ts', String(n));
+  document.querySelectorAll('.ts-dec').forEach(function(b){ b.disabled = n === 0; });
+  document.querySelectorAll('.ts-inc').forEach(function(b){ b.disabled = n === 2; });
+}
+function setTextSize(n){
+  n = Math.max(0, Math.min(2, n));
+  try { localStorage.setItem(TS_KEY, String(n)); } catch(e){}
+  applyTextSize(n);
+}
+document.addEventListener('click', function(e){
+  var d = e.target.closest && e.target.closest('.ts-dec');
+  var u = e.target.closest && e.target.closest('.ts-inc');
+  if (!d && !u) return;
+  setTextSize(getTextSize() + (u ? 1 : -1));
+});
+applyTextSize(getTextSize());
+
 /* ---------- daily goal + streak ---------- */
 function dayKey(d){
   d = d || new Date();
@@ -2086,7 +2241,43 @@ function paintCards(){
     p.innerHTML = '<span class="ring"></span>' +
       (st.answered ? st.answered + '/' + st.total + ' answered' : st.total + ' questions');
   });
+  paintFilters();
 }
+var chapterFilter = 'all';
+function paintFilters(){
+  var counts = {all: 0, progress: 0, 'new': 0, done: 0, weak: 0};
+  var shown = 0;
+  document.querySelectorAll('.grid .card').forEach(function(a){
+    var m = /^#ch(\d+)$/.exec(a.getAttribute('href') || '');
+    if (!m) return;
+    var n = Number(m[1]);
+    var st = store.chapter(n);
+    var cls = st.answered === 0 ? 'new' : (st.answered >= st.total && st.total > 0 ? 'done' : 'progress');
+    var weak = st.answered >= 3 && st.correct / st.answered < 0.6;
+    var show = chapterFilter === 'all' || (chapterFilter === 'weak' ? weak : cls === chapterFilter);
+    a.classList.toggle('is-hidden', !show);
+    if (show) shown++;
+    counts.all++;
+    counts[cls]++;
+    if (weak) counts.weak++;
+  });
+  document.querySelectorAll('.ch-filter').forEach(function(b){
+    var f = b.getAttribute('data-f') || 'all';
+    var on = f === chapterFilter;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var c = b.querySelector('b');
+    if (c) c.textContent = counts[f] || 0;
+  });
+  var empty = document.getElementById('filterEmpty');
+  if (empty) empty.hidden = shown > 0;
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('.ch-filter');
+  if (!b) return;
+  chapterFilter = b.getAttribute('data-f') || 'all';
+  paintFilters();
+});
 function paintGoal(){
   var el = document.getElementById('goal');
   if (!el) return;
@@ -2255,6 +2446,11 @@ function renderMockSetup(sec){
     + '<label>Questions<select class="mk-n"><option>10</option><option selected>20</option><option>30</option><option>40</option></select></label>'
     + '<label>Time<select class="mk-t"><option value="10">10 min</option><option value="20">20 min</option><option value="30" selected>30 min</option><option value="45">45 min</option></select></label>'
     + '</div>'
+    + '<div class="mk-opts">'
+    + '<label><input type="checkbox" class="mk-only-new"> Only unanswered questions</label>'
+    + '<label><input type="checkbox" class="mk-shuffle" checked> Shuffle question order</label>'
+    + '</div>'
+    + '<p class="mk-msg" hidden></p>'
     + '<div class="mk-actions"><button class="btn-red mk-start" type="button">Start test</button>'
     + '<button class="btn-ghost2 mk-weak" type="button">Drill my weak chapters</button></div>'
     + '<p class="mk-sub">Answers stay hidden until you submit. The weak drill takes your three lowest-accuracy chapters.</p>';
@@ -2265,7 +2461,9 @@ function renderMockSetup(sec){
     if (a > b) { var t = a; a = b; b = t; }
     startMock(sec, {from: a, to: b,
       count: Number(sec._body.querySelector('.mk-n').value),
-      mins: Number(sec._body.querySelector('.mk-t').value)});
+      mins: Number(sec._body.querySelector('.mk-t').value),
+      onlyNew: sec._body.querySelector('.mk-only-new').checked,
+      shuffle: sec._body.querySelector('.mk-shuffle').checked});
   };
   sec._body.querySelector('.mk-weak').onclick = function(){
     var w = weakList().slice(0, 3).map(function(x){ return x.ch.n; });
@@ -2316,13 +2514,26 @@ function startMock(sec, conf){
         if (conf.chapters.indexOf(c.n) === -1) return;
       } else if (c.n < conf.from || c.n > conf.to) return;
       c.items.forEach(function(q){
-        if (mcqOk(q)) pool.push({ch: c.n, q: q});
+        if (!mcqOk(q)) return;
+        if (conf.onlyNew && store.get(c.n, q.num)) return;
+        pool.push({ch: c.n, q: q});
       });
     });
-    shuffle(pool);
+    if (conf.shuffle !== false) shuffle(pool);
     list = pool.slice(0, Math.min(conf.count, pool.length));
   }
-  if (!list.length) return;
+  if (!list.length) {
+    if (!conf.resume) {
+      var msg = sec._body.querySelector('.mk-msg');
+      if (msg) {
+        msg.hidden = false;
+        msg.textContent = conf.onlyNew
+          ? 'There are no unanswered questions in that range. Turn off "Only unanswered questions", widen the chapters, or reset progress.'
+          : 'No practice questions in that range.';
+      }
+    }
+    return;
+  }
   sec._running = true;
   sec._paused = false;
   sec._list = list;
@@ -2421,16 +2632,44 @@ function submitMock(sec){
   sec._paused = false;
   clearInterval(sec._clock);
   store.d.mockState = null;
-  var by = new Map(), score = 0, missed = [];
+  var by = new Map(), score = 0, missed = [], review = [];
+  function optText(el, k){
+    if (!el) return '';
+    var o = el.querySelector('.opt[data-k="' + k + '"], .opt-row[data-k="' + k + '"]');
+    if (!o) return '';
+    var v = o.querySelector('.opt-v');
+    var t = (v ? v.textContent : o.textContent) || '';
+    return t.replace(/\s+/g, ' ').trim();
+  }
+  function ansText(el, ks){
+    if (!ks.length) return '';
+    return ks.map(function(k){
+      var t = optText(el, k);
+      return '<b>' + escH(k) + '</b>' + (t ? ' — ' + escH(t) : '');
+    }).join('; ');
+  }
   sec._list.forEach(function(x, i){
     var el = sec._body.querySelector('.q[data-mi="' + i + '"]');
     var ans = (x.q.ans || '').split('');
-    var picked = el ? Array.prototype.map.call(el.querySelectorAll('.opt.sel'), function(o){ return o.getAttribute('data-k'); }) : [];
+    var picked = el ? Array.prototype.map.call(el.querySelectorAll('.opt.sel, .opt-row.sel'), function(o){ return o.getAttribute('data-k'); }) : [];
     var ok = picked.length === ans.length && picked.every(function(k){ return ans.indexOf(k) !== -1; });
     if (ok) score++; else missed.push({ch: x.ch, num: x.q.num});
     var r = by.get(x.ch) || {total: 0, correct: 0};
     r.total++; if (ok) r.correct++;
     by.set(x.ch, r);
+    var qtext = '';
+    if (el) {
+      var te = el.querySelector('.q-title');
+      if (te) qtext = te.textContent || '';
+      if (!qtext) {
+        var be = el.querySelector('.q-body');
+        if (be) qtext = be.textContent || '';
+      }
+    }
+    qtext = qtext.replace(/\s+/g, ' ').trim();
+    if (qtext.length > 190) qtext = qtext.slice(0, 187).replace(/\s+\S*$/, '') + '…';
+    review.push({ch: x.ch, num: x.q.num, ok: ok, picked: picked, qtext: qtext,
+      yours: ansText(el, picked), correct: ansText(el, ans)});
   });
   var total = sec._list.length;
   var pct = Math.round(score / total * 100);
@@ -2442,6 +2681,24 @@ function submitMock(sec){
   var rows = Array.from(by).sort(function(a, b){ return a[0] - b[0]; }).map(function(e){
     return '<tr><td>' + e[0] + '. ' + escH(chTitle(e[0])) + '</td><td>' + e[1].correct + '/' + e[1].total + '</td></tr>';
   }).join('');
+  var revHtml = review.map(function(rv, i){
+    var tag = rv.ok ? 'Correct' : (rv.picked.length ? 'Review' : 'Not answered');
+    var cls = rv.ok ? 'ok' : (rv.picked.length ? 'bad' : 'skip');
+    var yoursCls = rv.ok ? 'good' : (rv.picked.length ? 'bad' : '');
+    return '<li class="mk-rv-item ' + cls + '">'
+      + '<div class="mk-rv-head"><span class="mk-rv-n">Q' + (i + 1) + '</span>'
+      + '<span class="mk-rv-ref">Ch ' + rv.ch + ' · Q' + rv.num + '</span>'
+      + '<span class="mk-rv-tag">' + tag + '</span></div>'
+      + (rv.qtext ? '<p class="mk-rv-q">' + escH(rv.qtext) + '</p>' : '')
+      + '<div class="mk-rv-ans">'
+      + '<span class="mk-rv-yours ' + yoursCls + '">Your answer: '
+      + (rv.picked.length ? rv.yours : 'Not answered') + '</span>'
+      + '<span class="mk-rv-correct">Correct answer: ' + (rv.correct || '—') + '</span>'
+      + '<a class="mk-rv-link" href="#ch' + rv.ch + 'q' + rv.num + '">Open question →</a>'
+      + '</div></li>';
+  }).join('');
+  var reviewBox = '<details class="mk-rev" open><summary>Review answers <span>' + total + ' question' + (total === 1 ? '' : 's') + '</span></summary>'
+    + '<ol class="mk-rv-list">' + revHtml + '</ol></details>';
   sec._body.innerHTML =
     '<div class="mk-result"><div class="mk-score">' + pct + '% <span>' + score + ' of ' + total + ' correct</span></div>'
     + '<p class="mk-sub">' + new Date().toLocaleString() + '</p>'
@@ -2450,6 +2707,7 @@ function submitMock(sec){
         + missed.map(function(m){ return '<a href="#ch' + m.ch + 'q' + m.num + '">Ch ' + m.ch + ' · Q' + m.num + '</a>'; }).join('')
         + '</div>' : '<p class="mk-sub" style="margin-top:16px">Clean sheet — every question right.</p>')
     + '</div>'
+    + reviewBox
     + '<div class="mk-actions"><button class="btn-red mk-again" type="button">Another test</button>'
     + '<a class="btn-ghost2" href="#progress">My progress</a></div>';
   sec._body.querySelector('.mk-again').onclick = function(){ renderMockSetup(sec); };
