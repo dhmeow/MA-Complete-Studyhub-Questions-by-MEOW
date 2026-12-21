@@ -69,9 +69,15 @@ img{max-width:100%;display:block}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.16;
   background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);
   background-size:3px 3px}
-.wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 24px}
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 24px}
 
-.hero{padding:30px 0 18px;display:flex;flex-direction:column;gap:12px}
+/* desktop hero: title block left, action cards right (goal, continue, PDF) */
+.hero{padding:30px 0 20px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,390px);
+  column-gap:46px;align-items:center}
+.hero-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.hero-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.hero-side .cont,.hero-side .goal{margin:0}
+.hero-side .cont .go{display:none}
 .kicker{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;
   padding:6px 13px;border-radius:999px;font-size:10.5px;letter-spacing:.2em;
   text-transform:uppercase;color:#f0a7ad;font-weight:500;
@@ -82,7 +88,7 @@ img{max-width:100%;display:block}
   box-shadow:0 0 10px rgba(255,51,71,.9);animation:kdotPulse 2.6s var(--ease) infinite}
 @keyframes kdotPulse{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
 .hero h1{margin:0;font-weight:700;letter-spacing:-.045em;line-height:.94;
-  font-size:clamp(40px,6.2vw,76px)}
+  font-size:clamp(40px,5.9vw,80px)}
 .hero h1 .out{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.7)}
 .hero h1 em{font-style:normal;color:var(--red-2)}
 .hero .sub{max-width:560px;color:#dcdce4;font-size:15px;line-height:1.55;margin:0}
@@ -112,7 +118,7 @@ img{max-width:100%;display:block}
   color:#fff;font-variant-numeric:tabular-nums;
   background:linear-gradient(180deg,#ff3347,#c8121f);box-shadow:0 8px 20px -12px rgba(224,27,46,.9)}
 .chapters-head .count{font-size:11.5px;letter-spacing:.04em;color:#b9b9c2}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(226px,1fr));gap:14px}
 .card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;
   min-height:172px;
   border:1px solid rgba(255,255,255,.12);border-radius:22px;background:
@@ -308,7 +314,7 @@ figure.fig-table,figure.fig-block{border-color:rgba(255,255,255,.14)}
 .pill b{color:#fff;letter-spacing:.2em}
 .pill:hover{border-color:rgba(224,27,46,.5);color:#dcdce0}
 
-.hero{padding:28px 0 16px}
+.hero{padding:28px 0 18px}
 .credit .name{display:inline-flex;gap:.02em;letter-spacing:.02em}
 .credit .name b{display:inline-block;color:#fff;font-weight:700;
   animation:float 5s var(--ease) infinite}
@@ -723,20 +729,20 @@ body.is-scrolling .credits-big::before,body.is-scrolling .credits-big::after{ani
 /* ---------- home reveal ---------- */
 @keyframes riseIn{from{opacity:0;transform:translateY(26px) scale(.985);filter:blur(8px)}
   to{opacity:1;transform:none;filter:blur(0)}}
-.home.enter .hero > *,
+.home.enter .hero-main > *,
+.home.enter .hero-side > *,
 .home.enter .chapters-head,
 .home.enter .marquee,
 .home.enter footer.site{animation:riseIn .85s var(--ease) backwards}
-.home.enter .hero > *:nth-child(1){animation-delay:.02s}
-.home.enter .hero > *:nth-child(2){animation-delay:.09s}
-.home.enter .hero > *:nth-child(3){animation-delay:.16s}
-.home.enter .hero > *:nth-child(4){animation-delay:.23s}
-.home.enter .hero > *:nth-child(5){animation-delay:.30s}
-.home.enter .hero > *:nth-child(6){animation-delay:.37s}
-.home.enter .hero > *:nth-child(7){animation-delay:.44s}
+.home.enter .hero-main > *:nth-child(1){animation-delay:.02s}
+.home.enter .hero-main > *:nth-child(2){animation-delay:.09s}
+.home.enter .hero-main > *:nth-child(3){animation-delay:.16s}
+.home.enter .hero-main > *:nth-child(4){animation-delay:.23s}
+.home.enter .hero-side > *:nth-child(1){animation-delay:.14s}
+.home.enter .hero-side > *:nth-child(2){animation-delay:.2s}
+.home.enter .hero-side > *:nth-child(3){animation-delay:.26s}
 .home.enter .chapters-head{animation-delay:.12s}
 .home.enter .marquee{animation-delay:.18s}
-.home.enter .cont.on,.home.enter .goal{animation:riseIn .85s var(--ease) backwards;animation-delay:.2s}
 .home.enter footer.site{animation-delay:.1s}
 .home.enter .card{animation:cardIn .75s var(--ease) backwards;
   animation-delay:calc(var(--i,0) * 38ms + 120ms)}
@@ -751,23 +757,58 @@ body.paging .view{animation:viewIn .45s var(--ease)}
   *{animation:none!important;transition:none!important}
   .fade{opacity:1;transform:none}
 }
+/* tablet: one hero column; the side cards sit in a two-column strip under it */
+@media (max-width:960px){
+  .wrap{padding:0 22px}
+  .hero{grid-template-columns:1fr;row-gap:20px;align-items:start;padding:26px 0 18px}
+  .hero-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .hero-side .cont{grid-column:1 / -1}
+  .hero-side .cont .go{display:inline-flex}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(222px,1fr));gap:13px}
+  .bar-in{padding:13px 22px}
+  .toolpage{padding:30px 22px 80px}
+}
 @media (max-width:640px){
-  .hero{padding:26px 0 16px}
+  .wrap{padding:0 16px}
+  .hero{padding:22px 0 14px;row-gap:18px}
+  .hero-main{gap:10px}
+  .hero h1{font-size:clamp(36px,10.8vw,48px)}
+  .hero-side{grid-template-columns:1fr;gap:12px}
   .topbar{padding:14px 0 0}
-  .topbar-in{gap:8px 10px}
+  .topbar-in{flex-direction:column;align-items:flex-start;gap:10px}
   .brand{font-size:11px;letter-spacing:.2em}
   .brand-sub,.brand-txt{display:none}
   .brand-name{font-size:15px;letter-spacing:.28em}
-  .hud{gap:10px 14px}
+  .hud{width:100%;justify-content:space-between;gap:8px;flex-wrap:nowrap}
   .stat{gap:5px}
   .stat + .stat{padding-left:10px}
-  .stat b{font-size:18px}
-  .stat span{font-size:8px;letter-spacing:.12em}
+  .stat b{font-size:17px}
+  .stat span{font-size:8px;letter-spacing:.1em}
   .pill{display:none}
+  .grid{grid-template-columns:1fr;gap:12px}
+  .card{min-height:150px;padding:18px 18px 16px;border-radius:20px}
+  .card::after,.card .shade{border-radius:20px}
   .home .card{-webkit-backdrop-filter:none;backdrop-filter:none}
-  .cont a{padding:14px 16px;gap:12px}
+  .chapters{padding:22px 0 40px}
+  .chapters-head,.tools-head{padding-top:20px;margin-bottom:18px}
+  .chapters-head .count,.tools-head .count{font-size:11px}
+  .tools{padding:0 0 34px}
+  .tool{padding:20px 20px 18px;min-height:124px}
+  .cont a{padding:14px 16px;gap:12px;border-radius:20px}
   .cont-ic{width:36px;height:36px;border-radius:12px}
+  .cont .go{padding:6px 10px;font-size:9.5px}
+  .cont-bar{max-width:none}
+  .goal{padding:14px 16px;border-radius:20px}
+  .side-pdf{padding:14px 16px;border-radius:20px}
+  .marquee{margin:4px -16px 0}
+  .foot-row{justify-content:center;text-align:center;font-size:10px;gap:8px}
   .minibar-in{padding:10px 16px}
+  .minibar-brand{letter-spacing:.14em;font-size:10px}
+  .minibar-stat{font-size:9.5px;gap:6px}
+  .bar-in{padding:12px 16px}
+  .toolpage{padding:24px 16px 70px}
+  .mk-setup{padding:16px;gap:12px}
+  .mk-result{padding:18px}
   .q-body{padding-left:0}
   .q-meta{padding-left:0}
   .opt{padding:8px 0}
@@ -947,6 +988,27 @@ body.paging .view{animation:viewIn .45s var(--ease)}
 .goal.done .goal-top b{color:#7bf1a3}
 .goal-done{margin-top:8px;font-size:12px;color:#7bf1a3}
 
+/* PDF link card in the hero side column */
+.side-pdf{position:relative;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;
+  border:1px solid rgba(255,255,255,.2);
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,51,71,.07));
+  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 18px 44px -34px #000;
+  transition:transform .3s var(--ease),border-color .3s var(--ease)}
+.side-pdf:hover{transform:translateY(-2px);border-color:rgba(255,51,71,.5)}
+.sp-ic{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+  color:#ffb3bb;border:1px solid rgba(255,110,125,.3);background:rgba(224,27,46,.12)}
+.sp-ic svg{width:17px;height:17px}
+.sp-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.sp-k{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#f0a7ad;font-weight:600}
+.sp-body b{font-size:14.5px;color:#fff;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.sp-desc{font-size:11.5px;color:#c4c4cd;line-height:1.4}
+.sp-go{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.16);color:#dcdce3;
+  transition:transform .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease)}
+.sp-go svg{width:12px;height:12px}
+.side-pdf:hover .sp-go{transform:translateX(3px);border-color:rgba(255,51,71,.55);color:#fff}
+
 /* ---------- progress ---------- */
 .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
 .stat-box{padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);
@@ -1022,35 +1084,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
     <div class="hero">
-      <div class="kicker"><span class="kdot"></span>ACCA Management Accounting · Studyhub</div>
-      <h1>Complete<br><em>Questions</em><br><span class="out">Chapter Wise</span></h1>
-      <p class="sub">The answers are at the end of each chapter.</p>
-      <div class="credit">
-        <span class="label">All credits to</span>
-        <span class="name"><b>M</b><b>E</b><b>O</b><b>W</b></span>
+      <div class="hero-main">
+        <div class="kicker"><span class="kdot"></span>ACCA Management Accounting · Studyhub</div>
+        <h1>Complete<br><em>Questions</em><br><span class="out">Chapter Wise</span></h1>
+        <p class="sub">The answers are at the end of each chapter.</p>
+        <div class="credit">
+          <span class="label">All credits to</span>
+          <span class="name"><b>M</b><b>E</b><b>O</b><b>W</b></span>
+        </div>
       </div>
-      <div class="cta">
-        <a class="btn btn-ghost" href="https://drive.google.com/file/d/1TzUup2zFMrTLTt87kQVqq6yKfIyuokWG/view?usp=sharing"
+      <aside class="hero-side">
+        <div class="cont" id="cont"><a href="#home">
+          <span class="cont-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="cont-body">
+            <span class="cont-k">Continue where you left off</span>
+            <span class="cont-txt"></span>
+            <span class="cont-bar"><i></i></span>
+          </span>
+          <span class="go">Resume →</span>
+        </a></div>
+        <div class="goal" id="goal"></div>
+        <a class="side-pdf" href="https://drive.google.com/file/d/1TzUup2zFMrTLTt87kQVqq6yKfIyuokWG/view?usp=sharing"
            target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <span class="sp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
-            <path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
-          Studyhub Questions PDF Link
+            <path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <span class="sp-body">
+            <span class="sp-k">PDF</span>
+            <b>Studyhub Questions PDF</b>
+            <span class="sp-desc">Full question paper, opens in Google Drive</span>
+          </span>
+          <span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-      </div>
+      </aside>
     </div>
-
-    <div class="cont" id="cont"><a href="#home">
-      <span class="cont-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-      <span class="cont-body">
-        <span class="cont-k">Continue where you left off</span>
-        <span class="cont-txt"></span>
-        <span class="cont-bar"><i></i></span>
-      </span>
-      <span class="go">Resume →</span>
-    </a></div>
-
-    <div class="goal" id="goal"></div>
 
     <div class="marquee" id="chapters"><div class="marquee-track"><span>01 · Management Information</span><span>02 · Materials</span><span>03 · Managing Inventory</span><span>04 · Labour</span><span>05 · Overheads</span><span>06 · Absorption and Marginal Costing</span><span>07 · Process Costing</span><span>08 · Cost Classification</span><span>09 · Job</span><span>10 · Alternative Cost Accounting Method</span><span>11 · Sampling Techniques and Expected V</span><span>12 · Forecasting Costs and Revenues</span><span>13 · Time Series Analysis</span><span>14 · Index Numbers</span><span>15 · Spreadsheets</span><span>16 · Compounding and Discounting</span><span>17 · Investment Appraisal</span><span>18 · Nature and Purpose of Budgeting</span><span>19 · Fixed and Flexible Budgets</span><span>20 · Behavioural Aspects of Budgeting</span><span>21 · Presenting Information</span><span>22 · Summarising and Analysing Data</span><span>23 · Standard Costing and Variance Anal</span><span>24 · Introduction to Performance Manage</span><span>25 · Analysing Performance</span><span>26 · Monitoring Performance</span><span>01 · Management Information</span><span>02 · Materials</span><span>03 · Managing Inventory</span><span>04 · Labour</span><span>05 · Overheads</span><span>06 · Absorption and Marginal Costing</span><span>07 · Process Costing</span><span>08 · Cost Classification</span><span>09 · Job</span><span>10 · Alternative Cost Accounting Method</span><span>11 · Sampling Techniques and Expected V</span><span>12 · Forecasting Costs and Revenues</span><span>13 · Time Series Analysis</span><span>14 · Index Numbers</span><span>15 · Spreadsheets</span><span>16 · Compounding and Discounting</span><span>17 · Investment Appraisal</span><span>18 · Nature and Purpose of Budgeting</span><span>19 · Fixed and Flexible Budgets</span><span>20 · Behavioural Aspects of Budgeting</span><span>21 · Presenting Information</span><span>22 · Summarising and Analysing Data</span><span>23 · Standard Costing and Variance Anal</span><span>24 · Introduction to Performance Manage</span><span>25 · Analysing Performance</span><span>26 · Monitoring Performance</span></div></div>
 
