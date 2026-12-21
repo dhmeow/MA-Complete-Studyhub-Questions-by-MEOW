@@ -110,18 +110,6 @@ img{max-width:100%;display:block}
   color:#fff;font-variant-numeric:tabular-nums;
   background:linear-gradient(180deg,#ff3347,#c8121f);box-shadow:0 8px 20px -12px rgba(224,27,46,.9)}
 .chapters-head .count{font-size:11.5px;letter-spacing:.04em;color:#b9b9c2}
-.ch-filters{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 18px}
-.ch-filter{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#d6d6de;
-  font:inherit;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
-  transition:border-color .3s var(--ease),background .3s var(--ease),color .3s var(--ease)}
-.ch-filter:hover{border-color:rgba(255,51,71,.5);color:#fff}
-.ch-filter.on{border-color:rgba(255,51,71,.65);background:rgba(224,27,46,.2);color:#fff}
-.ch-filter b{font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#fff;font-variant-numeric:tabular-nums}
-.ch-filter.on b{color:#ffd4d8}
-.card.is-hidden{display:none}
-.filter-empty{margin:0;padding:22px;border:1px dashed rgba(255,255,255,.14);border-radius:18px;
-  text-align:center;font-size:13px;color:#b9b9c2}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(226px,1fr));gap:14px}
 .card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;
   min-height:172px;
@@ -541,16 +529,6 @@ footer.site{display:block;padding:44px 0 56px;text-align:center;border-top:0}
 .totop.on{opacity:1;pointer-events:auto;transform:none}
 .totop:hover{border-color:var(--red);color:var(--red)}
 .totop svg{width:16px;height:16px}
-.bar-right{display:flex;align-items:center;gap:12px;min-width:0}
-.txt-ctl{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;flex:none;
-  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
-.ts-dec,.ts-inc{appearance:none;-webkit-appearance:none;border:0;background:none;color:#e4e4ea;
-  font:inherit;font-size:12px;font-weight:600;line-height:1;min-width:32px;height:32px;border-radius:999px;
-  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
-  transition:background .25s var(--ease),color .25s var(--ease),opacity .25s var(--ease)}
-.ts-dec:hover:not(:disabled),.ts-inc:hover:not(:disabled){background:rgba(224,27,46,.22);color:#fff}
-.ts-dec:focus-visible,.ts-inc:focus-visible{outline:2px solid rgba(255,51,71,.7);outline-offset:2px}
-.ts-dec:disabled,.ts-inc:disabled{opacity:.32;cursor:default}
 
 .q{position:relative;scroll-margin-top:78px}
 .q::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:3px;
@@ -676,24 +654,6 @@ body.is-scrolling .credits-big::before,body.is-scrolling .credits-big::after{ani
   border-color:rgba(34,197,94,.45)}
 .q-reveal[disabled]{cursor:default;opacity:.62}
 .q-reveal.done[disabled]{opacity:.92}
-
-/* question text size: three steps set by the floating A- / A+ pill */
-body.ts-1 .q-title{font-size:19px}
-body.ts-1 .q-body{font-size:17.5px}
-body.ts-1 .opt-k{width:24px;height:24px;font-size:12px}
-body.ts-1 .fixed-table,body.ts-1 .tf-table{font-size:15px}
-body.ts-1 .abac-table td{font-size:15px}
-body.ts-1 .num-input{font-size:16.5px}
-body.ts-1 .q-reveal{font-size:13.5px;padding:9px 17px}
-body.ts-1 .key-body{font-size:15px}
-body.ts-2 .q-title{font-size:21px}
-body.ts-2 .q-body{font-size:19.5px}
-body.ts-2 .opt-k{width:27px;height:27px;font-size:13px}
-body.ts-2 .fixed-table,body.ts-2 .tf-table{font-size:16.5px}
-body.ts-2 .abac-table td{font-size:16.5px}
-body.ts-2 .num-input{font-size:18px}
-body.ts-2 .q-reveal{font-size:14.5px;padding:10px 19px}
-body.ts-2 .key-body{font-size:16.5px}
 
 /* ---------- option picking ---------- */
 .q.pick .opt{cursor:pointer;border-radius:12px;padding:9px 10px;margin:2px -6px;
@@ -881,7 +841,6 @@ body.paging .view{animation:viewIn .45s var(--ease)}
   .mk-opts input{width:20px;height:20px}
   .mk-rev{padding:14px}
   .mk-rv-item{padding:11px 12px}
-  .txt-ctl{right:16px;bottom:82px}
   figure.fig{max-width:100%!important;padding:7px;border-radius:14px}
   .table-scroll>table.fixed-table{min-width:440px}
   .table-scroll>table.sheet-table{min-width:0;width:100%}
@@ -891,7 +850,7 @@ body.paging .view{animation:viewIn .45s var(--ease)}
 @media print{
   @page{margin:14mm}
   html,body{background:#fff!important;color:#111!important}
-  .shapes,.progress,.totop,.marquee,.bar,.aura,.grain,.q-toast,.minibar,.txt-ctl,
+  .shapes,.progress,.totop,.marquee,.bar,.aura,.grain,.q-toast,.minibar,
   footer.site,.chapters-head,.home::before,.home::after{display:none!important}
   .wrap{max-width:100%;padding:0}
   .chapter{padding:0;max-width:100%}
@@ -1163,9 +1122,6 @@ body.paging .view{animation:viewIn .45s var(--ease)}
   .mk-rv-q{font-size:14px}
   .mk-rv-ans{font-size:13px}
   .mk-rv-link{font-size:11px;padding:6px 0}
-  .bar-right{gap:8px}
-  .bar .meta{display:none}
-  .ts-dec,.ts-inc{min-width:38px;height:38px;font-size:13px}
 }
 
 </style>
@@ -1250,14 +1206,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2><span class="sec-no">01</span>Chapters</h2>
         <span class="count">26 chapters · 371 questions</span>
       </div>
-      <div class="ch-filters" role="group" aria-label="Filter chapters">
-        <button class="ch-filter on" type="button" data-f="all" aria-pressed="true">All <b>0</b></button>
-        <button class="ch-filter" type="button" data-f="progress" aria-pressed="false">In progress <b>0</b></button>
-        <button class="ch-filter" type="button" data-f="new" aria-pressed="false">Not started <b>0</b></button>
-        <button class="ch-filter" type="button" data-f="done" aria-pressed="false">Done <b>0</b></button>
-        <button class="ch-filter" type="button" data-f="weak" aria-pressed="false" title="Under 60% correct in a chapter with 3 or more answers">Weak <b>0</b></button>
-      </div>
-      <p class="filter-empty" id="filterEmpty" hidden>No chapters in this filter yet. Answer a few questions and check again.</p>
       <div class="grid">
 <a class="card" href="#ch1" style="--i:0">
       <span class="shade"></span>
@@ -1680,13 +1628,7 @@ function buildChapter(ch){
     <div class="bar"><div class="bar-in">
       <a class="back" href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>All chapters</a>
-      <div class="bar-right">
-        <span class="meta">Chapter ${ch.n} of ${chapters.length}</span>
-        <span class="txt-ctl" role="group" aria-label="Question text size">
-          <button class="ts-dec" type="button" aria-label="Smaller question text" title="Smaller question text" disabled>A−</button>
-          <button class="ts-inc" type="button" aria-label="Larger question text" title="Larger question text">A+</button>
-        </span>
-      </div>
+      <span class="meta">Chapter ${ch.n} of ${chapters.length}</span>
     </div></div>
     <div class="chapter">
       <header>
@@ -1908,7 +1850,6 @@ function show(){
   const m = /^ch(\d+)(?:q(\d+))?$/.exec(h);
   const tool = (h === 'mock' || h === 'progress') ? h : null;
   const page = m ? chapterEl(Number(m[1])) : (tool ? toolEl(tool) : null);
-  if (m) applyTextSize(getTextSize());
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   if (page) {
     home.style.display='none';
@@ -2080,33 +2021,6 @@ var store = {
 };
 store.load();
 
-/* ---------- question text size (separate small preference) ---------- */
-var TS_KEY = 'ma:textsize';
-function getTextSize(){
-  var n = 0;
-  try { n = parseInt(localStorage.getItem(TS_KEY) || '0', 10); } catch(e){}
-  return (n >= 0 && n <= 2) ? n : 0;
-}
-function applyTextSize(n){
-  document.body.classList.toggle('ts-1', n === 1);
-  document.body.classList.toggle('ts-2', n === 2);
-  document.body.setAttribute('data-ts', String(n));
-  document.querySelectorAll('.ts-dec').forEach(function(b){ b.disabled = n === 0; });
-  document.querySelectorAll('.ts-inc').forEach(function(b){ b.disabled = n === 2; });
-}
-function setTextSize(n){
-  n = Math.max(0, Math.min(2, n));
-  try { localStorage.setItem(TS_KEY, String(n)); } catch(e){}
-  applyTextSize(n);
-}
-document.addEventListener('click', function(e){
-  var d = e.target.closest && e.target.closest('.ts-dec');
-  var u = e.target.closest && e.target.closest('.ts-inc');
-  if (!d && !u) return;
-  setTextSize(getTextSize() + (u ? 1 : -1));
-});
-applyTextSize(getTextSize());
-
 /* ---------- daily goal + streak ---------- */
 function dayKey(d){
   d = d || new Date();
@@ -2241,43 +2155,7 @@ function paintCards(){
     p.innerHTML = '<span class="ring"></span>' +
       (st.answered ? st.answered + '/' + st.total + ' answered' : st.total + ' questions');
   });
-  paintFilters();
 }
-var chapterFilter = 'all';
-function paintFilters(){
-  var counts = {all: 0, progress: 0, 'new': 0, done: 0, weak: 0};
-  var shown = 0;
-  document.querySelectorAll('.grid .card').forEach(function(a){
-    var m = /^#ch(\d+)$/.exec(a.getAttribute('href') || '');
-    if (!m) return;
-    var n = Number(m[1]);
-    var st = store.chapter(n);
-    var cls = st.answered === 0 ? 'new' : (st.answered >= st.total && st.total > 0 ? 'done' : 'progress');
-    var weak = st.answered >= 3 && st.correct / st.answered < 0.6;
-    var show = chapterFilter === 'all' || (chapterFilter === 'weak' ? weak : cls === chapterFilter);
-    a.classList.toggle('is-hidden', !show);
-    if (show) shown++;
-    counts.all++;
-    counts[cls]++;
-    if (weak) counts.weak++;
-  });
-  document.querySelectorAll('.ch-filter').forEach(function(b){
-    var f = b.getAttribute('data-f') || 'all';
-    var on = f === chapterFilter;
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    var c = b.querySelector('b');
-    if (c) c.textContent = counts[f] || 0;
-  });
-  var empty = document.getElementById('filterEmpty');
-  if (empty) empty.hidden = shown > 0;
-}
-document.addEventListener('click', function(e){
-  var b = e.target.closest && e.target.closest('.ch-filter');
-  if (!b) return;
-  chapterFilter = b.getAttribute('data-f') || 'all';
-  paintFilters();
-});
 function paintGoal(){
   var el = document.getElementById('goal');
   if (!el) return;
